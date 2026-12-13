@@ -58,6 +58,7 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .stats{
   display:flex; justify-content:center; gap:22px; color:var(--muted); font-size:.9rem; padding:0 20px; margin:6px 0 auto;
 }
+.streak{text-align:center; color:var(--muted); font-size:.85rem; margin-top:4px}
 .total{text-align:center; color:var(--ink); font-size:.95rem; font-weight:600; padding:0 20px; margin:auto 0 0}
 .progress{height:6px; margin:12px auto 0; width:min(560px,90%); background:var(--line); border-radius:99px; overflow:hidden}
 .progress span{display:block; height:100%; width:0; background:var(--ok); transition:width .4s ease}
@@ -192,6 +193,7 @@ main{
   <span id="sNicht">Nicht gewusst: 0</span>
   <span id="sRest">Gefestigt: 0</span>
 </div>
+<div class="streak" id="streak"></div>
 
 
 <main>
@@ -1217,6 +1219,43 @@ const LATIN_SPRUECHE = [
 
 /* ---------- Zustand ---------- */
 const LANG_NAME = {en:"Englisch", es:"Spanisch", la:"Latein"};
+/* Serie: zählt jeden Tag, an dem mindestens eine Karte beantwortet wurde. Unabhängig von Sprache und Level. */
+const STREAK_KEY = "vokabeltrainer-streak";
+function localDay(d = new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function dayBefore(key){
+  const [y, m, d] = key.split("-").map(Number);
+  return localDay(new Date(y, m-1, d-1));
+}
+function loadStreak(){
+  try {
+    const s = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+    if (s && typeof s.current === "number") return s;
+  } catch (e) {}
+  return {last: null, current: 0, best: 0};
+}
+const streak = loadStreak();
+function saveStreak(){
+  try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (e) {}
+}
+function markActiveToday(){
+  const today = localDay();
+  if (streak.last === today) return;
+  streak.current = streak.last === dayBefore(today) ? streak.current + 1 : 1;
+  streak.last = today;
+  streak.best = Math.max(streak.best, streak.current);
+  saveStreak();
+}
+function currentStreak(){
+  const today = localDay();
+  return (streak.last === today || streak.last === dayBefore(today)) ? streak.current : 0;
+}
+function renderStreak(){
+  const n = currentStreak(), b = streak.best;
+  $("streak").textContent = `Serie: ${n} ${n === 1 ? "Tag" : "Tage"} · Rekord: ${b} ${b === 1 ? "Tag" : "Tage"}`;
+}
+
 const progress = {};     // Schlüssel: lang|level|wort -> {box 0..4, due, intro}
 const seen = {weiss:0, nicht:0};
 
@@ -1370,6 +1409,7 @@ function answer(knew){
     seen.nicht++;
   }
   current.intro = true;
+  markActiveToday();
   progress[`${lang}|${current.lvl || level}|${current.w}`] = {box: current.box, due: current.due, intro: true};
   // Frage der nächsten Karte sofort zeigen, Antwort erst nach 1 s freigeben
   pick();
@@ -1385,6 +1425,7 @@ function render(){
   $("sNicht").textContent = `Nicht gewusst: ${seen.nicht}`;
   $("sRest").textContent = `Gefestigt: ${mastered}`;
   $("sTotal").textContent = `Karten in Auswahl: ${total}`;
+  renderStreak();
   
   const has = !!current;
   ["btnFlip","btnYes","btnNo"].forEach(id => $(id).disabled = !has);
