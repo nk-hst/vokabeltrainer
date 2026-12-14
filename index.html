@@ -56,9 +56,9 @@ select{
 select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
 .stats{
-  display:flex; justify-content:center; gap:22px; color:var(--muted); font-size:.9rem; padding:0 20px; margin:6px 0 auto;
+  display:flex; justify-content:center; gap:22px; color:var(--muted); font-size:.9rem; padding:0 20px; margin:6px 0 0;
 }
-.streak{text-align:center; color:var(--muted); font-size:.85rem; margin-top:4px}
+.streak{text-align:center; color:var(--muted); font-size:.85rem; margin:auto 0; padding:8px 20px}
 .total{text-align:center; color:var(--ink); font-size:.95rem; font-weight:600; padding:0 20px; margin:auto 0 0}
 .progress{height:6px; margin:12px auto 0; width:min(560px,90%); background:var(--line); border-radius:99px; overflow:hidden}
 .progress span{display:block; height:100%; width:0; background:var(--ok); transition:width .4s ease}
@@ -189,9 +189,7 @@ main{
 
 <div class="total" id="sTotal">Karten in Auswahl: 0</div>
 <div class="stats">
-  <span id="sWeiss">Gewusst: 0</span>
-  <span id="sNicht">Nicht gewusst: 0</span>
-  <span id="sRest">Gefestigt: 0</span>
+  <span id="sToday">Heute geübt: 0 Karten</span>
 </div>
 <div class="streak" id="streak"></div>
 
@@ -1231,9 +1229,9 @@ function dayBefore(key){
 function loadStreak(){
   try {
     const s = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
-    if (s && typeof s.current === "number") return s;
+    if (s && typeof s.current === "number") { s.count = Number(s.count) || 0; return s; }
   } catch (e) {}
-  return {last: null, current: 0, best: 0};
+  return {last: null, current: 0, best: 0, count: 0};
 }
 const streak = loadStreak();
 function saveStreak(){
@@ -1241,11 +1239,18 @@ function saveStreak(){
 }
 function markActiveToday(){
   const today = localDay();
-  if (streak.last === today) return;
-  streak.current = streak.last === dayBefore(today) ? streak.current + 1 : 1;
-  streak.last = today;
-  streak.best = Math.max(streak.best, streak.current);
+  if (streak.last !== today){
+    streak.current = streak.last === dayBefore(today) ? streak.current + 1 : 1;
+    streak.last = today;
+    streak.best = Math.max(streak.best, streak.current);
+    streak.count = 0;
+  }
+  streak.count++;
   saveStreak();
+}
+/* Anzahl der heute beantworteten Karten, unabhängig von Sprache und Level */
+function todayCount(){
+  return streak.last === localDay() ? streak.count : 0;
 }
 function currentStreak(){
   const today = localDay();
@@ -1420,10 +1425,8 @@ function answer(knew){
 
 function render(){
   const total = deck.length;
-  const mastered = deck.filter(c => c.box >= 4).length;
-  $("sWeiss").textContent = `Gewusst: ${seen.weiss}`;
-  $("sNicht").textContent = `Nicht gewusst: ${seen.nicht}`;
-  $("sRest").textContent = `Gefestigt: ${mastered}`;
+  const today = todayCount();
+  $("sToday").textContent = `Heute geübt: ${today} ${today === 1 ? "Karte" : "Karten"}`;
   $("sTotal").textContent = `Karten in Auswahl: ${total}`;
   renderStreak();
   
