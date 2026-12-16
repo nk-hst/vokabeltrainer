@@ -254,7 +254,7 @@ main{
   <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Neue Karten kommen höchstens bis zu deinem Tagesziel dazu (Standard 10, mit − und + einstellbar). Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald du gelernt hast und alle fälligen Wiederholungen erledigt sind. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Ziel bleiben auf diesem Gerät gespeichert.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button></div>
+  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Neue Karten kommen höchstens bis zu deinem Tagesziel dazu (Standard 10, mit − und + einstellbar). Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Ziel bleiben auf diesem Gerät gespeichert.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button></div>
 <button class="course" id="btnCourse" aria-label="Kurs: Advanced Communication and Writing" aria-expanded="false" aria-controls="coursebox">
   <svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg>
 </button>
@@ -1276,7 +1276,10 @@ function saveStreak(){
 function creditStreak(st){
   const today = localDay();
   if (streak.last === today) return;
+  // Beide Ziele: alle fälligen Wiederholungen erledigt und das Tagesziel für neue Karten erreicht
+  // (ausgenommen, wenn in dieser Auswahl gar keine neuen Karten mehr übrig sind)
   if (st.due > 0 || st.newToday + st.revDone === 0) return;
+  if (st.newToday < newLimit(st) && deck.some(c => !c.intro)) return;
   streak.current = streak.last === dayBefore(today) ? streak.current + 1 : 1;
   streak.last = today;
   streak.best = Math.max(streak.best, streak.current);
@@ -1288,7 +1291,7 @@ function currentStreak(){
 }
 function renderStreak(){
   const n = currentStreak(), b = streak.best;
-  $("streak").textContent = `Serie: ${n} ${n === 1 ? "Tag" : "Tage"} · Rekord: ${b} ${b === 1 ? "Tag" : "Tage"}` + (streak.last === localDay() ? " · heute gesichert ✓" : "");
+  $("streak").textContent = `Serie: ${n} ${n === 1 ? "Tag" : "Tage"} · Rekord: ${b} ${b === 1 ? "Tag" : "Tage"}` + (streak.last === localDay() ? " · heute gesichert ✓" : " · heute noch offen");
 }
 
 /* Einstellungen und Lernfortschritt bleiben im Browser gespeichert */
