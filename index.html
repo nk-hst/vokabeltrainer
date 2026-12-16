@@ -64,16 +64,12 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .goal.done .bar i{background:var(--ok)}
 .goal.done .txt{color:var(--ok); font-weight:600}
 .goal .txt{white-space:nowrap; text-align:right}
-.goal .stepper{display:flex; gap:6px; justify-content:flex-end}
-.goal .stepper button{width:26px; height:26px; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:1rem; line-height:1; cursor:pointer}
 /* Wortart: mittig zwischen oberem Kartenrand und Wort (Position per JS, siehe placePos) */
 .pos{position:absolute; left:0; right:0; top:0; text-align:center; font-size:.85rem; letter-spacing:.04em; color:var(--muted); pointer-events:none}
 .pos:empty{display:none}
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
 .badge.new{color:var(--accent)}
 .badge.known{color:var(--ok)}
-.more{margin-top:14px; font:inherit; font-size:.9rem; color:var(--ink); background:var(--bg); border:1px solid var(--accent); border-radius:99px; padding:7px 16px; cursor:pointer}
-.more[hidden]{display:none}
 .infobox .reset{display:block; margin-top:10px; font:inherit; font-size:.82rem; color:var(--bad); background:none; border:1px solid var(--line); border-radius:99px; padding:4px 12px; cursor:pointer}
 .streak{text-align:center; color:var(--muted); font-size:.85rem; margin:auto 0; padding:8px 20px}
 .total{text-align:center; color:var(--ink); font-size:.95rem; font-weight:600; padding:0 20px; margin:auto 0 0}
@@ -216,10 +212,7 @@ main{
     <span class="lbl">Neu</span>
     <div class="bar" id="newBar" role="progressbar" aria-label="Neue Karten heute" aria-valuemin="0"><i id="newFill"></i></div>
     <span class="txt" id="newTxt">0 / 10</span>
-    <span class="stepper">
-      <button type="button" id="goalMinus" aria-label="Ziel für neue Karten senken" title="Ziel für neue Karten senken">−</button>
-      <button type="button" id="goalPlus" aria-label="Ziel für neue Karten erhöhen" title="Ziel für neue Karten erhöhen">+</button>
-    </span>
+    <span></span>
   </div>
 </div>
 <div class="streak" id="streak"></div>
@@ -233,7 +226,6 @@ main{
         <div class="pos" id="pos"></div>
         <div class="word" id="word"></div>
         <div class="hint" id="hint"></div>
-        <button type="button" class="more" id="btnMore" hidden>5 weitere neue Karten lernen</button>
         
       </div>
       <div class="face back">
@@ -258,7 +250,7 @@ main{
   <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Neue Karten kommen höchstens bis zu deinem Tagesziel dazu (Standard 10, mit − und + einstellbar). Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Ziel bleiben auf diesem Gerät gespeichert.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button></div>
+  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Pro Tag kommen höchstens 10 neue Karten dazu. Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Ziel bleiben auf diesem Gerät gespeichert.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button></div>
 <button class="course" id="btnCourse" aria-label="Kurs: Advanced Communication and Writing" aria-expanded="false" aria-controls="coursebox">
   <svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg>
 </button>
@@ -1320,20 +1312,11 @@ function renderStreak(){
   $("streak").textContent = `Serie: ${n} ${n === 1 ? "Tag" : "Tage"} · Rekord: ${b} ${b === 1 ? "Tag" : "Tage"}` + (streak.last === localDay() ? " · heute gesichert ✓" : " · heute noch offen");
 }
 
-/* Einstellungen und Lernfortschritt bleiben im Browser gespeichert */
-const SETTINGS_KEY = "vokabeltrainer-settings";
+/* Festgelegte Tagesziele (didaktisch begründet, in der App nicht veränderbar):
+   10 neue Karten pro Tag. Wiederholungen sind nicht begrenzt; sie werden nur als Fortschritt gezeigt. */
+const NEW_GOAL = 10;
+/* Lernfortschritt bleibt im Browser gespeichert */
 const PROGRESS_KEY = "vokabeltrainer-progress-v2";
-const settings = {newGoal: 10};   // höchstens so viele neue Karten pro Tag
-function loadSettings(){
-  try {
-    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-    const g = Math.round(Number(s && s.newGoal));
-    if (g >= 5 && g <= 50) settings.newGoal = g;
-  } catch (e) {}
-}
-function saveSettings(){
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
-}
 /* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort */
 function loadProgress(){
   try {
@@ -1363,11 +1346,8 @@ function dayStats(){
 }
 /* Viele offene Wiederholungen drosseln neue Karten, damit sich nichts aufstaut */
 const BACKLOG_HALF = 50, BACKLOG_STOP = 100;
-let extraNew = 0;   // in dieser Sitzung freigeschaltete Zusatzkarten
 function newLimit(st){
-  const g = settings.newGoal;
-  const base = st.due >= BACKLOG_STOP ? 0 : st.due >= BACKLOG_HALF ? Math.ceil(g / 2) : g;
-  return base + extraNew;
+  return st.due >= BACKLOG_STOP ? 0 : st.due >= BACKLOG_HALF ? Math.ceil(NEW_GOAL / 2) : NEW_GOAL;
 }
 
 const progress = {};     // Schlüssel: lang|level|wort -> {box, due, nd, lr, intro}
@@ -1498,7 +1478,6 @@ function showFront(){
   badge.textContent = known ? "Bekannt" : "Neu";
   badge.className = "badge " + (known ? "known" : "new");
   $("hint").textContent = "";
-  $("btnMore").hidden = true;
 
 
 
@@ -1572,7 +1551,7 @@ function render(){
   $("revBar").setAttribute("aria-valuemax", st.revTotal);
   $("revBar").setAttribute("aria-valuenow", st.revDone);
   // Neu: heute eingeführt / Tageslimit (bei vielen offenen Wiederholungen gedrosselt)
-  const throttled = lim < settings.newGoal + extraNew;
+  const throttled = lim < NEW_GOAL;
   $("newFill").style.width = (lim ? Math.min(100, Math.round(st.newToday / lim * 100)) : 0) + "%";
   $("newTxt").textContent = `${st.newToday} / ${lim}${throttled ? " ↓" : ""}`;
   $("newTxt").title = throttled ? "Gedrosselt, weil viele Wiederholungen offen sind" : "";
@@ -1604,21 +1583,8 @@ function render(){
       if (st.due) hint += ` In anderen Auswahlen sind noch ${st.due} Wiederholungen fällig.`;
     }
     $("hint").textContent = hint.trim();
-    $("btnMore").hidden = !(total && unseen);
     $("word").classList.add("xlong");
   }
-}
-
-function moreNew(){
-  extraNew += 5;
-  pick();
-  render();
-}
-function setGoal(goal){
-  settings.newGoal = Math.min(50, Math.max(5, goal));
-  saveSettings();
-  if (!current) pick();
-  render();
 }
 
 /* ---------- Ereignisse ---------- */
@@ -1630,12 +1596,9 @@ card.addEventListener("click", flip);
 $("lang").addEventListener("change", () => buildDeck());
 $("level").addEventListener("change", () => buildDeck());
 $("focus").addEventListener("change", () => buildDeck());
-$("goalMinus").addEventListener("click", () => setGoal(settings.newGoal - 5));
-$("goalPlus").addEventListener("click", () => setGoal(settings.newGoal + 5));
-$("btnMore").addEventListener("click", e => { e.stopPropagation(); moreNew(); });
 $("btnReset").addEventListener("click", () => {
   if (!confirm("Den gesamten Lernfortschritt auf diesem Gerät zurücksetzen? Die Serie bleibt erhalten.")) return;
-  step = 0; extraNew = 0;
+  step = 0;
   Object.keys(progress).forEach(k => delete progress[k]);
   saveProgress();
   buildDeck();
@@ -1722,7 +1685,6 @@ function countAllCards(){
 }
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
-loadSettings();
 loadProgress();
 buildDeck();
 </script>
