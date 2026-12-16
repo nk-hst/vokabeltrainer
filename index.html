@@ -66,6 +66,9 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .goal .txt{white-space:nowrap; text-align:right}
 .goal .stepper{display:flex; gap:6px; justify-content:flex-end}
 .goal .stepper button{width:26px; height:26px; padding:0; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:1rem; line-height:1; cursor:pointer}
+/* Wortart: mittig zwischen oberem Kartenrand und Wort (Position per JS, siehe placePos) */
+.pos{position:absolute; left:0; right:0; top:0; text-align:center; font-size:.85rem; letter-spacing:.04em; color:var(--muted); pointer-events:none}
+.pos:empty{display:none}
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
 .badge.new{color:var(--accent)}
 .badge.known{color:var(--ok)}
@@ -227,6 +230,7 @@ main{
     <div class="card" id="card">
       <div class="face front">
         <span class="badge" id="badge"></span>
+        <div class="pos" id="pos"></div>
         <div class="word" id="word"></div>
         <div class="hint" id="hint"></div>
         <button type="button" class="more" id="btnMore" hidden>5 weitere neue Karten lernen</button>
@@ -1245,6 +1249,28 @@ const LATIN_SPRUECHE = [
   {w:"homo homini lupus", t:"Der Mensch ist dem Menschen ein Wolf", ex:"Hobbes beschreibt den Naturzustand als Kampf aller gegen alle: homo homini lupus.", et:"Bei Plautus (<i>Asinaria</i> 495) lautet die Stelle <i>lupus est homo homini, non homo</i>: „ein Wolf ist der Mensch dem Menschen, kein Mensch“, solange man ihn nicht kennt. Berühmt wurde die Kurzform durch Thomas Hobbes (<i>De Cive</i>, 1642), der sie auf den Naturzustand bezog. Der Dativ <i>homini</i> zeigt, wem gegenüber der Mensch ein Wolf ist.", rel:"Lupus (Hautkrankheit, „wolfsartig“), Lupine (Wolfsbohne); frz. <i>loup</i>, span. <i>lobo</i>"}
 ];
 
+/* Wortart je Karte (Noun, Adjective, Verb). Sprichwörter und Adverbien haben keine Angabe. */
+const POS_WORDS = {
+  en: {
+    Noun: "apple|book|house|water|friend|day|village|journey|school|weather|gift|church|opportunity|issue|item|method|response|eye contact|heading|noise|interview|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
+    Adjective: "entire|inexpensive|former|suitable|annual|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert",
+    Verb: "complete|present|employ|recruit|select|handle|identify|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
+  },
+  es: {
+    Noun: "casa|agua|libro|amigo|día|gato|viaje|trabajo|escuela|tiempo|regalo|iglesia|escrúpulo|ocaso|paradigma",
+    Adjective: "perspicaz|inefable|tenaz|mezquino|taciturno|elocuente",
+    Verb: "aprovechar|desarrollar|sorprender|cuidar|lograr|mejorar|sospechar|afrontar|ostentar|vislumbrar|desentrañar|sugerir|soslayar|obnubilar|arrebatar|anhelar|desdeñar",
+  },
+  la: {
+    Noun: "aqua|terra|mare|pater|mater|frater|filius|amicus|liber|dies|nox|lux|vita|tempus|ignis|luna|sol|stella|caput|manus|pes",
+    Verb: "ducere|videre|audire|scribere|dicere|loqui|portare|tenere|mittere|currere|agere|facere|habere|esse|ferre|legere|ponere",
+  },
+};
+const POS = {};
+for (const [lang, kinds] of Object.entries(POS_WORDS))
+  for (const [name, words] of Object.entries(kinds))
+    words.split("|").forEach(w => { POS[lang + "|" + w] = name; });
+
 /* ---------- Zustand ---------- */
 const LANG_NAME = {en:"Englisch", es:"Spanisch", la:"Latein"};
 /* Tage werden als ganze Zahl gezählt (lokaler Kalendertag); Intervalle und Fälligkeiten rechnen in Tagen. */
@@ -1445,6 +1471,13 @@ function pick(){
   showFront();
 }
 
+/* Wortart-Etikett mittig zwischen Kartenoberkante und Wort setzen (offsetTop ist von der Kartendrehung unabhängig) */
+function placePos(){
+  const el = $("pos"), w = $("word");
+  if (!el.textContent) return;
+  el.style.top = Math.max(4, (w.offsetTop - el.offsetHeight) / 2) + "px";
+}
+window.addEventListener("resize", placePos);
 function showFront(){
   card.classList.add("no-anim");
   card.classList.remove("flipped");
@@ -1452,10 +1485,15 @@ function showFront(){
   card.classList.remove("no-anim");
 
   const wordEl = $("word");
-  wordEl.textContent = current.w;
+  // Wortart über dem Wort; englische Verben stehen mit „(to)“
+  const lang = $("lang").value, pos = POS[lang + "|" + current.w] || "";
+  const shown = (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
+  wordEl.textContent = shown;
+  $("pos").textContent = pos;
   // Lange Wendungen (Sprichwörter) werden kleiner gesetzt, damit sie in die Karte passen
-  wordEl.classList.toggle("long", current.w.length > 14);
-  wordEl.classList.toggle("xlong", current.w.length > 24);
+  wordEl.classList.toggle("long", shown.length > 14);
+  wordEl.classList.toggle("xlong", shown.length > 24);
+  placePos();
   const known = current.box >= 2, badge = $("badge");
   badge.textContent = known ? "Bekannt" : "Neu";
   badge.className = "badge " + (known ? "known" : "new");
@@ -1548,6 +1586,7 @@ function render(){
   if (!has){
     card.classList.remove("flipped");
     $("badge").textContent = "";
+    $("pos").textContent = "";
     $("badge").className = "badge";
     const unseen = deck.filter(c => !c.intro).length;
     let hint = "";
