@@ -70,6 +70,12 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
 .badge.new{color:var(--accent)}
 .badge.known{color:var(--ok)}
+.sync{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem}
+.sync .syncrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.sync input[type=password]{flex:1 1 180px; min-width:0; font:inherit; font-size:.85rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:6px 10px}
+.sync button{font:inherit; font-size:.82rem; color:var(--ink); background:none; border:1px solid var(--line); border-radius:99px; padding:4px 12px; cursor:pointer}
+.sync .syncstat{margin-top:6px; color:var(--muted); min-height:1.2em}
+.sync .syncstat.err{color:var(--bad)}
 .infobox .reset{display:block; margin-top:10px; font:inherit; font-size:.82rem; color:var(--bad); background:none; border:1px solid var(--line); border-radius:99px; padding:4px 12px; cursor:pointer}
 .streak{text-align:center; color:var(--muted); font-size:.85rem; margin:auto 0; padding:8px 20px}
 .total{text-align:center; color:var(--ink); font-size:.95rem; font-weight:600; padding:0 20px; margin:auto 0 0}
@@ -250,7 +256,24 @@ main{
   <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Pro Tag kommen höchstens 10 neue Karten dazu. Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Ziel bleiben auf diesem Gerät gespeichert.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button></div>
+  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Pro Tag kommen höchstens 10 neue Karten dazu. Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Serie bleiben auf diesem Gerät gespeichert und lassen sich über einen privaten GitHub-Gist mit anderen Geräten abgleichen.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
+<div class="sync" id="syncBox">
+  <b>Geräte-Abgleich</b>
+  <div class="syncrow" id="syncSetup">
+    <input type="password" id="syncToken" placeholder="GitHub-Token (Scope: gist)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub-Token">
+    <button type="button" id="btnSyncConnect">Verbinden</button>
+  </div>
+  <div class="syncrow" id="syncOn" hidden>
+    <button type="button" id="btnSyncNow">Jetzt abgleichen</button>
+    <button type="button" id="btnSyncOff">Trennen</button>
+  </div>
+  <div class="syncstat" id="syncStat" aria-live="polite"></div>
+  <div class="syncrow">
+    <button type="button" id="btnExport">Export (Datei)</button>
+    <button type="button" id="btnImport">Import (Datei)</button>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden>
+  </div>
+</div></div>
 <button class="course" id="btnCourse" aria-label="Kurs: Advanced Communication and Writing" aria-expanded="false" aria-controls="coursebox">
   <svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg>
 </button>
@@ -1290,6 +1313,7 @@ function loadStreak(){
 const streak = loadStreak();
 function saveStreak(){
   try { localStorage.setItem(STREAK_KEY, JSON.stringify(streak)); } catch (e) {}
+  scheduleSync();
 }
 function creditStreak(st){
   const today = localDay();
@@ -1330,6 +1354,7 @@ function loadProgress(){
 }
 function saveProgress(){
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({v: 2, progress})); } catch (e) {}
+  scheduleSync();
 }
 
 /* Tagesbilanz über alle Karten (alle Sprachen und Level):
@@ -1597,10 +1622,14 @@ $("lang").addEventListener("change", () => buildDeck());
 $("level").addEventListener("change", () => buildDeck());
 $("focus").addEventListener("change", () => buildDeck());
 $("btnReset").addEventListener("click", () => {
-  if (!confirm("Den gesamten Lernfortschritt auf diesem Gerät zurücksetzen? Die Serie bleibt erhalten.")) return;
+  const msg = syncCfg
+    ? "Den gesamten Lernfortschritt auf diesem Gerät und im Gist zurücksetzen? Die Serie bleibt erhalten. Auf anderen Geräten bitte ebenfalls zurücksetzen, sonst kommen deren Karten wieder zurück."
+    : "Den gesamten Lernfortschritt auf diesem Gerät zurücksetzen? Die Serie bleibt erhalten.";
+  if (!confirm(msg)) return;
   step = 0;
   Object.keys(progress).forEach(k => delete progress[k]);
-  saveProgress();
+  applyingRemote = true; saveProgress(); applyingRemote = false;
+  if (syncCfg) pushForce();
   buildDeck();
 });
 
@@ -1685,8 +1714,209 @@ function countAllCards(){
 }
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
+/* ---------- Abgleich über privaten GitHub-Gist ---------- */
+const SYNC_KEY = "vokabeltrainer-sync";
+const SYNC_FILE = "vokabeltrainer-sync.json";
+let syncCfg = null;
+try { syncCfg = JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); } catch (e) {}
+if (!syncCfg || !syncCfg.token) syncCfg = null;
+let syncTimer = null, syncBusy = false, syncAgain = false, applyingRemote = false;
+
+function saveSyncCfg(){
+  try {
+    if (syncCfg) localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
+    else localStorage.removeItem(SYNC_KEY);
+  } catch (e) {}
+}
+function setSyncStatus(text, isErr){
+  const el = $("syncStat");
+  el.textContent = text;
+  el.classList.toggle("err", !!isErr);
+}
+function updateSyncUi(){
+  $("syncSetup").hidden = !!syncCfg;
+  $("syncOn").hidden = !syncCfg;
+}
+
+/* Merge: pro Karte gewinnt die zuletzt beantwortete (bei Gleichstand die höhere Box), Einführungstag = der frühere */
+function cleanCard(v){
+  if (!v || !Number.isFinite(v.box) || !Number.isFinite(v.due)) return null;
+  return {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, intro: true};
+}
+function sameCard(a, b){ return a.box === b.box && a.due === b.due && a.nd === b.nd && a.lr === b.lr; }
+function pickCard(a, b){
+  if (!a) return b;
+  if (!b) return a;
+  const [w, o] = (b.lr > a.lr || (b.lr === a.lr && b.box > a.box)) ? [b, a] : [a, b];
+  return {...w, nd: (w.nd && o.nd) ? Math.min(w.nd, o.nd) : (w.nd || o.nd)};
+}
+function cleanStreak(s){
+  if (!s || typeof s.current !== "number") return {last: null, current: 0, best: 0};
+  return {last: s.last || null, current: s.current, best: Number(s.best) || 0};
+}
+/* Berechnet den zusammengeführten Stand aus lokalem Stand und einem fremden Stand (Gist oder Datei) */
+function mergeState(rem){
+  const rp = (rem && rem.progress && typeof rem.progress === "object") ? rem.progress : {};
+  const cards = {};
+  let localChanged = false, remoteChanged = false;
+  for (const k of new Set([...Object.keys(progress), ...Object.keys(rp)])){
+    const a = cleanCard(progress[k]), b = cleanCard(rp[k]);
+    const m = pickCard(a, b);
+    if (!m) continue;
+    cards[k] = m;
+    if (!a || !sameCard(a, m)) localChanged = true;
+    if (!b || !sameCard(b, m)) remoteChanged = true;
+  }
+  const ls = cleanStreak(streak), rs = cleanStreak(rem && rem.streak);
+  const rWins = (rs.last || "") > (ls.last || "") || ((rs.last || "") === (ls.last || "") && rs.current > ls.current);
+  const w = rWins ? rs : ls;
+  const st = {last: w.last, current: w.current, best: Math.max(ls.best, rs.best, w.current)};
+  const sameSt = x => x.last === st.last && x.current === st.current && x.best === st.best;
+  if (!sameSt(ls)) localChanged = true;
+  if (!sameSt(rs)) remoteChanged = true;
+  return {cards, st, localChanged, remoteChanged};
+}
+function applyMerged(m){
+  applyingRemote = true;
+  Object.keys(progress).forEach(k => delete progress[k]);
+  Object.assign(progress, m.cards);
+  saveProgress();
+  Object.assign(streak, m.st);
+  saveStreak();
+  applyingRemote = false;
+}
+function payload(){
+  return JSON.stringify({v: 1, updated: new Date().toISOString(), progress, streak});
+}
+
+async function gh(path, opts = {}){
+  const res = await fetch("https://api.github.com" + path, {
+    ...opts,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + syncCfg.token,
+      ...(opts.body ? {"Content-Type": "application/json"} : {}),
+    },
+  });
+  if (!res.ok){ const e = new Error("HTTP " + res.status); e.status = res.status; throw e; }
+  return res.json();
+}
+async function findGist(){
+  for (let page = 1; page <= 5; page++){
+    const list = await gh(`/gists?per_page=100&page=${page}`);
+    const hit = list.find(g => g.files && g.files[SYNC_FILE]);
+    if (hit) return hit.id;
+    if (list.length < 100) break;
+  }
+  return null;
+}
+async function readGist(id){
+  const g = await gh("/gists/" + id);
+  const f = g.files && g.files[SYNC_FILE];
+  if (!f) return null;
+  const text = f.truncated ? await (await fetch(f.raw_url)).text() : f.content;
+  return JSON.parse(text);
+}
+async function pushForce(){
+  if (!syncCfg || !syncCfg.gistId) return;
+  try { await gh("/gists/" + syncCfg.gistId, {method: "PATCH", body: JSON.stringify({files: {[SYNC_FILE]: {content: payload()}}})}); } catch (e) {}
+}
+
+async function syncNow(){
+  if (!syncCfg) return;
+  clearTimeout(syncTimer);
+  if (syncBusy){ syncAgain = true; return; }
+  syncBusy = true;
+  setSyncStatus("Gleiche ab …");
+  try {
+    if (!syncCfg.gistId){
+      const id = await findGist();
+      if (id){ syncCfg.gistId = id; saveSyncCfg(); }
+    }
+    const rem = syncCfg.gistId ? await readGist(syncCfg.gistId) : null;
+    const m = mergeState(rem);
+    if (m.localChanged){
+      applyMerged(m);
+      buildDeck();
+      renderStreak();
+    }
+    if (!syncCfg.gistId){
+      const g = await gh("/gists", {method: "POST", body: JSON.stringify({
+        description: "Vokabeltrainer Fortschritt (automatisch, nicht ändern)", public: false,
+        files: {[SYNC_FILE]: {content: payload()}},
+      })});
+      syncCfg.gistId = g.id; saveSyncCfg();
+    } else if (m.remoteChanged){
+      await gh("/gists/" + syncCfg.gistId, {method: "PATCH", body: JSON.stringify({files: {[SYNC_FILE]: {content: payload()}}})});
+    }
+    setSyncStatus("Abgeglichen um " + new Date().toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}));
+  } catch (e) {
+    const msg = e.status === 401 ? "Token ungültig oder abgelaufen."
+      : e.status === 403 || e.status === 429 ? "GitHub verweigert die Anfrage (Rechte oder Limit)."
+      : e.status === 404 ? "Gist nicht gefunden oder Token ohne Scope „gist“."
+      : navigator.onLine ? "Abgleich fehlgeschlagen." : "Offline, Abgleich später.";
+    setSyncStatus(msg, true);
+  } finally {
+    syncBusy = false;
+    if (syncAgain){ syncAgain = false; scheduleSync(); }
+  }
+}
+function scheduleSync(){
+  if (!syncCfg || applyingRemote) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, 4000);
+}
+
+$("btnSyncConnect").addEventListener("click", () => {
+  const token = $("syncToken").value.trim();
+  if (!token) return;
+  syncCfg = {token, gistId: null};
+  saveSyncCfg();
+  $("syncToken").value = "";
+  updateSyncUi();
+  syncNow();
+});
+$("btnSyncNow").addEventListener("click", syncNow);
+$("btnSyncOff").addEventListener("click", () => {
+  if (!confirm("Abgleich auf diesem Gerät beenden? Token und Verknüpfung werden hier gelöscht, der Gist bleibt bestehen.")) return;
+  syncCfg = null;
+  saveSyncCfg();
+  clearTimeout(syncTimer);
+  updateSyncUi();
+  setSyncStatus("");
+});
+$("btnExport").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([payload()], {type: "application/json"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = "vokabeltrainer-fortschritt-" + localDay() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$("btnImport").addEventListener("click", () => $("fileImport").click());
+$("fileImport").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || typeof data.progress !== "object") throw new Error("format");
+    const m = mergeState(data);
+    applyMerged(m);
+    buildDeck();
+    renderStreak();
+    setSyncStatus("Datei importiert und mit dem lokalen Stand zusammengeführt.");
+    scheduleSync();
+  } catch (err) {
+    setSyncStatus("Import fehlgeschlagen: keine gültige Fortschrittsdatei.", true);
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+window.addEventListener("online", syncNow);
+updateSyncUi();
+
 loadProgress();
 buildDeck();
+syncNow();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
