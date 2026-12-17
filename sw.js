@@ -1,4 +1,4 @@
-const CACHE = 'vokabeltrainer-v1';
+const CACHE = 'vokabeltrainer-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,6 +14,8 @@ self.addEventListener('activate', e => {
 // Netzwerk zuerst (Updates kommen an), sonst aus dem Cache (offline)
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Fremde Hosts (z. B. api.github.com) nie cachen
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();
