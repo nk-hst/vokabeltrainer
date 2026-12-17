@@ -68,9 +68,11 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .pos{position:absolute; left:0; right:0; top:0; text-align:center; font-size:.85rem; letter-spacing:.04em; color:var(--muted); pointer-events:none}
 .pos:empty{display:none}
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
+.badge:empty{display:none}
 .badge.new{color:var(--accent)}
 .badge.known{color:var(--ok)}
 .sync{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem}
+.sync .syncrow[hidden]{display:none}
 .sync .syncrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
 .sync input[type=password]{flex:1 1 180px; min-width:0; font:inherit; font-size:.85rem; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:6px 10px}
 .sync button{font:inherit; font-size:.82rem; color:var(--ink); background:none; border:1px solid var(--line); border-radius:99px; padding:4px 12px; cursor:pointer}
@@ -153,6 +155,8 @@ main{
 .info:hover{transform:translateY(-2px)}
 .infobox{position:fixed; left:20px; bottom:76px; z-index:20; width:min(340px,calc(100vw - 40px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.88rem; line-height:1.55; color:var(--muted); text-align:left}
 .infobox[hidden]{display:none}
+.infobox ul{margin:0; padding-left:1.1em}
+.infobox li+li{margin-top:5px}
 .course{position:fixed; right:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center}
 .course:hover{transform:translateY(-2px)}
 .course svg{width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
@@ -256,7 +260,13 @@ main{
   <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden>Jede Karte durchläuft fünf Boxen. Eine neue Karte musst du in derselben Sitzung zweimal gewusst haben, dann ist sie zum ersten Mal gelernt. Danach kommt sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung. Fällige Wiederholungen erscheinen immer vor neuen Karten. Bei „Wusste ich nicht“ kehrt die Karte noch heute nach 3 bis 5 Karten zurück und fällt eine oder mehrere Boxen zurück, eine gefestigte Karte (Box 4) aber nur auf Box 2. Pro Tag kommen höchstens 10 neue Karten dazu. Sind viele Wiederholungen offen, werden neue Karten gedrosselt: ab 50 offenen halbiert, ab 100 pausiert. Die Serie zählt einen Tag, sobald alle fälligen Wiederholungen erledigt und dein Tagesziel für neue Karten erreicht ist. „Neu“ ist eine Karte, bis sie Box 2 erreicht, „Bekannt“ ab Box 2. Fortschritt und Serie bleiben auf diesem Gerät gespeichert und lassen sich über einen privaten GitHub-Gist mit anderen Geräten abgleichen.<button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
+  <div class="infobox" id="infobox" hidden><ul>
+    <li>Jede Karte durchläuft fünf Boxen. Neue Karten musst du in einer Sitzung zweimal gewusst haben, danach kommen sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
+    <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
+    <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 10 neue; ab 50 offenen Wiederholungen werden es weniger, ab 100 pausieren sie.</li>
+    <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
+    <li>„Neu“ bis Box 2, „Bekannt“ ab Box 2. Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
+  </ul><button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
 <div class="sync" id="syncBox">
   <b>Geräte-Abgleich</b>
   <div class="syncrow" id="syncSetup">
