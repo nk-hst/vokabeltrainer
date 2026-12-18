@@ -183,6 +183,8 @@ main{
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
@@ -1366,10 +1368,23 @@ function saveProgress(){
 
 /* Tagesbilanz über alle Karten (alle Sprachen und Level):
    newToday = heute eingeführt, due = offene Wiederholungen, revDone = heute erledigte Wiederholungen */
+let validKeys = null;
+function isValidKey(k){
+  if (!validKeys){
+    validKeys = new Set();
+    const add = (lang, lvl, list) => (list || []).forEach(c => validKeys.add(`${lang}|${lvl}|${c.w}`));
+    for (const lang of Object.keys(DATA)) for (const lvl of Object.keys(DATA[lang])){
+      add(lang, lvl, DATA[lang][lvl]); add(lang, lvl, BUSINESS[lang]?.[lvl]); add(lang, lvl, KURS[lang]?.[lvl]);
+    }
+    add("la", "spr", LATIN_SPRUECHE);
+  }
+  return validKeys.has(k);
+}
 function dayStats(){
   const today = dayNum();
   let newToday = 0, due = 0, revDone = 0;
-  for (const p of Object.values(progress)){
+  for (const [k, p] of Object.entries(progress)){
+    if (!isValidKey(k)) continue;
     if (p.nd === today) newToday++;
     else if (p.due <= today) due++;
     else if (p.lr === today) revDone++;
@@ -1440,7 +1455,7 @@ function pick(){
   const soon = cand.filter(c => c.sd <= step).sort((a, b) => a.sd - b.sd);
   const due = cand.filter(c => c.intro && c.due <= st.today && !(c.sd > step)).sort((a, b) => a.due - b.due);
   const unseen = cand.filter(c => !c.intro);
-  const waiting = cand.filter(c => c.sd > step).sort((a, b) => a.sd - b.sd);
+  const waiting = deck.filter(c => c.sd > step).sort((a, b) => a.sd - b.sd);
 
   let next = null;
   if (soon.length) next = soon[0];
@@ -1512,8 +1527,9 @@ function answer(knew){
   if (!progress[key]) current.nd = today;   // zum ersten Mal beantwortet
   step++;
   if (knew){
-    if (current.box === 0 && !current.confirmed){
-      // Neue Karte: erst in dieser Sitzung noch einmal bestätigen, bevor das erste Tagesintervall beginnt
+    if (current.box === 0 && !current.confirmed && current.nd === today){
+      // Heute eingeführte Karte: erst in dieser Sitzung noch einmal bestätigen, bevor das erste Tagesintervall beginnt.
+      // Karten von früheren Tagen starten direkt ins Intervall, die Bestätigung geht beim Schließen der App sonst verloren.
       current.confirmed = true;
       current.sd = step + 8;
       current.due = today;
