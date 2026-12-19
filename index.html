@@ -262,7 +262,7 @@ main{
   <div class="infobox" id="infobox" hidden><ul>
     <li>Jede Karte durchläuft fünf Boxen. Neue Karten musst du in einer Sitzung zweimal gewusst haben, danach kommen sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
     <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
-    <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 10 neue; ab 50 offenen Wiederholungen werden es weniger, ab 100 pausieren sie.</li>
+    <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
     <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
     <li>„Neu“ bis Box 2, „Bekannt“ ab Box 2. Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
   </ul><button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
@@ -1346,8 +1346,8 @@ function renderStreak(){
 }
 
 /* Festgelegte Tagesziele (didaktisch begründet, in der App nicht veränderbar):
-   10 neue Karten pro Tag. Wiederholungen sind nicht begrenzt; sie werden nur als Fortschritt gezeigt. */
-const NEW_GOAL = 10;
+   20 neue Karten pro Tag. Wiederholungen sind nicht begrenzt; sie werden nur als Fortschritt gezeigt. */
+const NEW_GOAL = 20;
 /* Lernfortschritt bleibt im Browser gespeichert */
 const PROGRESS_KEY = "vokabeltrainer-progress-v2";
 /* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort */
@@ -1392,9 +1392,12 @@ function dayStats(){
   return {today, newToday, due, revDone, revTotal: due + revDone};
 }
 /* Viele offene Wiederholungen drosseln neue Karten, damit sich nichts aufstaut */
-const BACKLOG_HALF = 50, BACKLOG_STOP = 100;
+/* Stufenlos: bis 3x Tagesziel offener Wiederholungen volles Ziel, danach linear fallend, ab 6x Tagesziel keine neuen Karten */
+const BACKLOG_FULL = NEW_GOAL * 3, BACKLOG_STOP = NEW_GOAL * 6;
 function newLimit(st){
-  return st.due >= BACKLOG_STOP ? 0 : st.due >= BACKLOG_HALF ? Math.ceil(NEW_GOAL / 2) : NEW_GOAL;
+  if (st.due <= BACKLOG_FULL) return NEW_GOAL;
+  if (st.due >= BACKLOG_STOP) return 0;
+  return Math.max(0, Math.round(NEW_GOAL * (BACKLOG_STOP - st.due) / (BACKLOG_STOP - BACKLOG_FULL)));
 }
 
 const progress = {};     // Schlüssel: lang|level|wort -> {box, due, nd, lr, intro}
