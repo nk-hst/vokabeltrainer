@@ -66,7 +66,12 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 .goal.done .txt{color:var(--ok); font-weight:600}
 .goal .txt{white-space:nowrap; text-align:right}
 /* Wortart: mittig zwischen oberem Kartenrand und Wort (Position per JS, siehe placePos) */
-.pos{position:absolute; left:0; right:0; top:0; text-align:center; font-size:.85rem; letter-spacing:.04em; color:var(--muted); pointer-events:none}
+.pos{position:absolute; left:0; right:0; margin:0 auto; width:fit-content; top:0; text-align:center; font-size:1.1rem; letter-spacing:.04em; color:var(--muted); padding:3px 16px; border-radius:99px; border:2px solid var(--line); pointer-events:none}
+#card[data-pos="Noun"]{--pc:var(--accent)}
+#card[data-pos="Adjective"]{--pc:var(--ok)}
+#card[data-pos="Verb"]{--pc:var(--bad)}
+#card[data-pos] .pos{color:var(--pc); border-color:var(--pc)}
+#card[data-pos] .front{border:2px solid var(--pc)}
 .pos:empty{display:none}
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
 .badge:empty{display:none}
@@ -1491,6 +1496,7 @@ function showFront(){
   const shown = (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
   wordEl.textContent = shown;
   $("pos").textContent = pos;
+  if (pos) card.dataset.pos = pos; else delete card.dataset.pos;
   // Lange Wendungen (Sprichwörter) werden kleiner gesetzt, damit sie in die Karte passen
   wordEl.classList.toggle("long", shown.length > 14);
   wordEl.classList.toggle("xlong", shown.length > 24);
@@ -1588,6 +1594,7 @@ function render(){
     card.classList.remove("flipped");
     $("badge").textContent = "";
     $("pos").textContent = "";
+    delete card.dataset.pos;
     $("badge").className = "badge";
     const unseen = deck.filter(c => !c.intro).length;
     let hint = "";
