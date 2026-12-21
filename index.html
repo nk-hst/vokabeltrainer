@@ -7,19 +7,19 @@
 <style>
 :root{
   --bg:#f5f3ee; --surface:#ffffff; --ink:#1f2328; --muted:#6b7280; --line:#e5e1d8;
-  --accent:#3b6fb6; --ok:#2e8b57; --bad:#c0392b; --flip:#7a5ea8;
+  --accent:#3b6fb6; --ok:#2e8b57; --bad:#c0392b; --flip:#7a5ea8; --adv:#b8860b;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#16181c; --surface:#23262d; --ink:#eceff4; --muted:#9aa3b2; --line:#343944;
-    --accent:#7ea8e6; --ok:#5fbf86; --bad:#e57d70; --flip:#b59ae0;
+    --accent:#7ea8e6; --ok:#5fbf86; --bad:#e57d70; --flip:#b59ae0; --adv:#e3b94c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#16181c; --surface:#23262d; --ink:#eceff4; --muted:#9aa3b2; --line:#343944;
-  --accent:#7ea8e6; --ok:#5fbf86; --bad:#e57d70; --flip:#b59ae0;
+  --accent:#7ea8e6; --ok:#5fbf86; --bad:#e57d70; --flip:#b59ae0; --adv:#e3b94c;
   color-scheme: dark;
 }
 *{box-sizing:border-box}
@@ -70,8 +70,8 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 #card[data-pos="Noun"]{--pc:var(--accent)}
 #card[data-pos="Adjective"]{--pc:var(--ok)}
 #card[data-pos="Verb"]{--pc:var(--bad)}
+#card[data-pos="Adverb"]{--pc:var(--adv)}
 #card[data-pos] .pos{color:var(--pc); border-color:var(--pc)}
-#card[data-pos] .front{border:2px solid var(--pc)}
 .pos:empty{display:none}
 .badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
 .badge:empty{display:none}
@@ -1284,11 +1284,13 @@ const POS_WORDS = {
     Noun: "apple|book|house|water|friend|day|village|journey|school|weather|gift|church|opportunity|issue|item|method|response|eye contact|heading|noise|interview|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
     Adjective: "entire|inexpensive|former|suitable|annual|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert",
     Verb: "complete|present|employ|recruit|select|handle|identify|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
+    Adverb: "nearly|initially|extremely|subsequently|nevertheless|furthermore|significantly|approximately",
   },
   es: {
     Noun: "casa|agua|libro|amigo|día|gato|viaje|trabajo|escuela|tiempo|regalo|iglesia|escrúpulo|ocaso|paradigma",
     Adjective: "perspicaz|inefable|tenaz|mezquino|taciturno|elocuente",
     Verb: "aprovechar|desarrollar|sorprender|cuidar|lograr|mejorar|sospechar|afrontar|ostentar|vislumbrar|desentrañar|sugerir|soslayar|obnubilar|arrebatar|anhelar|desdeñar",
+    Adverb: "sin embargo",
   },
   la: {
     Noun: "aqua|terra|mare|pater|mater|frater|filius|amicus|liber|dies|nox|lux|vita|tempus|ignis|luna|sol|stella|caput|manus|pes",
