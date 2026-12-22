@@ -156,6 +156,7 @@ main{
 .info:hover{transform:translateY(-2px)}
 .infobox{position:fixed; left:20px; bottom:76px; z-index:20; width:min(340px,calc(100vw - 40px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.88rem; line-height:1.55; color:var(--muted); text-align:left}
 .infobox[hidden]{display:none}
+.infobox .ver{font-style:italic; text-align:left; font-size:.8rem; margin-bottom:8px}
 .infobox ul{margin:0; padding-left:1.1em}
 .infobox li+li{margin-top:5px}
 .course{position:fixed; right:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center}
@@ -259,7 +260,7 @@ main{
   <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden><ul>
+  <div class="infobox" id="infobox" hidden><div class="ver" id="appVersion"></div><ul>
     <li>Jede Karte durchläuft fünf Boxen. Neue Karten musst du in einer Sitzung zweimal gewusst haben, danach kommen sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
     <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
     <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
@@ -964,7 +965,7 @@ const KURS = {
       {w:"alluring", t:"verlockend, reizvoll", ex:"The offer seems alluring to employees.", et:"Zu <b>allure</b>, aus altfranzösisch <i>alurer</i> (anlocken), zu <i>lure</i> (Köder)."},
       {w:"murky", t:"trüb, undurchsichtig, zweifelhaft", ex:"The rules remain murky.", et:"Zu <b>mirk</b> (Dunkelheit), altenglisch <i>myrce</i>, germanischen Ursprungs."},
       {w:"obliged", t:"verpflichtet, gezwungen", ex:"Employees are obliged to declare sponsored posts.", et:"Aus altfranzösisch <b>obligier</b>, lateinisch <i>obligare</i> (verpflichten), zu <i>ligare</i> (binden)."},
-      {w:"niche", t:"Nische, Spezialmarkt", ex:"They serve a niche market.", et:"Aus französisch <b>niche</b> (Nische), aus italienisch <i>nicchia</i> (Muschelnische)."},
+      {w:"niche", t:"Nische, Spezialmarkt", ex:"They found a niche in the market.", et:"Aus französisch <b>niche</b> (Nische), aus italienisch <i>nicchia</i> (Muschelnische)."},
       {w:"tread carefully", t:"vorsichtig vorgehen", ex:"Companies must tread carefully with employee accounts.", et:"Zu <b>tread</b> (treten), altenglisch <i>tredan</i>, verwandt mit dt. <i>treten</i>."},
       {w:"stake", t:"Anteil, Einsatz, Interesse", ex:"Employees have a stake in the company's success.", et:"Aus altenglisch <b>staca</b> (Pfahl), germanischen Ursprungs; verwandt mit dt. <i>Stock</i>."},
       {w:"exhort", t:"ermahnen, anspornen", ex:"The manager exhorted staff to share more.", et:"Aus lateinisch <b>exhortari</b> (ermutigen), aus <i>ex-</i> und <i>hortari</i> (anspornen)."},
@@ -983,7 +984,7 @@ const KURS = {
 };
 
 KURS.en.C1 = [
-  {w:"articulate", t:"klar ausdrücken, artikulieren", ex:"She is an articulate speaker.", et:"Aus lateinisch <b>articulare</b> (gliedern, deutlich aussprechen), zu <i>articulus</i> (Glied)."},
+  {w:"articulate", t:"klar ausdrücken, artikulieren", ex:"She articulated her ideas clearly.", et:"Aus lateinisch <b>articulare</b> (gliedern, deutlich aussprechen), zu <i>articulus</i> (Glied)."},
   {w:"coherent", t:"zusammenhängend, schlüssig", ex:"The report needs a coherent structure.", et:"Aus lateinisch <b>cohaerens</b>, zu <i>cohaerere</i> (zusammenhängen), aus <i>co-</i> und <i>haerere</i> (haften)."},
   {w:"eloquent", t:"beredt, ausdrucksstark", ex:"The speaker gave an eloquent defence of the plan.", et:"Aus lateinisch <b>eloquens</b>, zu <i>eloqui</i> (aussprechen), zu <i>loqui</i> (sprechen)."},
   {w:"succinct", t:"knapp, prägnant", ex:"Keep your summary succinct.", et:"Aus lateinisch <b>succinctus</b> (kurz, aufgeschürzt), zu <i>succingere</i> (umgürten)."},
@@ -999,7 +1000,7 @@ KURS.en.C1 = [
   {w:"concise", t:"knapp, präzise", ex:"A concise report is easy to read.", et:"Aus lateinisch <b>concisus</b> (abgehackt, kurz), zu <i>concidere</i> (zerhacken)."},
   {w:"tentative", t:"vorläufig, vorsichtig", ex:"The author makes tentative recommendations.", et:"Aus mittellateinisch <b>tentativus</b>, zu lateinisch <i>tentare</i> (versuchen, prüfen)."},
   {w:"objective", t:"sachlich, objektiv", ex:"The report must remain objective.", et:"Aus mittellateinisch <b>obiectivus</b>, zu lateinisch <i>obicere</i> (entgegenwerfen)."},
-  {w:"hedge", t:"absichern, sprachlich abschwächen", ex:"Use hedging language to soften a claim.", et:"Altenglisch <b>hecg</b> (Hecke, Zaun): eine Aussage \u201eeinzäunen\u201c."}
+  {w:"hedge", t:"absichern, sprachlich abschwächen", ex:"Politicians often hedge when asked a direct question.", et:"Altenglisch <b>hecg</b> (Hecke, Zaun): eine Aussage \u201eeinzäunen\u201c."}
 ];
 
 KURS.en.B1 = [
@@ -1017,7 +1018,7 @@ KURS.en.B1 = [
   {w:"express", t:"ausdrücken, äußern", ex:"Please express your opinion clearly.", et:"Aus lateinisch <b>exprimere</b> (herauspressen), aus <i>ex-</i> und <i>premere</i> (drücken).", ph:"ɪksˈpres", rel:"expression, expressive, press (gleiche Wurzel premere)"}
 ];
 KURS.en.B2.push(
-  {w:"perceived", t:"wahrgenommen, vermeintlich", ex:"Brands are perceived as more trustworthy.", et:"Zu <b>perceive</b>, aus lateinisch <i>percipere</i> (wahrnehmen).", ph:"pəˈsiːvd", rel:"perception, perceptive"},
+  {w:"perceived", t:"wahrgenommen, vermeintlich", ex:"The perceived risk was higher than the real one.", et:"Zu <b>perceive</b>, aus lateinisch <i>percipere</i> (wahrnehmen).", ph:"pəˈsiːvd", rel:"perception, perceptive"},
   {w:"consultation", t:"Beratung, Konsultation", ex:"The plan requires consultation with staff.", et:"Aus lateinisch <b>consultatio</b>, zu <i>consulere</i> (beraten, befragen).", ph:"ˌkɒnsəlˈteɪʃən", rel:"consult, consultant, consultative"},
   {w:"tender", t:"Ausschreibung, Angebot", ex:"The firm submitted a tender for the contract.", et:"Aus altfranzösisch <b>tendre</b>, lateinisch <i>tener</i> (zart, weich).", ph:"ˈtendə", rel:"tenderness, tender offer"},
   {w:"specify", t:"genau angeben, festlegen", ex:"Specify the deadline in your request.", et:"Aus lateinisch <b>specificare</b>, zu <i>species</i> (Art) und <i>facere</i> (machen).", ph:"ˈspesɪfaɪ", rel:"specific, specification, species"},
@@ -1087,9 +1088,9 @@ DATA.en.A2.push(
   {w:"recruit", t:"anwerben, einstellen", ex:"We recruit graduates every spring.", et:"Aus französisch <b>recruter</b> (wieder auffüllen), zu <i>recrue</i> (Nachschub).", ph:"rɪˈkruːt", rel:"recruitment, recruiter"}
 );
 DATA.en.B1.push(
-  {w:"awaiting", t:"wartend, erwartend", ex:"We are awaiting your reply.", et:"Zu <b>await</b>, aus altfranzösisch <i>awaitier</i> (lauern), zu <i>waitier</i> (warten).", ph:"əˈweɪtɪŋ", rel:"await, wait (gleiche Wurzel)"},
-  {w:"briefed", t:"informiert, unterrichtet", ex:"The team was briefed on the new policy.", et:"Zu <b>brief</b>, aus lateinisch <i>brevis</i> (kurz): ursprünglich eine knappe Anweisung.", ph:"briːft", rel:"briefing, brief, abbreviate (gleiche Wurzel brevis)"},
-  {w:"merged", t:"fusioniert, zusammengelegt", ex:"The two departments were merged.", et:"Zu <b>merge</b>, aus lateinisch <i>mergere</i> (eintauchen, versenken).", ph:"mɜːdʒd", rel:"merger, submerge (gleiche Wurzel mergere)"},
+  {w:"awaiting", t:"wartend, erwartend", ex:"The awaiting crowd fell silent.", et:"Zu <b>await</b>, aus altfranzösisch <i>awaitier</i> (lauern), zu <i>waitier</i> (warten).", ph:"əˈweɪtɪŋ", rel:"await, wait (gleiche Wurzel)"},
+  {w:"briefed", t:"informiert, unterrichtet", ex:"A well-briefed team works faster.", et:"Zu <b>brief</b>, aus lateinisch <i>brevis</i> (kurz): ursprünglich eine knappe Anweisung.", ph:"briːft", rel:"briefing, brief, abbreviate (gleiche Wurzel brevis)"},
+  {w:"merged", t:"fusioniert, zusammengelegt", ex:"The merged company has 500 employees.", et:"Zu <b>merge</b>, aus lateinisch <i>mergere</i> (eintauchen, versenken).", ph:"mɜːdʒd", rel:"merger, submerge (gleiche Wurzel mergere)"},
   {w:"licensed", t:"lizenziert, zugelassen", ex:"Only licensed staff may handle the chemicals.", et:"Zu <b>license</b>, aus lateinisch <i>licere</i> (erlauben).", ph:"ˈlaɪsnst", rel:"licence, licensee"},
   {w:"confuse", t:"verwirren", ex:"Jargon can confuse the audience.", et:"Aus lateinisch <b>confundere</b> (vermischen), aus <i>con-</i> und <i>fundere</i> (gießen).", ph:"kənˈfjuːz", rel:"confusion, confused, confound (gleiche Wurzel fundere)"},
   {w:"reliable", t:"zuverlässig, verlässlich", ex:"Our sources are reliable.", et:"Zu <b>rely</b>, aus altfranzösisch <i>relier</i> (binden), lateinisch <i>religare</i>.", ph:"rɪˈlaɪəbl", rel:"reliability, reliance"},
@@ -1115,7 +1116,7 @@ DATA.en.B2.push(
   {w:"inhibited", t:"gehemmt, zurückhaltend", ex:"Inhibited speakers often hold back their ideas.", et:"Zu <b>inhibit</b>, aus lateinisch <i>inhibere</i> (zurückhalten), aus <i>in-</i> und <i>habere</i> (haben).", ph:"ɪnˈhɪbɪtɪd", rel:"inhibition, inhibitor, exhibit (gleiche Wurzel habere)"},
   {w:"procedure", t:"Verfahren, Vorgehensweise", ex:"The procedure takes about two weeks.", et:"Aus lateinisch <b>procedere</b> (vorrücken), aus <i>pro-</i> und <i>cedere</i> (gehen).", ph:"prəˈsiːdʒə", rel:"proceed, process, procession (gleiche Wurzel cedere)"},
   {w:"commission", t:"beauftragen", ex:"The council commissioned an independent report.", et:"Aus lateinisch <b>commissio</b> (Auftrag), zu <i>committere</i> (anvertrauen).", ph:"kəˈmɪʃən", rel:"commissioner, commit, committee (gleiche Wurzel mittere)"},
-  {w:"representative", t:"Vertreter", ex:"A representative sample of employees was interviewed.", et:"Aus lateinisch <b>repraesentativus</b>, zu <i>repraesentare</i> (vergegenwärtigen).", ph:"ˌreprɪˈzentətɪv", rel:"represent, representation, present"},
+  {w:"representative", t:"Vertreter", ex:"The company sent a representative to the meeting.", et:"Aus lateinisch <b>repraesentativus</b>, zu <i>repraesentare</i> (vergegenwärtigen).", ph:"ˌreprɪˈzentətɪv", rel:"represent, representation, present"},
   {w:"mission statement", t:"Leitbild, Unternehmensleitsatz", ex:"The mission statement guides every decision.", et:"Zu <b>mission</b> (Auftrag, lateinisch <i>missio</i>) und <b>statement</b> (Aussage).", ph:"ˈmɪʃən ˈsteɪtmənt", rel:"mission, missionary, statement"},
   {w:"impersonal", t:"unpersönlich, sachlich", ex:"Business reports use impersonal structures.", et:"Aus <b>im-</b> (nicht) und <b>personal</b>, zu lateinisch <i>persona</i> (Maske, Person).", ph:"ɪmˈpɜːsənl", rel:"person, personal, personnel (gleiche Wurzel persona)"}
 );
@@ -1164,7 +1165,7 @@ DATA.en.A2.push(
   {w:"eye contact", t:"Blickkontakt", ex:"Good speakers maintain eye contact.", et:"Zusammengesetzt aus <b>eye</b> (Auge, altenglisch <i>ēage</i>) und <b>contact</b> (Berührung, lateinisch <i>contactus</i>).", ph:"aɪ ˈkɒntækt", rel:"contact, contagion (gleiche Wurzel contingere)"},
   {w:"heading", t:"Überschrift", ex:"Each section needs a clear heading.", et:"Zu <b>head</b> (Kopf), altenglisch <i>heafod</i>, verwandt mit dt. <i>Haupt</i>.", ph:"ˈhɛdɪŋ", rel:"head, headline, subheading"},
   {w:"noise", t:"Störgeräusch, Störung", ex:"Background noise can distort the message.", et:"Aus altfranzösisch <b>noise</b> (Lärm, Streit), lateinisch <i>nausea</i> (Seekrankheit).", ph:"nɔɪz", rel:"noisy, noisome"},
-  {w:"interview", t:"Interview, Befragung", ex:"Ten staff members were interviewed.", et:"Aus französisch <b>entrevue</b> (Begegnung), zu <i>voir</i> (sehen).", ph:"ˈɪntəvjuː", rel:"interviewer, interviewee, view, review"}
+  {w:"interview", t:"Interview, Befragung", ex:"The interview lasted about an hour.", et:"Aus französisch <b>entrevue</b> (Begegnung), zu <i>voir</i> (sehen).", ph:"ˈɪntəvjuː", rel:"interviewer, interviewee, view, review"}
 );
 DATA.en.B1.push(
   {w:"body language", t:"Körpersprache", ex:"Relaxed body language builds trust.", et:"Zusammengesetzt aus <b>body</b> (Körper, altenglisch <i>bodig</i>) und <b>language</b> (Sprache, lateinisch <i>lingua</i>).", ph:"ˈbɒdi ˈlæŋwɪdʒ", rel:"language, linguistic, lingual"},
@@ -1709,6 +1710,8 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
+const APP_VERSION = "1.0.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+$("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
 let syncCfg = null;
