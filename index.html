@@ -73,10 +73,6 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 #card[data-pos="Adverb"]{--pc:var(--adv)}
 #card[data-pos] .pos{color:var(--pc); border-color:var(--pc)}
 .pos:empty{display:none}
-.badge{position:absolute; top:16px; left:18px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:3px 10px; border-radius:99px; border:1px solid currentColor}
-.badge:empty{display:none}
-.badge.new{color:var(--accent)}
-.badge.known{color:var(--ok)}
 .sync{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem}
 .sync .syncrow[hidden]{display:none}
 .sync .syncrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
@@ -236,7 +232,6 @@ main{
   <div class="scene" id="scene">
     <div class="card" id="card">
       <div class="face front">
-        <span class="badge" id="badge"></span>
         <div class="pos" id="pos"></div>
         <div class="word" id="word"></div>
         <div class="hint" id="hint"></div>
@@ -269,7 +264,7 @@ main{
     <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
     <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
     <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
-    <li>„Neu“ bis Box 2, „Bekannt“ ab Box 2. Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
+    <li>Der Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
   </ul><button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
 <div class="sync" id="syncBox">
   <b>Geräte-Abgleich</b>
@@ -1503,9 +1498,6 @@ function showFront(){
   wordEl.classList.toggle("long", shown.length > 14);
   wordEl.classList.toggle("xlong", shown.length > 24);
   placePos();
-  const known = current.box >= 2, badge = $("badge");
-  badge.textContent = known ? "Bekannt" : "Neu";
-  badge.className = "badge " + (known ? "known" : "new");
   $("hint").textContent = "";
 
 
@@ -1594,10 +1586,8 @@ function render(){
   ["btnFlip","btnYes","btnNo"].forEach(id => $(id).disabled = !has);
   if (!has){
     card.classList.remove("flipped");
-    $("badge").textContent = "";
     $("pos").textContent = "";
     delete card.dataset.pos;
-    $("badge").className = "badge";
     const unseen = deck.filter(c => !c.intro).length;
     let hint = "";
     if (!total){
