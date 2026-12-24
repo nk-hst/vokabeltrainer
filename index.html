@@ -154,10 +154,20 @@ main{
 
 .info{position:fixed; left:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; color:#fff; font:700 1.25rem Georgia,serif; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center; font-style:italic}
 .info:hover{transform:translateY(-2px)}
-.infobox{position:fixed; left:20px; bottom:76px; z-index:20; width:min(340px,calc(100vw - 40px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.88rem; line-height:1.55; color:var(--muted); text-align:left}
+.infobox{position:fixed; left:20px; bottom:76px; z-index:20; width:min(340px,calc(100vw - 40px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.88rem; line-height:1.55; color:var(--muted); text-align:left; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain}
 .infobox[hidden]{display:none}
 .infobox .ver{font-style:italic; text-align:left; font-size:.8rem; margin-bottom:8px}
 .infobox ul{margin:0; padding-left:1.1em}
+.ovw{margin-top:12px; font-size:.82rem}
+.ovw .ovlang{font-weight:600; margin:10px 0 4px}
+.ovw .ovrow{display:grid; grid-template-columns:1.1fr .8fr .8fr 1.2fr; gap:4px; align-items:center; width:100%; text-align:left; font:inherit; font-size:.82rem; color:var(--ink); background:none; border:0; border-bottom:1px solid var(--line); padding:6px 4px; cursor:pointer}
+.ovw .ovrow:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ovw .ovrow.cur{font-weight:600; background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ovw .ovrow.ovhead{cursor:default; color:var(--muted); font-size:.74rem; font-weight:400; background:none}
+.ovw .ovrow span+span{text-align:right; font-variant-numeric:tabular-nums}
+.ovw .z{color:var(--muted)}
+.ovw .hot{color:var(--accent); font-weight:600}
+.ovw .dueh{color:var(--bad); font-weight:600}
 .infobox li+li{margin-top:5px}
 .course{position:fixed; right:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center}
 .course:hover{transform:translateY(-2px)}
@@ -266,7 +276,9 @@ main{
     <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
     <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
     <li>Der Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
-  </ul><button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
+  </ul>
+  <div class="ovw" id="overview" aria-label="Übersicht der Stapel"></div>
+  <button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
 <div class="sync" id="syncBox">
   <b>Geräte-Abgleich</b>
   <div class="syncrow" id="syncSetup">
@@ -1638,9 +1650,59 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") answer(false);
 });
 
+/* Übersicht: pro Sprache und Level, wie viele Karten neu, fällig und gelernt sind. Tippen wechselt in den Stapel. */
+function cardKeys(lang, level){
+  if (lang === "la"){
+    return [...Object.keys(DATA.la).flatMap(lv => (DATA.la[lv] || []).map(c => `la|${lv}|${c.w}`)), ...LATIN_SPRUECHE.map(c => `la|spr|${c.w}`)];
+  }
+  const base = DATA[lang]?.[level] || [], seen = new Set(base.map(c => c.w));
+  const extra = [...(BUSINESS[lang]?.[level] || []), ...(KURS[lang]?.[level] || [])].filter(c => !seen.has(c.w) && seen.add(c.w));
+  return [...base, ...extra].map(c => `${lang}|${level}|${c.w}`);
+}
+function renderOverview(){
+  const box = $("overview"), today = dayNum();
+  const curLang = $("lang").value, curLevel = $("level").value;
+  const frag = document.createDocumentFragment();
+  const head = document.createElement("div");
+  head.className = "ovrow ovhead";
+  head.innerHTML = "<span>Stapel</span><span>Neu</span><span>Fällig</span><span>Gelernt</span>";
+  frag.append(head);
+  Array.from($("lang").options).forEach(opt => {
+    const lang = opt.value;
+    const levels = lang === "la" ? [null] : Object.keys(DATA[lang] || {});
+    const rows = levels.map(lv => {
+      const keys = cardKeys(lang, lv);
+      let learned = 0, due = 0;
+      keys.forEach(k => { const p = progress[k]; if (p && p.intro !== false){ learned++; if (p.nd !== today && p.due <= today) due++; } });
+      return {lv, total: keys.length, learned, due, neu: keys.length - learned};
+    }).filter(r => r.total);
+    if (!rows.length) return;
+    const t = document.createElement("div");
+    t.className = "ovlang"; t.textContent = opt.text;
+    frag.append(t);
+    rows.forEach(r => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ovrow" + (lang === curLang && (lang === "la" || r.lv === curLevel) ? " cur" : "");
+      const cell = (txt, cls) => { const sp = document.createElement("span"); sp.textContent = txt; if (cls) sp.className = cls; return sp; };
+      b.append(cell(r.lv || "Alle Karten"), cell(r.neu, r.neu ? "hot" : "z"), cell(r.due, r.due ? "dueh" : "z"), cell(`${r.learned} / ${r.total}`, r.learned === r.total ? "z" : ""));
+      b.addEventListener("click", () => {
+        $("lang").value = lang; rebuildLang();
+        if (r.lv){ $("level").value = r.lv; rebuildLevel(); }
+        buildDeck();
+        $("infobox").hidden = true;
+        $("btnInfo").setAttribute("aria-expanded", "false");
+      });
+      frag.append(b);
+    });
+  });
+  box.replaceChildren(frag);
+}
+
 $("btnInfo").addEventListener("click", () => {
   const box = $("infobox");
   const open = box.hidden;
+  if (open) renderOverview();
   box.hidden = !open;
   $("btnInfo").setAttribute("aria-expanded", String(open));
 });
@@ -1687,8 +1749,8 @@ function enhance(id){
   return build;
 }
 document.addEventListener("click", () => document.querySelectorAll(".dd.open").forEach(d => d.classList.remove("open")));
-enhance("lang");
-enhance("level");
+const rebuildLang = enhance("lang");
+const rebuildLevel = enhance("level");
 $("btnCourse").addEventListener("click", () => {
   const box = $("coursebox");
   const open = box.hidden;
@@ -1712,7 +1774,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.0.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.1.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
