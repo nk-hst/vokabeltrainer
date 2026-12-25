@@ -1203,7 +1203,7 @@ DATA.en.B2.push(
   {w:"perspective", t:"Blickwinkel, Sichtweise", ex:"Try to see the issue from the customer's perspective.", et:"Aus mittellateinisch <b>perspectiva</b>, zu lateinisch <i>perspicere</i> (hindurchsehen).", ph:"pəˈspektɪv", rel:"prospect, inspect, spectator (gleiche Wurzel specere)"}
 );
 DATA.en.C1.push(
-  {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"She has a cheerful disposition.", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
+  {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
   {w:"concreteness", t:"Konkretheit, Anschaulichkeit", ex:"Concreteness makes the message memorable.", et:"Zu <b>concrete</b>, aus lateinisch <i>concretus</i> (verdichtet), zu <i>crescere</i> (wachsen).", ph:"ˈkɒŋkriːtnəs", rel:"concrete, concretise"},
   {w:"correctness", t:"Richtigkeit, Korrektheit", ex:"Correctness of facts is essential in reports.", et:"Zu <b>correct</b>, aus lateinisch <i>corrigere</i> (berichtigen), zu <i>rectus</i> (richtig).", ph:"kəˈrektənes", rel:"correct, rectify, rectitude (gleiche Wurzel rectus)"}
 );
@@ -1774,7 +1774,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.1.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.1.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
