@@ -1286,7 +1286,8 @@ DATA.en.C1.push(
   {w:"rule of thumb", t:"Faustregel", ex:"As a rule of thumb, listen at least as much as you talk.", et:"Vom groben Messen mit dem <b>Daumen</b> statt mit dem Maßstab.", ph:"ˌruːl əv ˈθʌm", rel:"rule, thumb"},
   {w:"no-brainer", t:"klare Sache, Selbstverständlichkeit", ex:"Accepting that offer was a no-brainer.", et:"Amerikanisches Englisch: eine Sache, für die man kein <b>brain</b> (Gehirn) braucht. Informell.", ph:"ˌnəʊ ˈbreɪnə", rel:"brain"}
 );
-/* Idioms: eigener Stapel. In ex markiert [ ] die Lücke der Vorderseite. */
+/* Idioms: eigener Stapel. In ex markiert [ ] die Lücke der Vorderseite.
+   id: ursprünglicher Text einer umformulierten Karte, damit ihr Lernfortschritt erhalten bleibt (siehe cardId). */
 DATA.en.Idioms = [
   {w:"a blessing in disguise", t:"Glück im Unglück", ex:"Losing that job turned out to be [a blessing in disguise].", et:"Seit dem 18. Jahrhundert belegt: ein Segen (<b>blessing</b>), der zunächst verkleidet auftritt.", reg:"neutral, eher gesprochen"},
   {w:"beat around the bush", t:"um den heißen Brei herumreden", ex:"Stop [beating around the bush] and tell me what happened.", et:"Aus der Jagd: Treiber schlugen <b>um den Busch</b> herum, um Vögel aufzuscheuchen.", reg:"informell"},
@@ -1295,7 +1296,7 @@ DATA.en.Idioms = [
   {w:"give someone the benefit of the doubt", t:"im Zweifel jemandem glauben", ex:"His story sounded odd, but I decided to [give him the benefit of the doubt].", et:"Aus der Rechtssprache: Zweifel wirken <b>zugunsten</b> des Angeklagten.", reg:"neutral, auch in formellen Texten möglich"},
   {w:"add insult to injury", t:"alles noch schlimmer machen", ex:"The flight was cancelled and, to [add insult to injury], my luggage was lost.", et:"Meist auf eine Fabel des <b>Phaedrus</b> über einen Kahlkopf und eine Fliege zurückgeführt.", reg:"neutral"},
   {w:"bark up the wrong tree", t:"auf dem Holzweg sein", ex:"If you think I deleted the file, you're [barking up the wrong tree].", et:"Ein Jagdhund, der den <b>falschen Baum</b> anbellt, während die Beute woanders sitzt.", reg:"informell"},
-  {w:"by the skin of your teeth", t:"mit knapper Not, gerade so", ex:"We met the deadline [by the skin of our teeth].", et:"Aus der Bibel, <b>Hiob</b> 19,20.", reg:"informell"},
+  {w:"by the skin of one's teeth", id:"by the skin of your teeth", t:"mit knapper Not, gerade so", ex:"We met the deadline [by the skin of our teeth].", et:"Aus der Bibel, <b>Hiob</b> 19,20.", reg:"informell"},
   {w:"at the drop of a hat", t:"sofort, ohne zu zögern", ex:"She would move abroad [at the drop of a hat].", et:"Vermutlich vom <b>Fallenlassen eines Hutes</b> als Startsignal.", reg:"informell"},
   {w:"a far cry from", t:"etwas ganz anderes als, weit entfernt von", ex:"The final product is [a far cry from] what we were promised.", et:"<b>Cry</b> als Rufweite: weit außer Hörweite.", reg:"neutral"},
   {w:"few and far between", t:"dünn gesät", ex:"Good job offers in this field are [few and far between].", et:"Wörtlich „wenige und <b>weit auseinander</b>“.", reg:"neutral"},
@@ -1494,7 +1495,7 @@ let validKeys = null;
 function isValidKey(k){
   if (!validKeys){
     validKeys = new Set();
-    const add = (lang, lvl, list) => (list || []).forEach(c => validKeys.add(`${lang}|${lvl}|${c.w}`));
+    const add = (lang, lvl, list) => (list || []).forEach(c => validKeys.add(`${lang}|${lvl}|${cardId(c)}`));
     for (const lang of Object.keys(DATA)) for (const lvl of Object.keys(DATA[lang])){
       add(lang, lvl, DATA[lang][lvl]); add(lang, lvl, BUSINESS[lang]?.[lvl]); add(lang, lvl, KURS[lang]?.[lvl]);
     }
@@ -1522,7 +1523,9 @@ function newLimit(st){
   return Math.max(0, Math.round(NEW_GOAL * (BACKLOG_STOP - st.due) / (BACKLOG_STOP - BACKLOG_FULL)));
 }
 
-const progress = {};     // Schlüssel: lang|level|wort -> {box, due, nd, lr, intro}
+/* Name einer Karte im gespeicherten Fortschritt: ihr Text, bei umformulierten Karten der ursprüngliche (id) */
+function cardId(c){ return c.id || c.w; }
+const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, intro}
 
 /* Lernlogik: Tagesintervalle, innerhalb der Sitzung kurze Wiederholungsschleifen (in Karten gemessen) */
 const INTERVAL_DAYS = [1, 3, 7, 16, 35];   // Tage bis zur nächsten Wiederholung, je nach Box vor der Antwort
@@ -1566,7 +1569,7 @@ function buildDeck(){
     const words = new Set(list.map(c => c.w));
     [...(BUSINESS[lang]?.[level] || []), ...(KURS[lang]?.[level] || [])].forEach(c => { if (!words.has(c.w)) { words.add(c.w); list.push(c); } });
   }
-  deck = list.map((c, i) => { const lvl = c.lvl || level; return {...c, i, lvl, box: 0, due: 0, intro: false, ...(progress[`${lang}|${lvl}|${c.w}`] || {})}; });
+  deck = list.map((c, i) => { const lvl = c.lvl || level; return {...c, i, lvl, box: 0, due: 0, intro: false, ...(progress[`${lang}|${lvl}|${cardId(c)}`] || {})}; });
   lastIndex = -1; current = null;
   if (deck.length) pick();
   render();
@@ -1655,7 +1658,7 @@ function flip(){
 function answer(knew){
   if (!current) return;
   const lang = $("lang").value, level = $("level").value;
-  const key = `${lang}|${current.lvl || level}|${current.w}`;
+  const key = `${lang}|${current.lvl || level}|${cardId(current)}`;
   const today = dayNum();
   if (!progress[key]) current.nd = today;   // zum ersten Mal beantwortet
   step++;
@@ -1769,11 +1772,11 @@ document.addEventListener("keydown", e => {
 /* Übersicht: pro Sprache und Level, wie viele Karten neu, fällig und gelernt sind. Tippen wechselt in den Stapel. */
 function cardKeys(lang, level){
   if (lang === "la"){
-    return [...Object.keys(DATA.la).flatMap(lv => (DATA.la[lv] || []).map(c => `la|${lv}|${c.w}`)), ...LATIN_SPRUECHE.map(c => `la|spr|${c.w}`)];
+    return [...Object.keys(DATA.la).flatMap(lv => (DATA.la[lv] || []).map(c => `la|${lv}|${cardId(c)}`)), ...LATIN_SPRUECHE.map(c => `la|spr|${cardId(c)}`)];
   }
   const base = DATA[lang]?.[level] || [], seen = new Set(base.map(c => c.w));
   const extra = [...(BUSINESS[lang]?.[level] || []), ...(KURS[lang]?.[level] || [])].filter(c => !seen.has(c.w) && seen.add(c.w));
-  return [...base, ...extra].map(c => `${lang}|${level}|${c.w}`);
+  return [...base, ...extra].map(c => `${lang}|${level}|${cardId(c)}`);
 }
 function renderOverview(){
   const box = $("overview"), today = dayNum();
@@ -1890,7 +1893,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.3.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.3.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
