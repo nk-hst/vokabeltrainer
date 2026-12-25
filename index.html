@@ -71,6 +71,12 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 #card[data-pos="Adjective"]{--pc:var(--ok)}
 #card[data-pos="Verb"]{--pc:var(--bad)}
 #card[data-pos="Adverb"]{--pc:var(--adv)}
+#card[data-pos="Idiom"]{--pc:var(--flip)}
+.cloze{margin:14px 0 0; font-size:1.05rem; line-height:1.5; color:var(--muted); font-style:italic}
+.cloze:empty{display:none}
+#card[data-pos="Idiom"] .word{font-size:1.5rem; line-height:1.3}
+.third .example b{color:var(--flip); font-weight:650}
+.dd-list button[hidden]{display:none}
 #card[data-pos] .pos{color:var(--pc); border-color:var(--pc)}
 .pos:empty{display:none}
 .sync{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:.85rem}
@@ -102,9 +108,10 @@ main{
   display:flex; flex-direction:column; padding:24px 26px; overflow:auto;
 }
 .back{transform:rotateY(180deg)}
-.face.back{padding:0; overflow:hidden}
+.face.back{padding:0; overflow:auto}
 .third{flex:1 1 0; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:10px 22px; overflow:auto}
 /* Zentrieren, solange der Inhalt passt; überlanger Text beginnt oben und lässt sich scrollen (statt oben abgeschnitten zu werden) */
+.back .third{min-height:min-content}
 .back .third > :first-child{margin-top:auto}
 .back .third > :last-child{margin-bottom:auto}
 /* Sprichwort-Modi: höhere Karte, das untere Drittel (Etymologie) bekommt mehr Platz */
@@ -218,6 +225,7 @@ main{
       <option value="B2">B2</option>
       <option value="C1">C1</option>
       <option value="C2">C2</option>
+      <option value="Idioms">Idioms</option>
     </select>
   </div>
 </header>
@@ -245,6 +253,7 @@ main{
       <div class="face front">
         <div class="pos" id="pos"></div>
         <div class="word" id="word"></div>
+        <p class="cloze" id="cloze"></p>
         <div class="hint" id="hint"></div>
         
       </div>
@@ -1269,6 +1278,36 @@ DATA.en.C1.push(
   {w:"whatsoever", t:"überhaupt, absolut (nach Verneinung)", ex:"There is no doubt whatsoever about the result.", et:"Aus <b>what</b> (was), <i>so</i> (so) und <i>ever</i> (je).", ph:"ˌwɒtsəʊˈevə", rel:"whatever, however"}
 );
 DATA.en.C1.push(
+  {w:"chime in", t:"sich einklinken, sich zu Wort melden", ex:"Feel free to chime in during the discussion.", et:"Zu <b>chime</b> (Glocken läuten): in das Geläut „einstimmen“.", ph:"ˌtʃaɪm ˈɪn", rel:"chime"},
+  {w:"lay out", t:"darlegen, erläutern", ex:"The presenter laid out the project objectives.", et:"Aus <b>lay</b> (legen) und <i>out</i>: etwas ausbreiten, sodass man alles sieht.", ph:"ˌleɪ ˈaʊt", rel:"layout"},
+  {w:"wrap up", t:"abschließen, zum Ende bringen", ex:"Let's wrap up the meeting before lunch.", et:"Aus <b>wrap</b> (einwickeln): ein Paket fertig verschnüren.", ph:"ˌræp ˈʌp", rel:"wrap, wrapper"},
+  {w:"brush off", t:"abtun, abwimmeln", ex:"Don't brush off a compliment with \"it was nothing\".", et:"Wie Staub von der Kleidung <b>bürsten</b>.", ph:"ˌbrʌʃ ˈɒf", rel:"brush, brush-off"},
+  {w:"bring forward", t:"vorverlegen", ex:"Can we bring the meeting forward to Monday?", et:"Aus <b>bring</b> und <i>forward</i> (nach vorn). Gegenteil: <i>put back</i>.", ph:"ˌbrɪŋ ˈfɔːwəd", rel:"put back, postpone"},
+  {w:"rule of thumb", t:"Faustregel", ex:"As a rule of thumb, listen at least as much as you talk.", et:"Vom groben Messen mit dem <b>Daumen</b> statt mit dem Maßstab.", ph:"ˌruːl əv ˈθʌm", rel:"rule, thumb"},
+  {w:"no-brainer", t:"klare Sache, Selbstverständlichkeit", ex:"Accepting that offer was a no-brainer.", et:"Amerikanisches Englisch: eine Sache, für die man kein <b>brain</b> (Gehirn) braucht. Informell.", ph:"ˌnəʊ ˈbreɪnə", rel:"brain"}
+);
+/* Idioms: eigener Stapel. In ex markiert [ ] die Lücke der Vorderseite. */
+DATA.en.Idioms = [
+  {w:"a blessing in disguise", t:"Glück im Unglück", ex:"Losing that job turned out to be [a blessing in disguise].", et:"Seit dem 18. Jahrhundert belegt: ein Segen (<b>blessing</b>), der zunächst verkleidet auftritt.", reg:"neutral, eher gesprochen"},
+  {w:"beat around the bush", t:"um den heißen Brei herumreden", ex:"Stop [beating around the bush] and tell me what happened.", et:"Aus der Jagd: Treiber schlugen <b>um den Busch</b> herum, um Vögel aufzuscheuchen.", reg:"informell"},
+  {w:"bite the bullet", t:"in den sauren Apfel beißen", ex:"We finally [bit the bullet] and replaced the old servers.", et:"Oft damit erklärt, dass Verwundete bei Operationen auf eine <b>Kugel</b> bissen. Nicht gesichert.", reg:"informell"},
+  {w:"cut corners", t:"an der falschen Stelle sparen, pfuschen", ex:"If you [cut corners] on testing, the software will fail.", et:"Wer die <b>Ecken abschneidet</b>, spart Weg, aber nicht sauber.", reg:"informell bis neutral"},
+  {w:"give someone the benefit of the doubt", t:"im Zweifel jemandem glauben", ex:"His story sounded odd, but I decided to [give him the benefit of the doubt].", et:"Aus der Rechtssprache: Zweifel wirken <b>zugunsten</b> des Angeklagten.", reg:"neutral, auch in formellen Texten möglich"},
+  {w:"add insult to injury", t:"alles noch schlimmer machen", ex:"The flight was cancelled and, to [add insult to injury], my luggage was lost.", et:"Meist auf eine Fabel des <b>Phaedrus</b> über einen Kahlkopf und eine Fliege zurückgeführt.", reg:"neutral"},
+  {w:"bark up the wrong tree", t:"auf dem Holzweg sein", ex:"If you think I deleted the file, you're [barking up the wrong tree].", et:"Ein Jagdhund, der den <b>falschen Baum</b> anbellt, während die Beute woanders sitzt.", reg:"informell"},
+  {w:"by the skin of your teeth", t:"mit knapper Not, gerade so", ex:"We met the deadline [by the skin of our teeth].", et:"Aus der Bibel, <b>Hiob</b> 19,20.", reg:"informell"},
+  {w:"at the drop of a hat", t:"sofort, ohne zu zögern", ex:"She would move abroad [at the drop of a hat].", et:"Vermutlich vom <b>Fallenlassen eines Hutes</b> als Startsignal.", reg:"informell"},
+  {w:"a far cry from", t:"etwas ganz anderes als, weit entfernt von", ex:"The final product is [a far cry from] what we were promised.", et:"<b>Cry</b> als Rufweite: weit außer Hörweite.", reg:"neutral"},
+  {w:"few and far between", t:"dünn gesät", ex:"Good job offers in this field are [few and far between].", et:"Wörtlich „wenige und <b>weit auseinander</b>“.", reg:"neutral"},
+  {w:"get the hang of something", t:"den Dreh rausbekommen", ex:"It takes a week to [get the hang of] the new software.", et:"Amerikanisches Englisch; <b>hang</b> vermutlich: wie etwas „hängt“, also funktioniert.", reg:"informell"},
+  {w:"bring something to the table", t:"etwas einbringen, beisteuern", ex:"Every team member [brings] different skills [to the table].", et:"Vom <b>Verhandlungstisch</b>: was jemand anzubieten hat.", reg:"neutral, typisch im Business"},
+  {w:"give credit where it's due", t:"Anerkennung geben, wem sie gebührt", ex:"She did most of the work, so let's [give credit where it's due].", et:"<b>Due</b> ist das, was jemandem zusteht.", reg:"neutral"},
+  {w:"talk shop", t:"fachsimpeln", ex:"No [talking shop] at the Christmas party, please.", et:"<b>Shop</b> im alten Sinn von Werkstatt, Arbeitsplatz.", reg:"informell"},
+  {w:"on balance", t:"alles in allem", ex:"[On balance], the advantages outweigh the risks.", et:"Vom Abwägen mit der <b>Waage</b> (balance).", reg:"formell, gut für Berichte"},
+  {w:"to say the least", t:"gelinde gesagt", ex:"The results were disappointing, [to say the least].", et:"Wörtlich „um <b>das Mindeste</b> zu sagen“.", reg:"neutral"},
+  {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"}
+];
+DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
   {w:"concreteness", t:"Konkretheit, Anschaulichkeit", ex:"Concreteness makes the message memorable.", et:"Zu <b>concrete</b>, aus lateinisch <i>concretus</i> (verdichtet), zu <i>crescere</i> (wachsen).", ph:"ˈkɒŋkriːtnəs", rel:"concrete, concretise"},
   {w:"correctness", t:"Richtigkeit, Korrektheit", ex:"Correctness of facts is essential in reports.", et:"Zu <b>correct</b>, aus lateinisch <i>corrigere</i> (berichtigen), zu <i>rectus</i> (richtig).", ph:"kəˈrektənes", rel:"correct, rectify, rectitude (gleiche Wurzel rectus)"}
@@ -1357,9 +1396,9 @@ const LATIN_SPRUECHE = [
 /* Wortart je Karte (Noun, Adjective, Verb). Sprichwörter und Adverbien haben keine Angabe. */
 const POS_WORDS = {
   en: {
-    Noun: "deference|hyperbole|alarmism|interplay|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|apple|book|house|water|friend|day|village|journey|school|weather|gift|church|opportunity|issue|item|method|response|eye contact|heading|noise|interview|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
+    Noun: "rule of thumb|no-brainer|deference|hyperbole|alarmism|interplay|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|apple|book|house|water|friend|day|village|journey|school|weather|gift|church|opportunity|issue|item|method|response|eye contact|heading|noise|interview|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
     Adjective: "subversive|paramount|boastful|palliative|surrogate|nuanced|poised|imperative|daunting|volatile|turbulent|versatile|provisional|ruthless|explicit|empathetic|hierarchical|flawed|prospective|entire|inexpensive|former|suitable|annual|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert",
-    Verb: "refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|complete|present|employ|recruit|select|handle|identify|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
+    Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|complete|present|employ|recruit|select|handle|identify|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
     Adverb: "seamlessly|moreover|consequently|hence|whatsoever|nearly|initially|extremely|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
   },
   es: {
@@ -1509,6 +1548,11 @@ function buildDeck(){
   const lang = $("lang").value, level = $("level").value;
   // Latein: immer alle Karten (alle Level plus Sprichwörter), das Level gilt dort nicht
   const sayingMode = lang === "la";
+  // Den Idioms-Stapel gibt es nur für Englisch
+  const idiomOption = [...$("level").options].findIndex(o => o.value === "Idioms");
+  const idiomButton = $("level").parentNode.querySelectorAll(".dd-list button")[idiomOption];
+  if (idiomButton) idiomButton.hidden = lang !== "en";
+  if (lang !== "en" && level === "Idioms"){ $("level").value = "C1"; rebuildLevel(); buildDeck(); return; }
   setLevelEnabled(!sayingMode);
   document.body.classList.toggle("tallcards", sayingMode);
   let list;
@@ -1570,8 +1614,11 @@ function showFront(){
 
   const wordEl = $("word");
   // Wortart über dem Wort; englische Verben stehen mit „(to)“
-  const lang = $("lang").value, pos = POS[lang + "|" + current.w] || "";
-  const shown = (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
+  // Idioms werden aktiv abgefragt: vorne Bedeutung und Lückensatz, hinten die Wendung
+  const lang = $("lang").value, idiom = current.lvl === "Idioms";
+  const pos = idiom ? "Idiom" : POS[lang + "|" + current.w] || "";
+  const shown = idiom ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
+  $("cloze").textContent = idiom ? current.ex.replace(/\[[^\]]*\]/g, "_____") : "";
   wordEl.textContent = shown;
   $("pos").textContent = pos;
   if (pos) card.dataset.pos = pos; else delete card.dataset.pos;
@@ -1588,13 +1635,15 @@ function showFront(){
 
 /* Die Rückseite wird erst beim Umdrehen gefüllt, damit nie die Antwort der nächsten Karte sichtbar ist */
 function fillBack(){
-  $("meaning").textContent = current.t;
-  $("example").textContent = current.ex;
+  const idiom = current.lvl === "Idioms";
+  $("meaning").textContent = idiom ? current.w : current.t;
+  if (idiom) $("example").innerHTML = current.ex.replace(/\[([^\]]*)\]/g, "<b>$1</b>");
+  else $("example").textContent = current.ex;
   $("extr").textContent = current.tr || "";
   $("etym").innerHTML = current.et;
   const m = META[$("lang").value + "|" + current.w] || current;
   $("ph").textContent = m.ph ? "/" + m.ph + "/" : "";
-  $("rel").innerHTML = m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
+  $("rel").innerHTML = idiom ? "<b>Register:</b> " + current.reg : m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
 }
 
 function flip(){
@@ -1668,6 +1717,7 @@ function render(){
   if (!has){
     card.classList.remove("flipped");
     $("pos").textContent = "";
+    $("cloze").textContent = "";
     delete card.dataset.pos;
     const unseen = deck.filter(c => !c.intro).length;
     let hint = "";
@@ -1840,7 +1890,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.2.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.3.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
