@@ -1235,7 +1235,8 @@ DATA.en.Idioms = [
   {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"},
   {w:"a bit of a stretch", t:"etwas zu viel verlangt; etwas weit hergeholt", ex:"Her smallest cub is finding sea ice school [a bit of a stretch]. (Our Oceans, Netflix) Calling the launch a success is [a bit of a stretch].", et:"Zu <b>stretch</b> (strecken, dehnen): Etwas geht über die eigenen Kräfte oder über die Wahrheit hinaus.", reg:"eher informell, auch im Business üblich"},
   {w:"one's two cents", t:"die eigene bescheidene Meinung; der eigene Senf (zu etwas)", ex:"I'd postpone the launch, but that's just [my two cents]. Can I add [my two cents] on the budget?", et:"Amerikanisches Englisch: <b>two cents</b> als kleiner Betrag, die Meinung wird also bescheiden angeboten. Britisch auch <i>my two pence</i>.", reg:"informell, auch im Business üblich"},
-  {w:"bean counter", t:"Erbsenzähler (in der Finanzabteilung); jemand, der nur auf die Kosten schaut", ex:"The [bean counters] in head office rejected our training budget. Good managers are more than just [bean counters].", et:"Amerikanisches Englisch, wörtlich „<b>Bohnenzähler</b>“. Zielt auf Buchhalter und Controller. Ein allgemein kleinlicher Mensch ist eher ein <i>nitpicker</i>.", reg:"informell, abwertend"}
+  {w:"bean counter", t:"Erbsenzähler (in der Finanzabteilung); jemand, der nur auf die Kosten schaut", ex:"The [bean counters] in head office rejected our training budget. Good managers are more than just [bean counters].", et:"Amerikanisches Englisch, wörtlich „<b>Bohnenzähler</b>“. Zielt auf Buchhalter und Controller. Ein allgemein kleinlicher Mensch ist eher ein <i>nitpicker</i>.", reg:"informell, abwertend"},
+  {w:"top dollar", t:"Höchstpreis, Spitzenpreis (für etwas zahlen oder bekommen)", ex:"Clients who pay [top dollar] expect excellent service. Good engineers can command [top dollar] in this market.", et:"Amerikanisches Englisch: <b>top</b> (höchster) und <i>dollar</i>, also der höchste Betrag, der gezahlt wird. Ohne Artikel und immer im Singular: <i>pay top dollar</i>.", reg:"informell, auch im Business üblich"}
 ];
 DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
@@ -1915,7 +1916,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.5.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.5.3"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
