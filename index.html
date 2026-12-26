@@ -158,6 +158,8 @@ main{
 .labels{display:flex; justify-content:center; gap:28px; font-size:.8rem; color:var(--muted); margin-top:-16px}
 .labels span{width:76px; text-align:center}
 .labels .mid{width:76px}
+/* Bewerten geht erst, wenn die Lösung zu sehen war; der Platz bleibt frei, damit nichts springt */
+main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
 
 .info{position:fixed; left:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; color:#fff; font:700 1.25rem Georgia,serif; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center; font-style:italic}
 .info:hover{transform:translateY(-2px)}
@@ -276,11 +278,13 @@ main{
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
     </button>
   </div>
-  <div class="labels"><span>Nicht gewusst</span><span class="mid"></span><span>Gewusst</span></div>
+  <div class="labels"><span class="rate">Nicht gewusst</span><span class="mid"></span><span class="rate">Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
   <div class="infobox" id="infobox" hidden><div class="ver" id="appVersion"></div><ul>
     <li>Jede Karte durchläuft fünf Boxen. Neue Karten musst du in einer Sitzung zweimal gewusst haben, danach kommen sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
+    <li>Erst umdrehen, dann bewerten: Die Lösung zu sehen hilft auch bei Karten, bei denen du unsicher warst.</li>
+    <li>Englische Karten von B1 bis C2 kommen auch von Deutsch nach Englisch, sobald du sie auf Englisch sicher verstehst (Box 3). Diese Richtung hat eigenen Fortschritt, zählt als neue Karte und kommt nie am selben Tag wie die andere. Der Wortanfang zeigt, welches Wort gemeint ist. Seltene, literarische Wörter bleiben bei Englisch nach Deutsch.</li>
     <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
     <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
     <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
@@ -1419,6 +1423,56 @@ for (const [lang, kinds] of Object.entries(POS_WORDS))
   for (const [name, words] of Object.entries(kinds))
     words.split("|").forEach(w => { POS[lang + "|" + w] = name; });
 
+/* ---------- Gegenrichtung Deutsch -> Englisch ----------
+   Englische Karten von B1 bis C2 haben eine zweite Seite: vorne die deutsche Bedeutung und der Beispielsatz mit Lücke,
+   hinten das englische Wort. Sie hat eigenen Fortschritt (Schlüssel der Karte + "|r").
+   Der Wortanfang in der Lücke legt das gesuchte Wort fest, sonst wäre z. B. "buy" statt "purchase" ebenso richtig. */
+const REVERSE_LEVELS = ["B1", "B2", "C1", "C2"];
+/* Nur Englisch -> Deutsch: seltene oder literarische Wörter, die man eher versteht als selbst sagt,
+   und Wörter, deren deutsche Bedeutung die Lösung schon verrät */
+const RECEPTIVE_ONLY = new Set(("pellucid|quixotic|sycophant|recalcitrant|sagacious|garrulous|ineffable|perfidious|larceny|surreptitious|vicarious|" +
+  "vernacular|gregarious|hackneyed|impetuous|laconic|magnanimous|facetious|pernicious|deleterious|quintessence|nonchalant|ephemeral|acrimonious|" +
+  "palliative|subversive|boastful|surrogate|chirpy|dystopian|hoard|exhort|awaiting|briefed|merged|licensed|sequester|admonish|" +
+  "influencer|engagement|turbulent|dilemma|jargon|autonomous|non-verbal|barrier|sender|inform|extrovert|annul").split("|"));
+function hasReverse(lang, lvl, c){ return lang === "en" && REVERSE_LEVELS.includes(lvl) && !RECEPTIVE_ONLY.has(c.w); }
+const IRREGULAR = {fall:"fell", lay:"laid"};
+/* Zerlegt den Beispielsatz in Text und gesuchte Wörter (auch gebeugt oder getrennt: "bring the meeting forward") */
+function splitExample(c){
+  const parts = [];
+  let rest = c.ex;
+  for (const t of c.w.split(" ")){
+    const stem = t.replace(/[ey]$/, ""), last = t.slice(-1);
+    const m = rest.match(new RegExp(`\\b(?:${t}(?:s|es|d|ed|ing)?|${stem}(?:ies|ied|ing)|${t}${last}(?:ed|ing)|${IRREGULAR[t] || t})\\b`, "i"));
+    if (!m) return null;
+    parts.push(rest.slice(0, m.index), m[0]);
+    rest = rest.slice(m.index + m[0].length);
+  }
+  return [...parts, rest];           // gerade Stellen: Text, ungerade: gesuchtes Wort
+}
+/* Sichtbarer Wortanfang in der Lücke: ein Buchstabe, bei Karten mit gleicher Übersetzung so viele,
+   dass nur ein Wort passt (achieve / accomplish: "ach", "acc") */
+let byMeaning = null;
+const meanings = c => c.t.replace(/\([^)]*\)/g, "").split(/[,;]/).map(x => x.trim());
+function hintLength(c){
+  if (!byMeaning){
+    byMeaning = {};
+    for (const src of [DATA.en, BUSINESS.en, KURS.en]) for (const lv of REVERSE_LEVELS)
+      (src[lv] || []).forEach(o => meanings(o).forEach(m => (byMeaning[m] ||= new Set()).add(o.w)));
+  }
+  let n = 1;
+  for (const m of meanings(c)) for (const w of byMeaning[m] || []){
+    if (w === c.w) continue;
+    let same = 0;
+    while (same < w.length && w[same] === c.w[same]) same++;
+    n = Math.max(n, same + 1);
+  }
+  return n;
+}
+function fillExample(el, c, mark){
+  const parts = splitExample(c);
+  el.replaceChildren(...(parts || [c.ex]).map((x, i) => i % 2 ? mark(x, i) : x));
+}
+
 /* ---------- Zustand ---------- */
 const LANG_NAME = {en:"Englisch", es:"Spanisch", la:"Latein"};
 /* Tage werden als ganze Zahl gezählt (lokaler Kalendertag); Intervalle und Fälligkeiten rechnen in Tagen. */
@@ -1454,7 +1508,7 @@ function creditStreak(st){
   // Beide Ziele: alle fälligen Wiederholungen erledigt und das Tagesziel für neue Karten erreicht
   // (ausgenommen, wenn in dieser Auswahl gar keine neuen Karten mehr übrig sind)
   if (st.due > 0 || st.newToday + st.revDone === 0) return;
-  if (st.newToday < newLimit(st) && deck.some(c => !c.intro)) return;
+  if (st.newToday < newLimit(st) && deck.some(c => isNew(c, st.today))) return;
   streak.current = streak.last === dayBefore(today) ? streak.current + 1 : 1;
   streak.last = today;
   streak.best = Math.max(streak.best, streak.current);
@@ -1496,7 +1550,11 @@ let validKeys = null;
 function isValidKey(k){
   if (!validKeys){
     validKeys = new Set();
-    const add = (lang, lvl, list) => (list || []).forEach(c => validKeys.add(`${lang}|${lvl}|${cardId(c)}`));
+    const add = (lang, lvl, list) => (list || []).forEach(c => {
+      const key = `${lang}|${lvl}|${cardId(c)}`;
+      validKeys.add(key);
+      if (hasReverse(lang, lvl, c)) validKeys.add(key + "|r");
+    });
     for (const lang of Object.keys(DATA)) for (const lvl of Object.keys(DATA[lang])){
       add(lang, lvl, DATA[lang][lvl]); add(lang, lvl, BUSINESS[lang]?.[lvl]); add(lang, lvl, KURS[lang]?.[lvl]);
     }
@@ -1504,16 +1562,34 @@ function isValidKey(k){
   }
   return validKeys.has(k);
 }
+/* Beide Richtungen einer Karte kommen nie am selben Tag: Die zuerst gesehene würde die andere vorsagen.
+   Sind beide fällig, kommt die länger überfällige zuerst (bei Gleichstand Deutsch -> Englisch), die andere frühestens morgen. */
+function siblingKey(k){ return k.endsWith("|r") ? k.slice(0, -2) : k + "|r"; }
+function isDeferred(k, today){
+  const p = progress[k], s = progress[siblingKey(k)];
+  if (!p || !s || p.lr === today) return false;
+  if (s.lr === today) return true;
+  if (s.due > today) return false;
+  return s.due < p.due || (s.due === p.due && !k.endsWith("|r"));
+}
+/* Deutsch -> Englisch beginnt, wenn die Bedeutung sitzt: Englisch -> Deutsch in Box 3 (nach dem 1- und dem 3-Tage-Abstand gewusst) */
+const REVERSE_FROM_BOX = 3;
+function isUnlocked(k, today){
+  const f = progress[siblingKey(k)];
+  return !!f && f.box >= REVERSE_FROM_BOX && f.lr !== today && f.due > today;
+}
+/* Neue Karte, die heute drankommen darf */
+function isNew(c, today){ return !c.intro && (!c.rev || isUnlocked(c.key, today)); }
 function dayStats(){
   const today = dayNum();
-  let newToday = 0, due = 0, revDone = 0;
+  let newToday = 0, newRev = 0, due = 0, revDone = 0;
   for (const [k, p] of Object.entries(progress)){
     if (!isValidKey(k)) continue;
-    if (p.nd === today) newToday++;
-    else if (p.due <= today) due++;
+    if (p.nd === today){ newToday++; if (k.endsWith("|r")) newRev++; }
+    else if (p.due <= today){ if (!isDeferred(k, today)) due++; }
     else if (p.lr === today) revDone++;
   }
-  return {today, newToday, due, revDone, revTotal: due + revDone};
+  return {today, newToday, newRev, due, revDone, revTotal: due + revDone};
 }
 /* Viele offene Wiederholungen drosseln neue Karten, damit sich nichts aufstaut */
 /* Stufenlos: bis 3x Tagesziel offener Wiederholungen volles Ziel, danach linear fallend, ab 6x Tagesziel keine neuen Karten */
@@ -1526,7 +1602,7 @@ function newLimit(st){
 
 /* Name einer Karte im gespeicherten Fortschritt: ihr Text, bei umformulierten Karten der ursprüngliche (id) */
 function cardId(c){ return c.id || c.w; }
-const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, intro}
+const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, intro}; Gegenrichtung mit "|r" am Ende
 
 /* Lernlogik: Tagesintervalle, innerhalb der Sitzung kurze Wiederholungsschleifen (in Karten gemessen) */
 const INTERVAL_DAYS = [1, 3, 7, 16, 35];   // Tage bis zur nächsten Wiederholung, je nach Box vor der Antwort
@@ -1535,6 +1611,8 @@ let deck = [];
 let current = null;
 let lastIndex = -1;
 let busy = false;
+let revealed = false;                  // Lösung der aktuellen Karte war schon zu sehen
+function setRevealed(on){ revealed = on; document.querySelector("main").classList.toggle("revealed", on); }
 
 const $ = id => document.getElementById(id);
 const card = $("card");
@@ -1570,7 +1648,12 @@ function buildDeck(){
     const words = new Set(list.map(c => c.w));
     [...(BUSINESS[lang]?.[level] || []), ...(KURS[lang]?.[level] || [])].forEach(c => { if (!words.has(c.w)) { words.add(c.w); list.push(c); } });
   }
-  deck = list.map((c, i) => { const lvl = c.lvl || level; return {...c, i, lvl, box: 0, due: 0, intro: false, ...(progress[`${lang}|${lvl}|${cardId(c)}`] || {})}; });
+  deck = list.flatMap(c => {
+    const lvl = c.lvl || level, key = `${lang}|${lvl}|${cardId(c)}`;
+    const side = (key, rev) => ({...c, key, rev, lvl, box: 0, due: 0, intro: false, ...(progress[key] || {})});
+    return hasReverse(lang, lvl, c) ? [side(key, false), side(key + "|r", true)] : [side(key, false)];
+  });
+  deck.forEach((c, i) => { c.i = i; });
   lastIndex = -1; current = null;
   if (deck.length) pick();
   render();
@@ -1579,7 +1662,7 @@ function buildDeck(){
 /* Kartenauswahl:
    1. Karten, deren kurze Wiederholungsschleife in dieser Sitzung abgelaufen ist (neu gelernt oder falsch beantwortet).
    2. Fällige Wiederholungen (Tagesintervall), die am längsten überfällige zuerst.
-   3. Neue Karten, solange das Tagesziel (und die Drosselung) es erlaubt.
+   3. Neue Karten, solange das Tagesziel (und die Drosselung) es erlaubt; neue Wörter und neue Gegenrichtungen im Wechsel.
    4. Karten, die in dieser Sitzung noch auf ihre Schleife warten.
    Sonst ist für heute nichts mehr zu tun. Die gerade gezeigte Karte wird nie direkt wiederholt, wenn es Alternativen gibt. */
 function pick(){
@@ -1587,8 +1670,11 @@ function pick(){
   const pool = deck.filter(c => c.i !== lastIndex);
   const cand = pool.length ? pool : deck;
   const soon = cand.filter(c => c.sd <= step).sort((a, b) => a.sd - b.sd);
-  const due = cand.filter(c => c.intro && c.due <= st.today && !(c.sd > step)).sort((a, b) => a.due - b.due);
-  const unseen = cand.filter(c => !c.intro);
+  const due = cand.filter(c => c.intro && c.due <= st.today && !(c.sd > step) && !isDeferred(c.key, st.today)).sort((a, b) => a.due - b.due);
+  const fresh = cand.filter(c => isNew(c, st.today));
+  const wantRev = st.newRev <= st.newToday - st.newRev;
+  const preferred = fresh.filter(c => c.rev === wantRev);
+  const unseen = preferred.length ? preferred : fresh;
   const waiting = deck.filter(c => c.sd > step).sort((a, b) => a.sd - b.sd);
 
   let next = null;
@@ -1611,6 +1697,7 @@ function placePos(){
 }
 window.addEventListener("resize", placePos);
 function showFront(){
+  setRevealed(false);
   card.classList.add("no-anim");
   card.classList.remove("flipped");
   void card.offsetWidth;
@@ -1621,10 +1708,11 @@ function showFront(){
   // Idioms werden aktiv abgefragt: vorne Bedeutung und Lückensatz, hinten die Wendung
   const lang = $("lang").value, idiom = current.lvl === "Idioms";
   const pos = idiom ? "Idiom" : POS[lang + "|" + current.w] || "";
-  const shown = idiom ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
+  const shown = current.rev ? current.t.replace(/ \(dispose of\)/, "") : idiom ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
   $("cloze").textContent = idiom ? current.ex.replace(/\[[^\]]*\]/g, "_____") : "";
+  if (current.rev) fillExample($("cloze"), current, (x, i) => x.slice(0, i === 1 ? hintLength(current) : 1) + "_____");
   wordEl.textContent = shown;
-  $("pos").textContent = pos;
+  $("pos").textContent = current.rev ? (pos ? pos + " · " : "") + "auf Englisch" : pos;
   if (pos) card.dataset.pos = pos; else delete card.dataset.pos;
   // Lange Wendungen (Sprichwörter) werden kleiner gesetzt, damit sie in die Karte passen
   wordEl.classList.toggle("long", shown.length > 14);
@@ -1640,8 +1728,10 @@ function showFront(){
 /* Die Rückseite wird erst beim Umdrehen gefüllt, damit nie die Antwort der nächsten Karte sichtbar ist */
 function fillBack(){
   const idiom = current.lvl === "Idioms";
-  $("meaning").textContent = idiom ? current.w : current.t;
+  const verb = current.rev && POS["en|" + current.w] === "Verb";
+  $("meaning").textContent = idiom || current.rev ? (verb ? "(to) " : "") + current.w : current.t;
   if (idiom) $("example").innerHTML = current.ex.replace(/\[([^\]]*)\]/g, "<b>$1</b>");
+  else if (current.rev) fillExample($("example"), current, x => Object.assign(document.createElement("b"), {textContent: x}));
   else $("example").textContent = current.ex;
   $("extr").textContent = current.tr || "";
   $("etym").innerHTML = current.et;
@@ -1654,12 +1744,12 @@ function flip(){
   if (!current || busy) return;
   if (!card.classList.contains("flipped")) fillBack();
   card.classList.toggle("flipped");
+  setRevealed(true);
 }
 
 function answer(knew){
-  if (!current) return;
-  const lang = $("lang").value, level = $("level").value;
-  const key = `${lang}|${current.lvl || level}|${cardId(current)}`;
+  if (!current || !revealed) return;
+  const key = current.key;
   const today = dayNum();
   if (!progress[key]) current.nd = today;   // zum ersten Mal beantwortet
   step++;
@@ -1697,7 +1787,7 @@ function answer(knew){
 }
 
 function render(){
-  const total = deck.length, st = dayStats(), lim = newLimit(st), today = st.today;
+  const total = deck.filter(c => !c.rev).length, st = dayStats(), lim = newLimit(st), today = st.today;
   $("sTotal").textContent = `Karten in Auswahl: ${total}`;
 
   // Wiederholen: erledigt / (erledigt + offen)
@@ -1719,11 +1809,12 @@ function render(){
   const has = !!current;
   ["btnFlip","btnYes","btnNo"].forEach(id => $(id).disabled = !has);
   if (!has){
+    setRevealed(false);
     card.classList.remove("flipped");
     $("pos").textContent = "";
     $("cloze").textContent = "";
     delete card.dataset.pos;
-    const unseen = deck.filter(c => !c.intro).length;
+    const unseen = deck.filter(c => isNew(c, today)).length;
     let hint = "";
     if (!total){
       $("word").textContent = "Keine Karten für diese Auswahl";
@@ -1792,9 +1883,15 @@ function renderOverview(){
     const levels = lang === "la" ? [null] : Object.keys(DATA[lang] || {});
     const rows = levels.map(lv => {
       const keys = cardKeys(lang, lv);
-      let learned = 0, due = 0;
-      keys.forEach(k => { const p = progress[k]; if (p && p.intro !== false){ learned++; if (p.nd !== today && p.due <= today) due++; } });
-      return {lv, total: keys.length, learned, due, neu: keys.length - learned};
+      let learned = 0, due = 0, neu = 0;
+      const countDue = k => { const p = progress[k]; if (p.nd !== today && p.due <= today && !isDeferred(k, today)) due++; };
+      keys.forEach(k => {
+        if (progress[k]){ learned++; countDue(k); } else neu++;
+        const r = k + "|r";
+        if (!isValidKey(r)) return;
+        if (progress[r]) countDue(r); else if (isUnlocked(r, today)) neu++;
+      });
+      return {lv, total: keys.length, learned, due, neu};
     }).filter(r => r.total);
     if (!rows.length) return;
     const t = document.createElement("div");
@@ -1894,7 +1991,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.3.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.4.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
