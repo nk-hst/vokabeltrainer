@@ -1306,7 +1306,8 @@ DATA.en.Idioms = [
   {w:"talk shop", t:"fachsimpeln", ex:"No [talking shop] at the Christmas party, please.", et:"<b>Shop</b> im alten Sinn von Werkstatt, Arbeitsplatz.", reg:"informell"},
   {w:"on balance", t:"alles in allem", ex:"[On balance], the advantages outweigh the risks.", et:"Vom Abwägen mit der <b>Waage</b> (balance).", reg:"formell, gut für Berichte"},
   {w:"to say the least", t:"gelinde gesagt", ex:"The results were disappointing, [to say the least].", et:"Wörtlich „um <b>das Mindeste</b> zu sagen“.", reg:"neutral"},
-  {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"}
+  {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"},
+  {w:"a bit of a stretch", t:"etwas zu viel verlangt; etwas weit hergeholt", ex:"Her smallest cub is finding sea ice school [a bit of a stretch]. (Our Oceans, Netflix) Calling the launch a success is [a bit of a stretch].", et:"Zu <b>stretch</b> (strecken, dehnen): Etwas geht über die eigenen Kräfte oder über die Wahrheit hinaus.", reg:"eher informell, auch im Business üblich"}
 ];
 DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
@@ -1893,7 +1894,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.3.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.3.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
