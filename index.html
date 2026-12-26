@@ -166,7 +166,6 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
 .infobox{position:fixed; left:20px; bottom:76px; z-index:20; width:min(340px,calc(100vw - 40px)); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px; font-size:.88rem; line-height:1.55; color:var(--muted); text-align:left; max-height:calc(100vh - 100px); max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain}
 .infobox[hidden]{display:none}
 .infobox .ver{font-style:italic; text-align:left; font-size:.8rem; margin-bottom:8px}
-.infobox ul{margin:0; padding-left:1.1em}
 .ovw{margin-top:12px; font-size:.82rem}
 .ovw .ovlang{font-weight:600; margin:10px 0 4px}
 .ovw .ovrow{display:grid; grid-template-columns:1.1fr .8fr .8fr 1.2fr; gap:4px; align-items:center; width:100%; text-align:left; font:inherit; font-size:.82rem; color:var(--ink); background:none; border:0; border-bottom:1px solid var(--line); padding:6px 4px; cursor:pointer}
@@ -177,7 +176,6 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
 .ovw .z{color:var(--muted)}
 .ovw .hot{color:var(--accent); font-weight:600}
 .ovw .dueh{color:var(--bad); font-weight:600}
-.infobox li+li{margin-top:5px}
 .course{position:fixed; right:20px; bottom:20px; z-index:20; width:44px; height:44px; border-radius:50%; border:none; cursor:pointer; background:#3f444c; box-shadow:0 4px 12px rgba(0,0,0,.15); display:grid; place-items:center}
 .course:hover{transform:translateY(-2px)}
 .course svg{width:22px; height:22px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
@@ -281,15 +279,7 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
   <div class="labels"><span class="rate">Nicht gewusst</span><span class="mid"></span><span class="rate">Gewusst</span></div>
 
   <button class="info" id="btnInfo" aria-label="Info zum Lernsystem" aria-expanded="false" aria-controls="infobox">i</button>
-  <div class="infobox" id="infobox" hidden><div class="ver" id="appVersion"></div><ul>
-    <li>Jede Karte durchläuft fünf Boxen. Neue Karten musst du in einer Sitzung zweimal gewusst haben, danach kommen sie nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
-    <li>Erst umdrehen, dann bewerten: Die Lösung zu sehen hilft auch bei Karten, bei denen du unsicher warst.</li>
-    <li>Englische Karten von B1 bis C2 kommen auch von Deutsch nach Englisch, sobald du sie auf Englisch sicher verstehst (Box 3). Diese Richtung hat eigenen Fortschritt, zählt als neue Karte und kommt nie am selben Tag wie die andere. Der Wortanfang zeigt, welches Wort gemeint ist. Seltene, literarische Wörter bleiben bei Englisch nach Deutsch.</li>
-    <li>Bei „Wusste ich nicht“ kehrt die Karte heute nach 3 bis 5 Karten zurück und fällt eine Box zurück (Box 4 nur auf Box 2).</li>
-    <li>Fällige Wiederholungen kommen vor neuen Karten. Pro Tag gibt es höchstens 20 neue; ab 60 offenen Wiederholungen werden es schrittweise weniger, ab 120 pausieren sie.</li>
-    <li>Die Serie zählt, sobald alle fälligen Wiederholungen erledigt sind und das Tagesziel für neue Karten erreicht ist.</li>
-    <li>Der Fortschritt bleibt auf dem Gerät und lässt sich per Gist abgleichen.</li>
-  </ul>
+  <div class="infobox" id="infobox" hidden><div class="ver" id="appVersion"></div>
   <div class="ovw" id="overview" aria-label="Übersicht der Stapel"></div>
   <button type="button" class="reset" id="btnReset">Lernfortschritt zurücksetzen</button>
 <div class="sync" id="syncBox">
@@ -1993,7 +1983,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.4.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.4.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
