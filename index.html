@@ -219,9 +219,9 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
       <option value="la">Latein</option>
     </select>
     <select id="level" aria-label="Level">
-      <option value="A1" selected>A1</option>
+      <option value="A1">A1</option>
       <option value="A2">A2</option>
-      <option value="B1">B1</option>
+      <option value="B1" selected>B1</option>
       <option value="B2">B2</option>
       <option value="C1">C1</option>
       <option value="C2">C2</option>
@@ -362,22 +362,6 @@ const DATA = {
     ]
   },
   en: {
-    A1: [
-      {w:"apple", t:"Apfel", ex:"I eat an apple every day.", et:"Von altenglisch <b>æppel</b>, germanisch *<i>ap(a)laz</i>. Verwandt mit deutsch <i>Apfel</i>."},
-      {w:"book", t:"Buch", ex:"This book is interesting.", et:"Von altenglisch <b>bōc</b>, verwandt mit deutsch <i>Buch</i>. Beide gehen auf die Buche zurück."},
-      {w:"house", t:"Haus", ex:"Our house is big.", et:"Von altenglisch <b>hūs</b>, germanisch *<i>hūsą</i>. Verwandt mit deutsch <i>Haus</i>."},
-      {w:"water", t:"Wasser", ex:"Please give me some water.", et:"Von altenglisch <b>wæter</b>, germanisch *<i>watōr</i>. Verwandt mit deutsch <i>Wasser</i>."},
-      {w:"friend", t:"Freund / Freundin", ex:"She is my best friend.", et:"Von altenglisch <b>frēond</b>, ebenfalls Partizip von <i>frēon</i> (lieben), wie deutsch <i>Freund</i>."},
-      {w:"day", t:"Tag", ex:"It is a sunny day.", et:"Von altenglisch <b>dæg</b>, germanisch *<i>dagaz</i>. Verwandt mit deutsch <i>Tag</i>."}
-    ],
-    A2: [
-      {w:"village", t:"Dorf", ex:"We live in a small village.", et:"Aus altfranzösisch <i>village</i>, lateinisch <b>villa</b> (Landgut). Die Bedeutung wandelte sich von \u201eLandgut\u201c zu \u201eDorf\u201c."},
-      {w:"journey", t:"Reise (meist über Land)", ex:"The journey took three hours.", et:"Aus altfranzösisch <b>journée</b> (Tagesstrecke), lateinisch <i>diurnum</i> (Tag). Eine Reise war ursprünglich die Strecke eines Tages."},
-      {w:"school", t:"Schule", ex:"School starts at eight.", et:"Aus altenglisch <b>scōl</b>, lateinisch <i>schola</i>, griechisch <i>scholē</i> (Muße)."},
-      {w:"weather", t:"Wetter", ex:"The weather is nice today.", et:"Von altenglisch <b>weder</b> (Luft, Sturm), verwandt mit deutsch <i>Wetter</i>."},
-      {w:"gift", t:"Geschenk", ex:"Thank you for the gift.", et:"Von altenglisch <b>gift</b> (Gabe, Heirat), verwandt mit <i>give</i>. Dasselbe Wortfeld wie deutsch <i>Gift</i>, dort aber mit anderer Bedeutung."},
-      {w:"church", t:"Kirche", ex:"The church is in the center.", et:"Von altenglisch <b>cirice</b>, aus griechisch <i>kyriakón</i> (\u201edem Herrn gehörig\u201c), wie deutsch <i>Kirche</i>."}
-    ],
     B1: [
       {w:"assist", t:"unterstützen, helfen", ex:"Can you assist me with this task?", et:"Aus lateinisch <b>assistere</b>, \u201edaneben stehen\u201c, zusammengesetzt aus <i>ad</i> und <i>sistere</i> (sich hinstellen)."},
       {w:"curious", t:"neugierig", ex:"The child is very curious.", et:"Aus lateinisch <b>curiosus</b> (sorgfältig, neugierig), zu <i>cura</i> (Sorge). Wer neugierig ist, kümmert sich um etwas."},
@@ -542,18 +526,6 @@ const META = {
   "de|Hingabe":{ph:"ˈhɪŋɡaːbə",rel:"hingebungsvoll, Hingebung"},
   "de|Zuversicht":{ph:"ˈtsʊːfɛɐ̯ɪçt",rel:"zuversichtlich"},
   "de|Verschwendung":{ph:"fɛɐ̯ˈʃvɛndʊŋ",rel:"verschwenderisch, Ressourcenverschwendung"},
-  "en|apple":{ph:"ˈæpl",rel:"pineapple, applesauce"},
-  "en|book":{ph:"bʊk",rel:"e-book, notebook"},
-  "en|house":{ph:"haʊs",rel:"houseboat, housework"},
-  "en|water":{ph:"ˈwɔːtə",rel:"waterproof, watermelon"},
-  "en|friend":{ph:"frɛnd",rel:"friendship, befriend"},
-  "en|day":{ph:"deɪ",rel:"daytime, birthday"},
-  "en|village":{ph:"ˈvɪlɪdʒ",rel:"villager, global village"},
-  "en|journey":{ph:"ˈdʒɜːni",rel:"journalist, journal"},
-  "en|school":{ph:"skuːl",rel:"schoolwork, preschool"},
-  "en|weather":{ph:"ˈwɛðə",rel:"weather forecast, weatherproof"},
-  "en|gift":{ph:"ɡɪft",rel:"gifted, gift card"},
-  "en|church":{ph:"tʃɜːtʃ",rel:"churchgoer, churchyard"},
   "en|assist":{ph:"əˈsɪst",rel:"assistant, assistance"},
   "en|curious":{ph:"ˈkjʊəriəs",rel:"curiosity, curiously"},
   "en|achieve":{ph:"əˈtʃiːv",rel:"achievement, achiever"},
@@ -788,18 +760,6 @@ const REL_NEU = {
   "de|Hingabe":"geben (Stamm), Abgabe",
   "de|Zuversicht":"versehen (Stamm), Sicht",
   "de|Verschwendung":"verwenden (Stamm), Verwendung",
-  "en|apple":"Apfel (dt., verwandt), pineapple",
-  "en|book":"Buch (dt., gleiche Wurzel), bookmark",
-  "en|house":"Haus (dt., gleiche Wurzel), houseboat",
-  "en|water":"Wasser (dt., gleiche Wurzel), waterfall",
-  "en|friend":"Freund (dt., gleiche Wurzel), befriend",
-  "en|day":"Tag (dt., gleiche Wurzel), daybreak",
-  "en|village":"villa (lat., Landgut), Villa",
-  "en|journey":"journal, journalist (gleiche Wurzel: franz. journée = Tag)",
-  "en|school":"Schule (dt., gleiche lateinische Wurzel schola), scholar",
-  "en|weather":"Wetter (dt., gleiche Wurzel), weathercock",
-  "en|gift":"give (gleiche Wurzel), giver",
-  "en|church":"Kirche (dt., gleiche Wurzel), churchyard",
   "en|assist":"consist, resist, existence (gleiche Wurzel sistere = stehen)",
   "en|curious":"cure, accurate (gleiche lateinische Wurzel cura = Sorge)",
   "en|achieve":"chief, captain (gleiche Wurzel caput = Kopf)",
@@ -1058,18 +1018,6 @@ KURS.en.C1.push(
   {w:"appeal", t:"anfechten, Berufung einlegen", ex:"The decision was appealed to a higher court.", et:"Aus altfranzösisch <b>apeler</b>, lateinisch <i>appellare</i> (anrufen, anreden).", ph:"əˈpiːl", rel:"appellate, appellation, appealing"}
 );
 
-DATA.en.A2.push(
-  {w:"opportunity", t:"Gelegenheit, Chance", ex:"This is a great opportunity for us.", et:"Aus lateinisch <b>opportunitas</b>, zu <i>opportunus</i> (günstig, passend), aus <i>ob</i> und <i>portus</i> (Hafen).", ph:"ˌpɒpəˈtjuːnɪti", rel:"opportune, opportunist"},
-  {w:"issue", t:"Problem, Thema", ex:"We need to discuss this issue.", et:"Aus altfranzösisch <b>issue</b> (Ausgang), lateinisch <i>exitus</i>, zu <i>exire</i> (hinausgehen).", ph:"ˈɪʃuː", rel:"exit, exitus (gleiche Wurzel exire)"},
-  {w:"item", t:"Gegenstand, Punkt auf einer Liste", ex:"The first item on the agenda is the budget.", et:"Aus lateinisch <b>item</b> (ebenso, außerdem), zu <i>is</i> (dieser).", ph:"ˈaɪtəm", rel:"itemize, itemised"},
-  {w:"method", t:"Methode, Verfahren", ex:"We use a new method to collect data.", et:"Aus griechisch <b>méthodos</b> (Weg, Verfahren), aus <i>metá</i> (nach) und <i>hodós</i> (Weg).", ph:"ˈmeθəd", rel:"methodical, methodology"},
-  {w:"entire", t:"ganz, vollständig", ex:"The entire team agreed.", et:"Aus altfranzösisch <b>entier</b>, lateinisch <i>integer</i> (unversehrt, ganz).", ph:"ɪnˈtaɪə", rel:"integer, integrity, integral (gleiche Wurzel integer)"},
-  {w:"nearly", t:"fast, beinahe", ex:"The project is nearly finished.", et:"Von altenglisch <b>neah</b> (nah), verwandt mit dt. <i>nah</i>.", ph:"ˈnɪəli", rel:"near, nearby, nearness"},
-  {w:"inexpensive", t:"preiswert, günstig", ex:"We offer inexpensive solutions.", et:"Aus <b>in-</b> (nicht) und <b>expensive</b>, zu lateinisch <i>expendere</i> (ausgeben).", ph:"ˌɪnikˈspensiv", rel:"expense, expensive, expend"},
-  {w:"former", t:"früher, ehemalig", ex:"The former director joined our board.", et:"Aus altenglisch <b>formest</b> (der erste), Superlativ zu <i>fore</i> (vor).", ph:"ˈfɔːmə", rel:"formerly, foremost, first (gleiche Wurzel fore)"},
-  {w:"suitable", t:"passend, geeignet", ex:"Is this room suitable for the meeting?", et:"Zu <b>suit</b> (passen), aus altfranzösisch <i>suite</i> (Folge), lateinisch <i>sequi</i> (folgen).", ph:"ˈsuːtəbl", rel:"suit, suite, suitability"},
-  {w:"complete", t:"ausfüllen, abschließen", ex:"Please complete the form before Friday.", et:"Aus lateinisch <b>completus</b> (vollendet), zu <i>complere</i> (vollenden, ausfüllen).", ph:"kəmˈpliːt", rel:"completion, complement (gleiche Wurzel complere)"}
-);
 DATA.en.B1.push(
   {w:"investigate", t:"untersuchen, nachforschen", ex:"The police will investigate the incident.", et:"Aus lateinisch <b>investigare</b> (aufspüren), zu <i>vestigium</i> (Spur).", ph:"ɪnˈvestɪeɪt", rel:"investigation, investigator, vestige (gleiche Wurzel vestigium)"},
   {w:"numerous", t:"zahlreich", ex:"Numerous customers complained.", et:"Aus lateinisch <b>numerosus</b>, zu <i>numerus</i> (Zahl).", ph:"ˈnjuːmərəs", rel:"number, numeral, numerate"},
@@ -1098,11 +1046,6 @@ DATA.en.B2.push(
   {w:"scrutinize", t:"genau prüfen", ex:"Auditors scrutinize every invoice.", et:"Aus lateinisch <b>scrutari</b> (durchsuchen), zu <i>scruta</i> (Gerümpel).", ph:"ˈskruːtɪnaɪz", rel:"scrutiny, scrutineer"}
 );
 
-DATA.en.A2.push(
-  {w:"present", t:"vorstellen, präsentieren", ex:"She will present the results on Monday.", et:"Aus altfranzösisch <b>presenter</b>, lateinisch <i>praesentare</i> (vorzeigen), zu <i>praesens</i> (anwesend).", ph:"prɪˈzent", rel:"presentation, presence, present (gegenwärtig)"},
-  {w:"employ", t:"beschäftigen, anstellen", ex:"The firm employs 200 people.", et:"Aus altfranzösisch <b>employer</b>, lateinisch <i>implicare</i> (verwickeln, anwenden), aus <i>in-</i> und <i>plicare</i> (falten).", ph:"ɪmˈplɔɪ", rel:"employee, employer, employment, implicate (gleiche Wurzel plicare)"},
-  {w:"recruit", t:"anwerben, einstellen", ex:"We recruit graduates every spring.", et:"Aus französisch <b>recruter</b> (wieder auffüllen), zu <i>recrue</i> (Nachschub).", ph:"rɪˈkruːt", rel:"recruitment, recruiter"}
-);
 DATA.en.B1.push(
   {w:"awaiting", t:"wartend, erwartend", ex:"The awaiting crowd fell silent.", et:"Zu <b>await</b>, aus altfranzösisch <i>awaitier</i> (lauern), zu <i>waitier</i> (warten).", ph:"əˈweɪtɪŋ", rel:"await, wait (gleiche Wurzel)"},
   {w:"briefed", t:"informiert, unterrichtet", ex:"A well-briefed team works faster.", et:"Zu <b>brief</b>, aus lateinisch <i>brevis</i> (kurz): ursprünglich eine knappe Anweisung.", ph:"briːft", rel:"briefing, brief, abbreviate (gleiche Wurzel brevis)"},
@@ -1140,13 +1083,6 @@ DATA.en.C1.push(
   {w:"terms of reference", t:"Aufgabenstellung, Mandat", ex:"The terms of reference define the scope of the study.", et:"Zusammengesetzt aus <b>terms</b> (Bedingungen), <b>of</b> und <b>reference</b> (Bezug, lateinisch <i>referre</i>).", ph:"tɜːmz əv ˈrefərəns", rel:"refer, reference, referral (gleiche Wurzel referre)"}
 );
 
-DATA.en.A2.push(
-  {w:"response", t:"Antwort, Reaktion", ex:"Thank you for your prompt response.", et:"Zu <b>respond</b>, aus lateinisch <i>respondere</i> (antworten).", ph:"rɪˈspɒns", rel:"respond, responsive, responsibility"},
-  {w:"annual", t:"jährlich", ex:"The annual report is published in May.", et:"Aus lateinisch <b>annualis</b>, zu <i>annus</i> (Jahr).", ph:"ˈænjuəl", rel:"annually, anniversary, annuity (gleiche Wurzel annus)"},
-  {w:"select", t:"auswählen", ex:"Please select one option from the list.", et:"Aus lateinisch <b>seligere</b> (auswählen), aus <i>se-</i> und <i>legere</i> (lesen, wählen).", ph:"sɪˈlekt", rel:"selection, selective, elect"},
-  {w:"handle", t:"behandeln, bewältigen", ex:"Our team can handle large orders.", et:"Von altenglisch <b>handlian</b>, zu <i>hand</i> (Hand); verwandt mit dt. <i>handeln</i>.", ph:"ˈhændl", rel:"handler, handling"},
-  {w:"identify", t:"identifizieren, feststellen", ex:"We identified three key risks.", et:"Aus lateinisch <b>identificare</b>, zu <i>idem</i> (derselbe) und <i>facere</i> (machen).", ph:"aɪˈdentɪfaɪ", rel:"identity, identical, identification"}
-);
 DATA.en.B1.push(
   {w:"determine", t:"bestimmen, feststellen", ex:"The court will determine liability.", et:"Aus lateinisch <b>determinare</b> (begrenzen, bestimmen), zu <i>terminus</i> (Grenze).", ph:"dɪˈtɜːmɪn", rel:"determined, determination, terminal (gleiche Wurzel terminus)"},
   {w:"establish", t:"gründen, etablieren, feststellen", ex:"The firm was established in 1990.", et:"Aus altfranzösisch <b>establir</b>, lateinisch <i>stabilire</i> (festmachen), zu <i>stabilis</i> (fest).", ph:"ɪˈstæblɪʃ", rel:"establishment, stable, stability (gleiche Wurzel stabilis)"},
@@ -1177,12 +1113,6 @@ DATA.en.B2.push(
   {w:"fabricate", t:"fälschen, erfinden; herstellen", ex:"The report was fabricated to hide losses.", et:"Aus lateinisch <b>fabricare</b> (anfertigen), zu <i>faber</i> (Handwerker).", ph:"ˈfæbrɪkeɪt", rel:"fabric, fabrication, fabricator (gleiche Wurzel faber)"}
 );
 
-DATA.en.A2.push(
-  {w:"eye contact", t:"Blickkontakt", ex:"Good speakers maintain eye contact.", et:"Zusammengesetzt aus <b>eye</b> (Auge, altenglisch <i>ēage</i>) und <b>contact</b> (Berührung, lateinisch <i>contactus</i>).", ph:"aɪ ˈkɒntækt", rel:"contact, contagion (gleiche Wurzel contingere)"},
-  {w:"heading", t:"Überschrift", ex:"Each section needs a clear heading.", et:"Zu <b>head</b> (Kopf), altenglisch <i>heafod</i>, verwandt mit dt. <i>Haupt</i>.", ph:"ˈhɛdɪŋ", rel:"head, headline, subheading"},
-  {w:"noise", t:"Störgeräusch, Störung", ex:"Background noise can distort the message.", et:"Aus altfranzösisch <b>noise</b> (Lärm, Streit), lateinisch <i>nausea</i> (Seekrankheit).", ph:"nɔɪz", rel:"noisy, noisome"},
-  {w:"interview", t:"Interview, Befragung", ex:"The interview lasted about an hour.", et:"Aus französisch <b>entrevue</b> (Begegnung), zu <i>voir</i> (sehen).", ph:"ˈɪntəvjuː", rel:"interviewer, interviewee, view, review"}
-);
 DATA.en.B1.push(
   {w:"body language", t:"Körpersprache", ex:"Relaxed body language builds trust.", et:"Zusammengesetzt aus <b>body</b> (Körper, altenglisch <i>bodig</i>) und <b>language</b> (Sprache, lateinisch <i>lingua</i>).", ph:"ˈbɒdi ˈlæŋwɪdʒ", rel:"language, linguistic, lingual"},
   {w:"abbreviation", t:"Abkürzung", ex:"Avoid unnecessary abbreviations in your report.", et:"Aus lateinisch <b>abbreviatio</b>, zu <i>brevis</i> (kurz).", ph:"əˌbriːviˈeɪʃən", rel:"brief, abbreviate (gleiche Wurzel brevis)"},
@@ -1394,10 +1324,10 @@ const LATIN_SPRUECHE = [
 /* Wortart je Karte (Noun, Adjective, Verb). Sprichwörter und Adverbien haben keine Angabe. */
 const POS_WORDS = {
   en: {
-    Noun: "rule of thumb|no-brainer|deference|hyperbole|alarmism|interplay|peril|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|apple|book|house|water|friend|day|village|journey|school|weather|gift|church|opportunity|issue|item|method|response|eye contact|heading|noise|interview|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
-    Adjective: "subversive|paramount|boastful|palliative|surrogate|nuanced|poised|perilous|imperative|daunting|volatile|turbulent|versatile|provisional|ruthless|explicit|empathetic|hierarchical|flawed|prospective|entire|inexpensive|former|suitable|annual|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert",
-    Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|complete|present|employ|recruit|select|handle|identify|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
-    Adverb: "seamlessly|moreover|consequently|hence|whatsoever|nearly|initially|extremely|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
+    Noun: "rule of thumb|no-brainer|deference|hyperbole|alarmism|interplay|peril|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
+    Adjective: "subversive|paramount|boastful|palliative|surrogate|nuanced|poised|perilous|imperative|daunting|volatile|turbulent|versatile|provisional|ruthless|explicit|empathetic|hierarchical|flawed|prospective|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert",
+    Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express",
+    Adverb: "seamlessly|moreover|consequently|hence|whatsoever|initially|extremely|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
   },
   es: {
     Noun: "casa|agua|libro|amigo|día|gato|viaje|trabajo|escuela|tiempo|regalo|iglesia|escrúpulo|ocaso|paradigma",
@@ -1622,11 +1552,11 @@ function buildDeck(){
   const lang = $("lang").value, level = $("level").value;
   // Latein: immer alle Karten (alle Level plus Sprichwörter), das Level gilt dort nicht
   const sayingMode = lang === "la";
-  // Den Idioms-Stapel gibt es nur für Englisch
-  const idiomOption = [...$("level").options].findIndex(o => o.value === "Idioms");
-  const idiomButton = $("level").parentNode.querySelectorAll(".dd-list button")[idiomOption];
-  if (idiomButton) idiomButton.hidden = lang !== "en";
-  if (lang !== "en" && level === "Idioms"){ $("level").value = "C1"; rebuildLevel(); buildDeck(); return; }
+  // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B1, Idioms gibt es nur dort
+  const hasLevel = lv => sayingMode ? lv !== "Idioms" : !!DATA[lang][lv];
+  const levelButtons = $("level").parentNode.querySelectorAll(".dd-list button");
+  [...$("level").options].forEach((o, i) => { if (levelButtons[i]) levelButtons[i].hidden = !hasLevel(o.value); });
+  if (!hasLevel(level)){ $("level").value = level === "Idioms" ? "C1" : "B1"; rebuildLevel(); buildDeck(); return; }
   setLevelEnabled(!sayingMode);
   document.body.classList.toggle("tallcards", sayingMode);
   let list;
@@ -1983,7 +1913,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.4.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.5.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
