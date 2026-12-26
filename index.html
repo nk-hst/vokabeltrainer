@@ -1236,7 +1236,9 @@ DATA.en.Idioms = [
   {w:"a bit of a stretch", t:"etwas zu viel verlangt; etwas weit hergeholt", ex:"Her smallest cub is finding sea ice school [a bit of a stretch]. (Our Oceans, Netflix) Calling the launch a success is [a bit of a stretch].", et:"Zu <b>stretch</b> (strecken, dehnen): Etwas geht über die eigenen Kräfte oder über die Wahrheit hinaus.", reg:"eher informell, auch im Business üblich"},
   {w:"one's two cents", t:"die eigene bescheidene Meinung; der eigene Senf (zu etwas)", ex:"I'd postpone the launch, but that's just [my two cents]. Can I add [my two cents] on the budget?", et:"Amerikanisches Englisch: <b>two cents</b> als kleiner Betrag, die Meinung wird also bescheiden angeboten. Britisch auch <i>my two pence</i>.", reg:"informell, auch im Business üblich"},
   {w:"bean counter", t:"Erbsenzähler (in der Finanzabteilung); jemand, der nur auf die Kosten schaut", ex:"The [bean counters] in head office rejected our training budget. Good managers are more than just [bean counters].", et:"Amerikanisches Englisch, wörtlich „<b>Bohnenzähler</b>“. Zielt auf Buchhalter und Controller. Ein allgemein kleinlicher Mensch ist eher ein <i>nitpicker</i>.", reg:"informell, abwertend"},
-  {w:"top dollar", t:"Höchstpreis, Spitzenpreis (für etwas zahlen oder bekommen)", ex:"Clients who pay [top dollar] expect excellent service. Good engineers can command [top dollar] in this market.", et:"Amerikanisches Englisch: <b>top</b> (höchster) und <i>dollar</i>, also der höchste Betrag, der gezahlt wird. Ohne Artikel und immer im Singular: <i>pay top dollar</i>.", reg:"informell, auch im Business üblich"}
+  {w:"top dollar", t:"Höchstpreis, Spitzenpreis (für etwas zahlen oder bekommen)", ex:"Clients who pay [top dollar] expect excellent service. Good engineers can command [top dollar] in this market.", et:"Amerikanisches Englisch: <b>top</b> (höchster) und <i>dollar</i>, also der höchste Betrag, der gezahlt wird. Ohne Artikel und immer im Singular: <i>pay top dollar</i>.", reg:"informell, auch im Business üblich"},
+  {w:"have bigger fish to fry", t:"Wichtigeres zu tun haben", ex:"Let's not argue about the font, we [have bigger fish to fry]. The CEO won't join the call, she [has bigger fish to fry].", et:"Wörtlich „<b>größere Fische</b> zu braten haben“. Auch mit <i>other</i> statt <i>bigger</i>.", reg:"informell, auch im Business üblich"},
+  {w:"boil the ocean", t:"sich viel zu viel auf einmal vornehmen, ein Vorhaben uferlos anlegen", ex:"Let's start with one market instead of trying to [boil the ocean]. We don't need to [boil the ocean], a quick analysis will do.", et:"Wörtlich „den <b>Ozean</b> zum Kochen bringen“, also etwas Unmögliches versuchen. Meist als Warnung: <i>Let's not boil the ocean</i>.", reg:"informell, typischer Business-Jargon"}
 ];
 DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
@@ -1916,7 +1918,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.5.3"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.5.4"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
