@@ -306,7 +306,7 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
 </main>
 
 <script>
-/* ---------- Daten: w = Vokabel, t = Bedeutung, ex = Beispiel, et = Etymologie ---------- */
+/* ---------- Daten: w = Vokabel, t = Bedeutung, ex = Beispiel, et = Etymologie, alt = weitere Beispielsätze (optional) ---------- */
 const DATA = {
   de: {
     A1: [
@@ -383,51 +383,51 @@ const DATA = {
       {w:"sophisticated", t:"anspruchsvoll, kultiviert", ex:"It is a sophisticated system.", et:"Zu <b>sophisticate</b>, aus mittellateinisch <i>sophisticus</i>, griechisch <i>sophós</i> (weise, klug)."}
     ],
     C2: [
-      {w:"meticulous", t:"peinlich genau, akribisch", ex:"She is meticulous about details.", et:"Aus lateinisch <b>meticulosus</b> (furchtsam), zu <i>metus</i> (Furcht). Der Sinn wandelte sich von \u201eängstlich\u201c zu \u201esorgfältig\u201c."},
-      {w:"ubiquitous", t:"allgegenwärtig", ex:"Smartphones are ubiquitous today.", et:"Aus lateinisch <b>ubique</b> (überall), zu <i>ubi</i> (wo)."},
-      {w:"perfunctory", t:"oberflächlich, flüchtig", ex:"He gave a perfunctory nod.", et:"Aus lateinisch <b>perfunctorius</b>, zu <i>perfungi</i> (etwas hinter sich bringen, verrichten)."},
-      {w:"quintessence", t:"das Wesentliche, der Kern", ex:"This is the quintessence of his theory.", et:"Aus mittellateinisch <b>quinta essentia</b>, \u201efünfte Essenz\u201c, nach der Lehre des Aristoteles der Äther."},
-      {w:"ephemeral", t:"vergänglich, kurzlebig", ex:"Fame can be ephemeral.", et:"Aus griechisch <b>éphēmeros</b>, \u201eeinen Tag dauernd\u201c, zu <i>epi</i> und <i>hēmera</i> (Tag)."},
-      {w:"serendipity", t:"glücklicher Zufall", ex:"Finding the book was pure serendipity.", et:"1754 von Horace Walpole geprägt, nach dem persischen Märchen \u201eSerendip\u201c (Sri Lanka)."},
-      {w:"ambivalent", t:"zwiespältig, gegensätzlich empfunden", ex:"I feel ambivalent about the plan.", et:"Aus lateinisch <b>ambi-</b> (beide) und <i>valere</i> (gelten). Der Begriff wurde 1910 vom Psychiater Eugen Bleuler geprägt."},
-      {w:"nonchalant", t:"lässig, unbekümmert", ex:"He answered with a nonchalant shrug.", et:"Aus französisch <b>nonchalant</b>, zu <i>nonchaloir</i> (sich nicht kümmern), aus lateinisch <i>calere</i> (warm sein)."},
-      {w:"obsolete", t:"veraltet, überholt", ex:"The old software is obsolete.", et:"Aus lateinisch <b>obsoletus</b> (abgenutzt), zu <i>obsolescere</i> (außer Gebrauch kommen)."},
-      {w:"paradigm", t:"Muster, Denkmodell", ex:"This is a new paradigm in medicine.", et:"Aus griechisch <b>paradeigma</b> (Beispiel, Muster), zu <i>paradeiknynai</i> (nebeneinander zeigen)."},
-      {w:"pragmatic", t:"praktisch, lösungsorientiert", ex:"She takes a pragmatic approach.", et:"Aus griechisch <b>pragmatikós</b>, zu <i>prágma</i> (Handlung), zu <i>prasséin</i> (tun)."},
-      {w:"resilient", t:"widerstandsfähig, belastbar", ex:"Children are often very resilient.", et:"Aus lateinisch <b>resiliens</b>, zu <i>resilire</i> (zurückspringen, abprallen)."},
-      {w:"tenacious", t:"hartnäckig, zäh", ex:"He is a tenacious negotiator.", et:"Aus lateinisch <b>tenax</b> (festhaltend), zu <i>tenere</i> (halten)."},
-      {w:"verbose", t:"weitschweifig, wortreich", ex:"The report is unnecessarily verbose.", et:"Aus lateinisch <b>verbosus</b>, zu <i>verbum</i> (Wort)."},
-      {w:"candid", t:"offen, aufrichtig", ex:"She gave a candid answer.", et:"Aus lateinisch <b>candidus</b> (weiss, rein, aufrichtig), zu <i>candere</i> (glänzen)."},
-      {w:"deleterious", t:"schädlich, verderblich", ex:"Smoking is deleterious to health.", et:"Aus griechisch <b>dēlētērios</b> (schädlich), zu <i>dēlomai</i> (verletzen)."},
-      {w:"esoteric", t:"nur wenigen verständlich, schwer zugänglich", ex:"The book uses esoteric terminology.", et:"Aus griechisch <b>esōterikos</b> (das Innere betreffend), zu <i>esō</i> (innen)."},
-      {w:"exacerbate", t:"verschlimmern, verschärfen", ex:"The delay exacerbated the crisis.", et:"Aus lateinisch <b>exacerbare</b> (verbittern, verschlimmern), zu <i>acerbus</i> (herb, bitter)."},
-      {w:"facetious", t:"scherzhaft, witzelnd", ex:"His facetious remark annoyed everyone.", et:"Aus lateinisch <b>facetus</b> (witzig, geistreich), zu <i>facetiae</i> (Witz)."},
-      {w:"gregarious", t:"gesellig, kontaktfreudig", ex:"She is a gregarious person.", et:"Aus lateinisch <b>gregarius</b> (zur Herde gehörig), zu <i>grex</i> (Herde)."},
-      {w:"hackneyed", t:"abgedroschen, allzu bekannt", ex:"The speech was full of hackneyed phrases.", et:"Zu <b>hackney</b> (Mietpferd), das durch häufigen Gebrauch abgenutzt war."},
-      {w:"impetuous", t:"ungestüm, vorschnell", ex:"His impetuous decision surprised us.", et:"Aus lateinisch <b>impetuosus</b>, zu <i>impetus</i> (Angriff, Ungestüm)."},
-      {w:"incongruous", t:"unpassend, unstimmig", ex:"The modern building looks incongruous here.", et:"Aus lateinisch <b>incongruus</b>, aus <i>in-</i> (nicht) und <i>congruere</i> (übereinstimmen)."},
-      {w:"laconic", t:"wortkarg, knapp", ex:"His laconic reply ended the debate.", et:"Nach den <b>Lakonen</b>, den Spartanern, die für ihre knappe Ausdrucksweise bekannt waren."},
-      {w:"lucid", t:"klar, verständlich", ex:"She gave a lucid explanation.", et:"Aus lateinisch <b>lucidus</b> (hell, klar), zu <i>lux</i> (Licht)."},
-      {w:"magnanimous", t:"großherzig, edelmütig", ex:"He was magnanimous in defeat.", et:"Aus lateinisch <b>magnanimus</b>, aus <i>magnus</i> (groß) und <i>animus</i> (Geist, Seele)."},
-      {w:"obfuscate", t:"verschleiern, verdunkeln", ex:"The report obfuscates the real costs.", et:"Aus lateinisch <b>obfuscare</b>, zu <i>fuscus</i> (dunkel, braun)."},
-      {w:"ostensible", t:"angeblich, vorgeschoben", ex:"His ostensible reason was illness.", et:"Zu lateinisch <b>ostendere</b> (zeigen), also \u201evorgezeigt\u201c, nicht unbedingt wahr."},
-      {w:"pernicious", t:"verderblich, schädlich", ex:"Rumours can have a pernicious effect.", et:"Aus lateinisch <b>perniciosus</b>, zu <i>pernicies</i> (Verderben)."},
-      {w:"quixotic", t:"idealistisch, aber wirklichkeitsfremd", ex:"It was a quixotic plan.", et:"Nach <b>Don Quijote</b>, dem Ritter aus dem Roman von Miguel de Cervantes."},
-      {w:"rudimentary", t:"rudimentär, unausgereift", ex:"He has only rudimentary knowledge of French.", et:"Zu lateinisch <b>rudimentum</b> (erste Übung), zu <i>rudis</i> (roh, unfertig)."},
-      {w:"surreptitious", t:"heimlich, verstohlen", ex:"He made a surreptitious glance at the clock.", et:"Aus lateinisch <b>surrepticius</b>, zu <i>subripere</i> (heimlich entwenden)."},
-      {w:"vindicate", t:"rechtfertigen, rehabilitieren", ex:"The results vindicated her theory.", et:"Aus lateinisch <b>vindicare</b> (beanspruchen, rächen), zu <i>vindex</i> (Beschützer)."},
-      {w:"vicarious", t:"stellvertretend, nachempfunden", ex:"She felt a vicarious thrill watching the race.", et:"Aus lateinisch <b>vicarius</b> (Stellvertreter), zu <i>vicis</i> (Wechsel, Reihe)."},
-      {w:"vernacular", t:"Umgangssprache, Mundart", ex:"The novel is written in the vernacular of rural Scotland.", et:"Aus lateinisch <b>vernaculus</b> (einheimisch, im Haus geboren), zu <i>verna</i> (im Haus geborener Sklave)."},
-      {w:"larceny", t:"Diebstahl beweglicher Sachen", ex:"He was charged with larceny after taking goods from the store.", et:"Aus anglonormannisch <b>larcin</b>, aus lateinisch <i>latrocinium</i> (Raub, Räuberei), zu <i>latro</i> (Söldner, Räuber)."},
-      {w:"sanguine", t:"zuversichtlich, optimistisch", ex:"The manager remained sanguine about the launch.", et:"Aus lateinisch <b>sanguineus</b> (blutrot), zu <i>sanguis</i> (Blut). Nach der antiken Säftelehre galt ein hoher Blutanteil als Zeichen eines heiteren Gemüts."},
-      {w:"pellucid", t:"durchsichtig, klar; leicht verständlich", ex:"The lake was pellucid in the morning light.", et:"Aus lateinisch <b>pellucidus</b> (durchscheinend), aus <i>per-</i> (hindurch) und <i>lucidus</i> (hell, glänzend)."},
-      {w:"sycophant", t:"Schmeichler, Speichellecker", ex:"Surrounded by sycophants, the director stopped listening to criticism.", et:"Aus griechisch <b>sykophántēs</b> (Angeber, Ankläger). Die Herkunft der Wortteile ist umstritten, eine sichere Deutung gibt es nicht."},
-      {w:"recalcitrant", t:"widerspenstig, störrisch", ex:"The recalcitrant staff resisted every reform.", et:"Zu lateinisch <b>recalcitrare</b> (mit den Hinterbeinen ausschlagen), aus <i>re-</i> (zurück) und <i>calx</i> (Ferse)."},
-      {w:"sagacious", t:"scharfsinnig, klug", ex:"The sagacious investor sold before the crash.", et:"Aus lateinisch <b>sagax</b> (spürsinnig, scharfsinnig), zu <i>sagire</i> (scharf wahrnehmen)."},
-      {w:"garrulous", t:"geschwätzig, redselig", ex:"The garrulous neighbour talked for an hour.", et:"Aus lateinisch <b>garrulus</b> (schwatzhaft), zu <i>garrire</i> (schwatzen)."},
-      {w:"ineffable", t:"unbeschreiblich, unsagbar", ex:"She felt an ineffable sense of peace.", et:"Aus lateinisch <b>ineffabilis</b> (unaussprechlich), aus <i>in-</i> (nicht), <i>ex-</i> (heraus) und <i>fari</i> (sprechen)."},
-      {w:"perfidious", t:"treulos, hinterhältig", ex:"The perfidious partner sold the company's secrets.", et:"Aus lateinisch <b>perfidiosus</b>, zu <i>perfidus</i> (treulos), aus <i>per-</i> (verkehrt) und <i>fides</i> (Treue)."},
-      {w:"acrimonious", t:"bitter, scharf, gehässig", ex:"The negotiations ended in an acrimonious dispute.", et:"Aus mittellateinisch <b>acrimoniosus</b>, zu lateinisch <i>acrimonia</i> (Schärfe), zu <i>acer</i> (scharf, heftig)."}
+      {w:"meticulous", t:"peinlich genau, akribisch", ex:"She is meticulous about details.", alt:["The launch succeeded thanks to months of meticulous planning.", "The archive was the work of a meticulous librarian who labelled every single box."], et:"Aus lateinisch <b>meticulosus</b> (furchtsam), zu <i>metus</i> (Furcht). Der Sinn wandelte sich von \u201eängstlich\u201c zu \u201esorgfältig\u201c."},
+      {w:"ubiquitous", t:"allgegenwärtig", ex:"Smartphones are ubiquitous today.", alt:["The company's ubiquitous adverts have made its logo instantly recognisable.", "Coffee chains have become so ubiquitous that small cafés struggle to survive."], et:"Aus lateinisch <b>ubique</b> (überall), zu <i>ubi</i> (wo)."},
+      {w:"perfunctory", t:"oberflächlich, flüchtig", ex:"He gave a perfunctory nod.", alt:["The safety inspection was perfunctory and missed several obvious defects.", "After a perfunctory apology, the airline refused to discuss compensation."], et:"Aus lateinisch <b>perfunctorius</b>, zu <i>perfungi</i> (etwas hinter sich bringen, verrichten)."},
+      {w:"quintessence", t:"das Wesentliche, der Kern", ex:"This is the quintessence of his theory.", alt:["For many visitors, a village pub is the quintessence of English life.", "The final chapter distils the quintessence of thirty years of research."], et:"Aus mittellateinisch <b>quinta essentia</b>, \u201efünfte Essenz\u201c, nach der Lehre des Aristoteles der Äther."},
+      {w:"ephemeral", t:"vergänglich, kurzlebig", ex:"Fame can be ephemeral.", alt:["Social media trends are so ephemeral that campaigns can be outdated within days.", "The artist works with ice and sand to create ephemeral sculptures."], et:"Aus griechisch <b>éphēmeros</b>, \u201eeinen Tag dauernd\u201c, zu <i>epi</i> und <i>hēmera</i> (Tag)."},
+      {w:"serendipity", t:"glücklicher Zufall", ex:"Finding the book was pure serendipity.", alt:["By a stroke of serendipity, the two founders sat next to each other on a train.", "Many scientific breakthroughs owe as much to serendipity as to careful planning."], et:"1754 von Horace Walpole geprägt, nach dem persischen Märchen \u201eSerendip\u201c (Sri Lanka)."},
+      {w:"ambivalent", t:"zwiespältig, gegensätzlich empfunden", ex:"I feel ambivalent about the plan.", alt:["Voters remain deeply ambivalent towards the reform.", "Her ambivalent response left us unsure whether she would sign."], et:"Aus lateinisch <b>ambi-</b> (beide) und <i>valere</i> (gelten). Der Begriff wurde 1910 vom Psychiater Eugen Bleuler geprägt."},
+      {w:"nonchalant", t:"lässig, unbekümmert", ex:"He answered with a nonchalant shrug.", alt:["He tried to sound nonchalant, but his hands were shaking.", "She was surprisingly nonchalant about losing her biggest client."], et:"Aus französisch <b>nonchalant</b>, zu <i>nonchaloir</i> (sich nicht kümmern), aus lateinisch <i>calere</i> (warm sein)."},
+      {w:"obsolete", t:"veraltet, überholt", ex:"The old software is obsolete.", alt:["Streaming has made DVD players all but obsolete.", "We are still paying to store obsolete spare parts that nobody orders."], et:"Aus lateinisch <b>obsoletus</b> (abgenutzt), zu <i>obsolescere</i> (außer Gebrauch kommen)."},
+      {w:"paradigm", t:"Muster, Denkmodell", ex:"This is a new paradigm in medicine.", alt:["Remote work has caused a paradigm shift in how companies hire.", "His theory challenged the dominant paradigm in economics."], et:"Aus griechisch <b>paradeigma</b> (Beispiel, Muster), zu <i>paradeiknynai</i> (nebeneinander zeigen)."},
+      {w:"pragmatic", t:"praktisch, lösungsorientiert", ex:"She takes a pragmatic approach.", alt:["Let's be pragmatic and launch with the features we already have.", "The minister is known as a pragmatic politician who puts results before ideology."], et:"Aus griechisch <b>pragmatikós</b>, zu <i>prágma</i> (Handlung), zu <i>prasséin</i> (tun)."},
+      {w:"resilient", t:"widerstandsfähig, belastbar", ex:"Children are often very resilient.", alt:["We need a more resilient supply chain that can cope with sudden shortages.", "Despite rising interest rates, the housing market has proved remarkably resilient."], et:"Aus lateinisch <b>resiliens</b>, zu <i>resilire</i> (zurückspringen, abprallen)."},
+      {w:"tenacious", t:"hartnäckig, zäh", ex:"He is a tenacious negotiator.", alt:["Her tenacious pursuit of the truth finally exposed the scandal.", "The myth is surprisingly tenacious, even though it was disproved long ago."], et:"Aus lateinisch <b>tenax</b> (festhaltend), zu <i>tenere</i> (halten)."},
+      {w:"verbose", t:"weitschweifig, wortreich", ex:"The report is unnecessarily verbose.", alt:["Cut the introduction: it is too verbose for a one-page summary.", "Our verbose guide turned a ten-minute tour into an hour-long lecture."], et:"Aus lateinisch <b>verbosus</b>, zu <i>verbum</i> (Wort)."},
+      {w:"candid", t:"offen, aufrichtig", ex:"She gave a candid answer.", alt:["To be candid, I don't think the plan will work.", "We had a candid conversation about why the project had failed."], et:"Aus lateinisch <b>candidus</b> (weiss, rein, aufrichtig), zu <i>candere</i> (glänzen)."},
+      {w:"deleterious", t:"schädlich, verderblich", ex:"Smoking is deleterious to health.", alt:["Constant interruptions have a deleterious effect on concentration.", "The new tax could prove deleterious to small businesses."], et:"Aus griechisch <b>dēlētērios</b> (schädlich), zu <i>dēlomai</i> (verletzen)."},
+      {w:"esoteric", t:"nur wenigen verständlich, schwer zugänglich", ex:"The book uses esoteric terminology.", alt:["The debate soon drifted into esoteric details that only specialists could follow.", "His interests are rather esoteric: he collects medieval tax records."], et:"Aus griechisch <b>esōterikos</b> (das Innere betreffend), zu <i>esō</i> (innen)."},
+      {w:"exacerbate", t:"verschlimmern, verschärfen", ex:"The delay exacerbated the crisis.", alt:["Cutting staff now would only exacerbate the backlog.", "Tensions between the two teams were exacerbated by poor communication."], et:"Aus lateinisch <b>exacerbare</b> (verbittern, verschlimmern), zu <i>acerbus</i> (herb, bitter)."},
+      {w:"facetious", t:"scherzhaft, witzelnd", ex:"His facetious remark annoyed everyone.", alt:["I was being facetious when I suggested moving the office to Hawaii.", "Please don't be facetious; this is a serious complaint."], et:"Aus lateinisch <b>facetus</b> (witzig, geistreich), zu <i>facetiae</i> (Witz)."},
+      {w:"gregarious", t:"gesellig, kontaktfreudig", ex:"She is a gregarious person.", alt:["Sales suits him because he is naturally gregarious and loves meeting people.", "Unlike her gregarious brother, she prefers a quiet evening at home."], et:"Aus lateinisch <b>gregarius</b> (zur Herde gehörig), zu <i>grex</i> (Herde)."},
+      {w:"hackneyed", t:"abgedroschen, allzu bekannt", ex:"The speech was full of hackneyed phrases.", alt:["The film relies on a hackneyed plot about a detective's last case.", "\"Think outside the box\" has become so hackneyed that it means almost nothing."], et:"Zu <b>hackney</b> (Mietpferd), das durch häufigen Gebrauch abgenutzt war."},
+      {w:"impetuous", t:"ungestüm, vorschnell", ex:"His impetuous decision surprised us.", alt:["In his impetuous youth, he quit three jobs in a single year.", "Don't be impetuous: sleep on it before you sign the contract."], et:"Aus lateinisch <b>impetuosus</b>, zu <i>impetus</i> (Angriff, Ungestüm)."},
+      {w:"incongruous", t:"unpassend, unstimmig", ex:"The modern building looks incongruous here.", alt:["His cheerful tone seemed incongruous with the bad news he was delivering.", "She wore an incongruous mix of a formal jacket and beach sandals."], et:"Aus lateinisch <b>incongruus</b>, aus <i>in-</i> (nicht) und <i>congruere</i> (übereinstimmen)."},
+      {w:"laconic", t:"wortkarg, knapp", ex:"His laconic reply ended the debate.", alt:["Asked how the merger talks were going, she gave a laconic \"slowly\".", "The farmer was a laconic man who rarely used two words where one would do."], et:"Nach den <b>Lakonen</b>, den Spartanern, die für ihre knappe Ausdrucksweise bekannt waren."},
+      {w:"lucid", t:"klar, verständlich", ex:"She gave a lucid explanation.", alt:["The book offers a remarkably lucid account of the financial crisis.", "Even at 95, he was perfectly lucid and could recall every detail."], et:"Aus lateinisch <b>lucidus</b> (hell, klar), zu <i>lux</i> (Licht)."},
+      {w:"magnanimous", t:"großherzig, edelmütig", ex:"He was magnanimous in defeat.", alt:["In a magnanimous gesture, she shared the prize money with her rivals.", "It was magnanimous of him to forgive the colleague who had blamed him."], et:"Aus lateinisch <b>magnanimus</b>, aus <i>magnus</i> (groß) und <i>animus</i> (Geist, Seele)."},
+      {w:"obfuscate", t:"verschleiern, verdunkeln", ex:"The report obfuscates the real costs.", alt:["Stop trying to obfuscate the issue and answer the question.", "The terms and conditions seem designed to obfuscate rather than inform."], et:"Aus lateinisch <b>obfuscare</b>, zu <i>fuscus</i> (dunkel, braun)."},
+      {w:"ostensible", t:"angeblich, vorgeschoben", ex:"His ostensible reason was illness.", alt:["The ostensible purpose of the trip was research, but they spent most days at the beach.", "Behind the ostensible unity of the board lay a bitter power struggle."], et:"Zu lateinisch <b>ostendere</b> (zeigen), also \u201evorgezeigt\u201c, nicht unbedingt wahr."},
+      {w:"pernicious", t:"verderblich, schädlich", ex:"Rumours can have a pernicious effect.", alt:["The most pernicious myth in management is that long hours prove commitment.", "Corruption is pernicious because it slowly destroys trust in institutions."], et:"Aus lateinisch <b>perniciosus</b>, zu <i>pernicies</i> (Verderben)."},
+      {w:"quixotic", t:"idealistisch, aber wirklichkeitsfremd", ex:"It was a quixotic plan.", alt:["He spent his savings on a quixotic attempt to revive the village cinema.", "Running for president without a party may seem quixotic, but she won two million votes."], et:"Nach <b>Don Quijote</b>, dem Ritter aus dem Roman von Miguel de Cervantes."},
+      {w:"rudimentary", t:"rudimentär, unausgereift", ex:"He has only rudimentary knowledge of French.", alt:["The first prototype was rudimentary, but it proved that the idea worked.", "The field hospital had only rudimentary equipment and no running water."], et:"Zu lateinisch <b>rudimentum</b> (erste Übung), zu <i>rudis</i> (roh, unfertig)."},
+      {w:"surreptitious", t:"heimlich, verstohlen", ex:"He made a surreptitious glance at the clock.", alt:["The journalist had made surreptitious recordings of the meetings.", "Their surreptitious romance was the worst-kept secret in the office."], et:"Aus lateinisch <b>surrepticius</b>, zu <i>subripere</i> (heimlich entwenden)."},
+      {w:"vindicate", t:"rechtfertigen, rehabilitieren", ex:"The results vindicated her theory.", alt:["The audit fully vindicated the accountant, who had been accused of fraud.", "She felt vindicated when the competitor's cheaper product failed."], et:"Aus lateinisch <b>vindicare</b> (beanspruchen, rächen), zu <i>vindex</i> (Beschützer)."},
+      {w:"vicarious", t:"stellvertretend, nachempfunden", ex:"She felt a vicarious thrill watching the race.", alt:["Many parents take vicarious pride in their children's achievements.", "Travel blogs offer a vicarious escape to people stuck at their desks."], et:"Aus lateinisch <b>vicarius</b> (Stellvertreter), zu <i>vicis</i> (Wechsel, Reihe)."},
+      {w:"vernacular", t:"Umgangssprache, Mundart", ex:"The novel is written in the vernacular of rural Scotland.", alt:["In the vernacular of the start-up world, a failed idea is a \"learning\".", "Dante chose to write in the vernacular rather than in Latin."], et:"Aus lateinisch <b>vernaculus</b> (einheimisch, im Haus geboren), zu <i>verna</i> (im Haus geborener Sklave)."},
+      {w:"larceny", t:"Diebstahl beweglicher Sachen", ex:"He was charged with larceny after taking goods from the store.", alt:["Stealing a parked bicycle can count as petty larceny.", "The warehouse manager was convicted of larceny and ordered to repay the money."], et:"Aus anglonormannisch <b>larcin</b>, aus lateinisch <i>latrocinium</i> (Raub, Räuberei), zu <i>latro</i> (Söldner, Räuber)."},
+      {w:"sanguine", t:"zuversichtlich, optimistisch", ex:"The manager remained sanguine about the launch.", alt:["Analysts are less sanguine about the company's long-term prospects.", "Her sanguine forecast assumed that demand would double within a year."], et:"Aus lateinisch <b>sanguineus</b> (blutrot), zu <i>sanguis</i> (Blut). Nach der antiken Säftelehre galt ein hoher Blutanteil als Zeichen eines heiteren Gemüts."},
+      {w:"pellucid", t:"durchsichtig, klar; leicht verständlich", ex:"The lake was pellucid in the morning light.", alt:["His pellucid prose makes even quantum physics a pleasure to read.", "We could see the coral through the pellucid water."], et:"Aus lateinisch <b>pellucidus</b> (durchscheinend), aus <i>per-</i> (hindurch) und <i>lucidus</i> (hell, glänzend)."},
+      {w:"sycophant", t:"Schmeichler, Speichellecker", ex:"Surrounded by sycophants, the director stopped listening to criticism.", alt:["He is no sycophant: he tells the boss exactly what he thinks.", "The dictator rewarded every sycophant with a post in the ministry."], et:"Aus griechisch <b>sykophántēs</b> (Angeber, Ankläger). Die Herkunft der Wortteile ist umstritten, eine sichere Deutung gibt es nicht."},
+      {w:"recalcitrant", t:"widerspenstig, störrisch", ex:"The recalcitrant staff resisted every reform.", alt:["It took an hour to coax the recalcitrant printer back to life.", "The mediator met privately with the most recalcitrant members of the union."], et:"Zu lateinisch <b>recalcitrare</b> (mit den Hinterbeinen ausschlagen), aus <i>re-</i> (zurück) und <i>calx</i> (Ferse)."},
+      {w:"sagacious", t:"scharfsinnig, klug", ex:"The sagacious investor sold before the crash.", alt:["Her sagacious advice saved the family business from bankruptcy.", "Few leaders have been as sagacious in choosing their advisers."], et:"Aus lateinisch <b>sagax</b> (spürsinnig, scharfsinnig), zu <i>sagire</i> (scharf wahrnehmen)."},
+      {w:"garrulous", t:"geschwätzig, redselig", ex:"The garrulous neighbour talked for an hour.", alt:["Our taxi driver was so garrulous that I knew his life story by the time we arrived.", "Wine made the normally silent accountant positively garrulous."], et:"Aus lateinisch <b>garrulus</b> (schwatzhaft), zu <i>garrire</i> (schwatzen)."},
+      {w:"ineffable", t:"unbeschreiblich, unsagbar", ex:"She felt an ineffable sense of peace.", alt:["Standing beneath the northern lights, we were struck by their ineffable beauty.", "There is something ineffable about live music that no recording can capture."], et:"Aus lateinisch <b>ineffabilis</b> (unaussprechlich), aus <i>in-</i> (nicht), <i>ex-</i> (heraus) und <i>fari</i> (sprechen)."},
+      {w:"perfidious", t:"treulos, hinterhältig", ex:"The perfidious partner sold the company's secrets.", alt:["The king never forgave his perfidious adviser for siding with the enemy.", "Leaking the plans to a rival was a perfidious act."], et:"Aus lateinisch <b>perfidiosus</b>, zu <i>perfidus</i> (treulos), aus <i>per-</i> (verkehrt) und <i>fides</i> (Treue)."},
+      {w:"acrimonious", t:"bitter, scharf, gehässig", ex:"The negotiations ended in an acrimonious dispute.", alt:["After an acrimonious divorce, they communicated only through their lawyers.", "The debate became increasingly acrimonious as both sides traded accusations."], et:"Aus mittellateinisch <b>acrimoniosus</b>, zu lateinisch <i>acrimonia</i> (Schärfe), zu <i>acer</i> (scharf, heftig)."}
     ]
   },
   es: {
@@ -907,16 +907,16 @@ const BUSINESS = {
       {w:"adjourn", t:"vertagen, unterbrechen", ex:"The meeting was adjourned until Monday.", et:"Aus altfranzösisch <b>ajourner</b>, zu <i>jour</i> (Tag): auf einen anderen Tag verschieben."}
     ],
     C2: [
-      {w:"indemnify", t:"entschädigen, schadlos halten", ex:"The insurer agreed to indemnify the client against losses.", et:"Aus lateinisch <b>indemnis</b> (unbeschädigt, schadlos), aus <i>in-</i> und <i>damnum</i> (Schaden)."},
-      {w:"stipulate", t:"festlegen, vertraglich vereinbaren", ex:"The contract stipulates a 30-day notice period.", et:"Aus lateinisch <b>stipulari</b> (fest zusagen, förmlich vereinbaren)."},
-      {w:"liquidate", t:"liquidieren, auflösen; in Bargeld umwandeln", ex:"The company was liquidated after its bankruptcy.", et:"Aus mittellateinisch <b>liquidare</b> (flüssig machen, klären), zu lateinisch <i>liquidus</i> (flüssig)."},
-      {w:"divest", t:"veräußern, sich trennen von (Anteilen)", ex:"The fund divested its shares in the oil sector.", et:"Aus lateinisch <b>devestire</b> (entkleiden), aus <i>de-</i> und <i>vestis</i> (Kleid)."},
-      {w:"procure", t:"beschaffen, besorgen", ex:"The department procured new software.", et:"Aus altfranzösisch <b>procurer</b>, lateinisch <i>procurare</i> (sorgen für), zu <i>cura</i> (Sorge)."},
-      {w:"mitigate", t:"abmildern, mindern", ex:"The company took steps to mitigate the risk.", et:"Aus lateinisch <b>mitigare</b> (mildern), zu <i>mitis</i> (mild)."},
-      {w:"ratify", t:"ratifizieren, bestätigen", ex:"Parliament ratified the agreement.", et:"Aus mittellateinisch <b>ratificare</b>, aus <i>ratus</i> (gültig, berechnet) und <i>facere</i> (machen)."},
-      {w:"solvency", t:"Zahlungsfähigkeit, Solvenz", ex:"Investors questioned the bank's solvency.", et:"Zu <b>solvent</b>, aus lateinisch <i>solvere</i> (lösen, bezahlen)."},
-      {w:"remunerate", t:"vergüten, entlohnen", ex:"Board members are remunerated for their time.", et:"Aus lateinisch <b>remunerari</b> (belohnen), zu <i>munus</i> (Geschenk, Pflicht)."},
-      {w:"arbitrate", t:"schlichten, als Schiedsrichter entscheiden", ex:"An independent panel will arbitrate the dispute.", et:"Aus lateinisch <b>arbitrari</b> (urteilen, entscheiden), zu <i>arbiter</i> (Schiedsrichter)."}
+      {w:"indemnify", t:"entschädigen, schadlos halten", ex:"The insurer agreed to indemnify the client against losses.", alt:["Under clause 9, the supplier must indemnify us for any damage caused by faulty parts.", "The former owners were indemnified against all future claims."], et:"Aus lateinisch <b>indemnis</b> (unbeschädigt, schadlos), aus <i>in-</i> und <i>damnum</i> (Schaden)."},
+      {w:"stipulate", t:"festlegen, vertraglich vereinbaren", ex:"The contract stipulates a 30-day notice period.", alt:["The regulations stipulate that all visitors must wear a helmet.", "In her will, she stipulated that the house should never be sold."], et:"Aus lateinisch <b>stipulari</b> (fest zusagen, förmlich vereinbaren)."},
+      {w:"liquidate", t:"liquidieren, auflösen; in Bargeld umwandeln", ex:"The company was liquidated after its bankruptcy.", alt:["He had to liquidate his share portfolio to pay the tax bill.", "Unable to find a buyer, the owners decided to liquidate the business."], et:"Aus mittellateinisch <b>liquidare</b> (flüssig machen, klären), zu lateinisch <i>liquidus</i> (flüssig)."},
+      {w:"divest", t:"veräußern, sich trennen von (Anteilen)", ex:"The fund divested its shares in the oil sector.", alt:["Regulators forced the group to divest itself of two subsidiaries.", "Students are urging the university to divest from fossil fuels."], et:"Aus lateinisch <b>devestire</b> (entkleiden), aus <i>de-</i> und <i>vestis</i> (Kleid)."},
+      {w:"procure", t:"beschaffen, besorgen", ex:"The department procured new software.", alt:["It took the hospital weeks to procure enough protective masks.", "All raw materials are procured from certified local suppliers."], et:"Aus altfranzösisch <b>procurer</b>, lateinisch <i>procurare</i> (sorgen für), zu <i>cura</i> (Sorge)."},
+      {w:"mitigate", t:"abmildern, mindern", ex:"The company took steps to mitigate the risk.", alt:["Planting trees can help to mitigate the effects of extreme heat in cities.", "The damage was mitigated by the quick response of the fire brigade."], et:"Aus lateinisch <b>mitigare</b> (mildern), zu <i>mitis</i> (mild)."},
+      {w:"ratify", t:"ratifizieren, bestätigen", ex:"Parliament ratified the agreement.", alt:["The merger must be ratified by the shareholders before it takes effect.", "Only three countries have refused to ratify the climate treaty."], et:"Aus mittellateinisch <b>ratificare</b>, aus <i>ratus</i> (gültig, berechnet) und <i>facere</i> (machen)."},
+      {w:"solvency", t:"Zahlungsfähigkeit, Solvenz", ex:"Investors questioned the bank's solvency.", alt:["A short-term loan restored the airline's solvency.", "Insurers must hold enough capital to guarantee their solvency."], et:"Zu <b>solvent</b>, aus lateinisch <i>solvere</i> (lösen, bezahlen)."},
+      {w:"remunerate", t:"vergüten, entlohnen", ex:"Board members are remunerated for their time.", alt:["The company remunerates its sales staff partly through commission.", "Interns should be fairly remunerated, not just given work experience."], et:"Aus lateinisch <b>remunerari</b> (belohnen), zu <i>munus</i> (Geschenk, Pflicht)."},
+      {w:"arbitrate", t:"schlichten, als Schiedsrichter entscheiden", ex:"An independent panel will arbitrate the dispute.", alt:["The two firms asked a retired judge to arbitrate between them.", "As the eldest sister, she often had to arbitrate in family quarrels."], et:"Aus lateinisch <b>arbitrari</b> (urteilen, entscheiden), zu <i>arbiter</i> (Schiedsrichter)."}
     ]
   }
 };
@@ -1136,26 +1136,26 @@ DATA.en.B2.push(
   {w:"perspective", t:"Blickwinkel, Sichtweise", ex:"Try to see the issue from the customer's perspective.", et:"Aus mittellateinisch <b>perspectiva</b>, zu lateinisch <i>perspicere</i> (hindurchsehen).", ph:"pəˈspektɪv", rel:"prospect, inspect, spectator (gleiche Wurzel specere)"}
 );
 DATA.en.C2.push(
-  {w:"deference", t:"Ehrerbietung, Respekt, Rücksichtnahme", ex:"In some cultures, deference to authority shapes every meeting.", et:"Über französisch <b>déférence</b>, zu lateinisch <i>deferre</i> (überbringen, übertragen).", ph:"ˈdefərəns", rel:"defer, deferential"},
-  {w:"hyperbole", t:"Übertreibung, Hyperbel", ex:"Calling it the best product ever made is pure hyperbole.", et:"Aus griechisch <b>hyperbolē</b> (Übertreibung), wörtlich „Darüberhinauswerfen“, zu <i>bállein</i> (werfen).", ph:"haɪˈpɜːbəli", rel:"hyperbolic"},
-  {w:"alarmism", t:"Panikmache, Schwarzmalerei", ex:"Describe the risks, but avoid alarmism.", et:"Zu <b>alarm</b>, aus italienisch <i>all'arme</i> (zu den Waffen).", ph:"əˈlɑːmɪzəm", rel:"alarm, alarmist, alarming"},
-  {w:"interplay", t:"Wechselspiel, Zusammenspiel", ex:"Good teamwork depends on the interplay of different communication styles.", et:"Aus lateinisch <b>inter</b> (zwischen) und englisch <i>play</i> (Spiel).", ph:"ˈɪntəpleɪ", rel:"play, interact, interaction"},
-  {w:"delinquency", t:"Straffälligkeit, Pflichtverletzung", ex:"The town introduced a programme to reduce juvenile delinquency.", et:"Aus lateinisch <b>delinquere</b> (sich vergehen, fehlen), zu <i>linquere</i> (verlassen).", ph:"dɪˈlɪŋkwənsi", rel:"delinquent"},
-  {w:"oversight", t:"Aufsicht, Kontrolle", ex:"The audit committee is responsible for financial oversight.", et:"Zu <b>over</b> (über) und <i>sight</i> (Sicht). Achtung: bedeutet auch „Versehen“.", ph:"ˈəʊvəsaɪt", rel:"oversee, overseer"},
-  {w:"refute", t:"widerlegen", ex:"She refuted every objection with solid data.", et:"Aus lateinisch <b>refutare</b> (zurückweisen, widerlegen).", ph:"rɪˈfjuːt", rel:"refutation, irrefutable"},
-  {w:"deflect", t:"ablenken, abwehren", ex:"He tends to deflect praise by crediting his team.", et:"Aus lateinisch <b>deflectere</b> (abbiegen), zu <i>flectere</i> (biegen).", ph:"dɪˈflekt", rel:"deflection, flexible, reflect"},
-  {w:"incur", t:"auf sich ziehen, verursachen (Kosten)", ex:"The company incurred heavy losses last year.", et:"Aus lateinisch <b>incurrere</b> (hineinlaufen), zu <i>currere</i> (laufen).", ph:"ɪnˈkɜː", rel:"incursion, occur, recur"},
-  {w:"prejudice", t:"beeinträchtigen, voreingenommen machen", ex:"Your personal beliefs must not prejudice your decisions.", et:"Aus lateinisch <b>praeiudicium</b> (Vorurteil), zu <i>prae</i> (vor) und <i>iudicium</i> (Urteil).", ph:"ˈpredʒədɪs", rel:"prejudiced, prejudicial, judge"},
-  {w:"err on the side of", t:"im Zweifel lieber zu etwas neigen", ex:"When choosing an outfit for a meeting, err on the side of formality.", et:"Zu <b>err</b>, aus lateinisch <i>errare</i> (umherirren, sich irren): sich im Zweifel lieber in diese Richtung irren.", ph:"ˌɜːr ɒn ðə ˈsaɪd əv", rel:"error, erroneous, erratic"},
-  {w:"subversive", t:"subversiv, umstürzlerisch", ex:"The regime banned the novel as subversive.", et:"Aus lateinisch <b>subvertere</b> (umstürzen), zu <i>vertere</i> (wenden).", ph:"səbˈvɜːsɪv", rel:"subvert, subversion"},
-  {w:"paramount", t:"vorrangig, äußerst wichtig", ex:"Attention to detail is paramount in quality control.", et:"Aus altfranzösisch <b>paramont</b> (oben, darüber), zu lateinisch <i>mons</i> (Berg).", ph:"ˈpærəmaʊnt", rel:"mount, amount, surmount"},
-  {w:"boastful", t:"prahlerisch, angeberisch", ex:"You can be confident without being boastful.", et:"Zu mittelenglisch <b>bost</b> (Prahlerei), weitere Herkunft unsicher.", ph:"ˈbəʊstfl", rel:"boast, boastfulness"},
-  {w:"palliative", t:"palliativ, lindernd", ex:"The hospice offers palliative care for terminally ill patients.", et:"Aus lateinisch <b>palliare</b> (bemänteln), zu <i>pallium</i> (Mantel): Beschwerden „zudecken“, nicht heilen.", ph:"ˈpæliətɪv", rel:"palliate"},
-  {w:"surrogate", t:"stellvertretend, ersatzweise", ex:"A surrogate mother carries a child for someone else.", et:"Aus lateinisch <b>surrogare</b> (als Ersatz wählen), zu <i>rogare</i> (fragen).", ph:"ˈsʌrəɡət", rel:"surrogacy"},
-  {w:"nuanced", t:"differenziert, nuanciert", ex:"The report gives a nuanced picture of the situation.", et:"Zu französisch <b>nuance</b> (Abstufung), wohl zu <i>nue</i> (Wolke), aus lateinisch <i>nubes</i>.", ph:"ˈnjuːɑːnst", rel:"nuance"},
-  {w:"poised", t:"bereit, kurz davor", ex:"The industry is poised to benefit from generative AI.", et:"Zu altfranzösisch <b>pois</b> (Gewicht), aus lateinisch <i>pensum</i> (Gewogenes): im Gleichgewicht, bereit.", ph:"pɔɪzd", rel:"poise, equipoise"},
-  {w:"peril", t:"(große) Gefahr, Risiko", ex:"Managers ignore customer complaints at their peril.", et:"Über altfranzösisch <b>peril</b> aus lateinisch <i>periculum</i> (Versuch, Gefahr). Feste Wendung: <i>at one's peril</i> (auf eigene Gefahr).", ph:"ˈperəl", rel:"perilous, imperil, experience, expert"},
-  {w:"perilous", t:"(äußerst) gefährlich, riskant", ex:"The failed merger left the company in a perilous financial position.", et:"Über altfranzösisch <b>perilleus</b> aus lateinisch <i>periculosus</i> (gefährlich), zu <i>periculum</i> (Gefahr).", ph:"ˈperələs", rel:"peril, perilously, imperil"}
+  {w:"deference", t:"Ehrerbietung, Respekt, Rücksichtnahme", ex:"In some cultures, deference to authority shapes every meeting.", alt:["We postponed the announcement in deference to the family's wishes.", "The waiters treated the elderly guest with great deference."], et:"Über französisch <b>déférence</b>, zu lateinisch <i>deferre</i> (überbringen, übertragen).", ph:"ˈdefərəns", rel:"defer, deferential"},
+  {w:"hyperbole", t:"Übertreibung, Hyperbel", ex:"Calling it the best product ever made is pure hyperbole.", alt:["It is no hyperbole to say that the vaccine saved millions of lives.", "Strip away the marketing hyperbole and you are left with an ordinary vacuum cleaner."], et:"Aus griechisch <b>hyperbolē</b> (Übertreibung), wörtlich „Darüberhinauswerfen“, zu <i>bállein</i> (werfen).", ph:"haɪˈpɜːbəli", rel:"hyperbolic"},
+  {w:"alarmism", t:"Panikmache, Schwarzmalerei", ex:"Describe the risks, but avoid alarmism.", alt:["Scientists who warned of the flood were accused of alarmism.", "The tabloid's coverage of the virus was sheer alarmism."], et:"Zu <b>alarm</b>, aus italienisch <i>all'arme</i> (zu den Waffen).", ph:"əˈlɑːmɪzəm", rel:"alarm, alarmist, alarming"},
+  {w:"interplay", t:"Wechselspiel, Zusammenspiel", ex:"Good teamwork depends on the interplay of different communication styles.", alt:["The painting is famous for its subtle interplay of light and shadow.", "Prices result from a complex interplay between supply, demand and regulation."], et:"Aus lateinisch <b>inter</b> (zwischen) und englisch <i>play</i> (Spiel).", ph:"ˈɪntəpleɪ", rel:"play, interact, interaction"},
+  {w:"delinquency", t:"Straffälligkeit, Pflichtverletzung", ex:"The town introduced a programme to reduce juvenile delinquency.", alt:["Researchers found a clear link between truancy and later delinquency.", "Youth clubs can help to prevent delinquency in deprived areas."], et:"Aus lateinisch <b>delinquere</b> (sich vergehen, fehlen), zu <i>linquere</i> (verlassen).", ph:"dɪˈlɪŋkwənsi", rel:"delinquent"},
+  {w:"oversight", t:"Aufsicht, Kontrolle", ex:"The audit committee is responsible for financial oversight.", alt:["Critics are calling for stricter government oversight of the banks.", "The agency operated for years without any independent oversight."], et:"Zu <b>over</b> (über) und <i>sight</i> (Sicht). Achtung: bedeutet auch „Versehen“.", ph:"ˈəʊvəsaɪt", rel:"oversee, overseer"},
+  {w:"refute", t:"widerlegen", ex:"She refuted every objection with solid data.", alt:["The lawyer produced an email that refuted the witness's claim.", "It is easy to dismiss the study but much harder to refute it."], et:"Aus lateinisch <b>refutare</b> (zurückweisen, widerlegen).", ph:"rɪˈfjuːt", rel:"refutation, irrefutable"},
+  {w:"deflect", t:"ablenken, abwehren", ex:"He tends to deflect praise by crediting his team.", alt:["The minister tried to deflect criticism by blaming his predecessor.", "The goalkeeper managed to deflect the ball over the bar."], et:"Aus lateinisch <b>deflectere</b> (abbiegen), zu <i>flectere</i> (biegen).", ph:"dɪˈflekt", rel:"deflection, flexible, reflect"},
+  {w:"incur", t:"auf sich ziehen, verursachen (Kosten)", ex:"The company incurred heavy losses last year.", alt:["You will incur a fee if you cancel less than 24 hours in advance.", "He incurred the wrath of his colleagues by cancelling the summer party."], et:"Aus lateinisch <b>incurrere</b> (hineinlaufen), zu <i>currere</i> (laufen).", ph:"ɪnˈkɜː", rel:"incursion, occur, recur"},
+  {w:"prejudice", t:"beeinträchtigen, voreingenommen machen", ex:"Your personal beliefs must not prejudice your decisions.", alt:["Leaking the documents could seriously prejudice the ongoing investigation.", "The judge feared that the media coverage had prejudiced the jury."], et:"Aus lateinisch <b>praeiudicium</b> (Vorurteil), zu <i>prae</i> (vor) und <i>iudicium</i> (Urteil).", ph:"ˈpredʒədɪs", rel:"prejudiced, prejudicial, judge"},
+  {w:"err on the side of", t:"im Zweifel lieber zu etwas neigen", ex:"When choosing an outfit for a meeting, err on the side of formality.", alt:["If you are unsure how much to pack, err on the side of too little.", "The doctors erred on the side of caution and kept her in overnight."], et:"Zu <b>err</b>, aus lateinisch <i>errare</i> (umherirren, sich irren): sich im Zweifel lieber in diese Richtung irren.", ph:"ˌɜːr ɒn ðə ˈsaɪd əv", rel:"error, erroneous, erratic"},
+  {w:"subversive", t:"subversiv, umstürzlerisch", ex:"The regime banned the novel as subversive.", alt:["The comedian's subversive humour made the authorities nervous.", "In the 1950s, even listening to foreign radio was considered subversive."], et:"Aus lateinisch <b>subvertere</b> (umstürzen), zu <i>vertere</i> (wenden).", ph:"səbˈvɜːsɪv", rel:"subvert, subversion"},
+  {w:"paramount", t:"vorrangig, äußerst wichtig", ex:"Attention to detail is paramount in quality control.", alt:["The safety of our passengers is of paramount importance.", "When you handle patient data, confidentiality must be paramount."], et:"Aus altfranzösisch <b>paramont</b> (oben, darüber), zu lateinisch <i>mons</i> (Berg).", ph:"ˈpærəmaʊnt", rel:"mount, amount, surmount"},
+  {w:"boastful", t:"prahlerisch, angeberisch", ex:"You can be confident without being boastful.", alt:["His boastful speech about his bonus went down badly with the interns.", "Try to describe your achievements without sounding boastful."], et:"Zu mittelenglisch <b>bost</b> (Prahlerei), weitere Herkunft unsicher.", ph:"ˈbəʊstfl", rel:"boast, boastfulness"},
+  {w:"palliative", t:"palliativ, lindernd", ex:"The hospice offers palliative care for terminally ill patients.", alt:["The drug is purely palliative: it eases the pain but does not cure the disease.", "Critics dismissed the subsidy as a palliative measure that ignored the real problem."], et:"Aus lateinisch <b>palliare</b> (bemänteln), zu <i>pallium</i> (Mantel): Beschwerden „zudecken“, nicht heilen.", ph:"ˈpæliətɪv", rel:"palliate"},
+  {w:"surrogate", t:"stellvertretend, ersatzweise", ex:"A surrogate mother carries a child for someone else.", alt:["For the lonely boy, his football coach became a surrogate father.", "Website clicks are only a surrogate measure of customer interest."], et:"Aus lateinisch <b>surrogare</b> (als Ersatz wählen), zu <i>rogare</i> (fragen).", ph:"ˈsʌrəɡət", rel:"surrogacy"},
+  {w:"nuanced", t:"differenziert, nuanciert", ex:"The report gives a nuanced picture of the situation.", alt:["The issue is more nuanced than the headline suggests.", "We need a nuanced approach that takes local customs into account."], et:"Zu französisch <b>nuance</b> (Abstufung), wohl zu <i>nue</i> (Wolke), aus lateinisch <i>nubes</i>.", ph:"ˈnjuːɑːnst", rel:"nuance"},
+  {w:"poised", t:"bereit, kurz davor", ex:"The industry is poised to benefit from generative AI.", alt:["After a strong quarter, the start-up is poised for rapid growth.", "The cat sat by the door, poised to dash outside."], et:"Zu altfranzösisch <b>pois</b> (Gewicht), aus lateinisch <i>pensum</i> (Gewogenes): im Gleichgewicht, bereit.", ph:"pɔɪzd", rel:"poise, equipoise"},
+  {w:"peril", t:"(große) Gefahr, Risiko", ex:"Managers ignore customer complaints at their peril.", alt:["The report warns of the perils of relying on a single supplier.", "The crew were in grave peril when the engine failed in the storm."], et:"Über altfranzösisch <b>peril</b> aus lateinisch <i>periculum</i> (Versuch, Gefahr). Feste Wendung: <i>at one's peril</i> (auf eigene Gefahr).", ph:"ˈperəl", rel:"perilous, imperil, experience, expert"},
+  {w:"perilous", t:"(äußerst) gefährlich, riskant", ex:"The failed merger left the company in a perilous financial position.", alt:["Thousands of refugees make the perilous journey across the sea every year.", "Predicting exchange rates is a perilous business."], et:"Über altfranzösisch <b>perilleus</b> aus lateinisch <i>periculosus</i> (gefährlich), zu <i>periculum</i> (Gefahr).", ph:"ˈperələs", rel:"peril, perilously, imperil"}
 );
 DATA.en.C1.push(
   {w:"rationale", t:"Begründung, Grundgedanke", ex:"He explained the rationale behind his decision.", et:"Aus lateinisch <b>rationalis</b> (vernünftig), zu <i>ratio</i> (Vernunft, Rechnung).", ph:"ˌræʃəˈnɑːl", rel:"rational, ratio, reason"},
@@ -1212,33 +1212,33 @@ DATA.en.C1.push(
   {w:"rule of thumb", t:"Faustregel", ex:"As a rule of thumb, listen at least as much as you talk.", et:"Vom groben Messen mit dem <b>Daumen</b> statt mit dem Maßstab.", ph:"ˌruːl əv ˈθʌm", rel:"rule, thumb"},
   {w:"no-brainer", t:"klare Sache, Selbstverständlichkeit", ex:"Accepting that offer was a no-brainer.", et:"Amerikanisches Englisch: eine Sache, für die man kein <b>brain</b> (Gehirn) braucht. Informell.", ph:"ˌnəʊ ˈbreɪnə", rel:"brain"}
 );
-/* Idioms: eigener Stapel. In ex markiert [ ] die Lücke der Vorderseite.
+/* Idioms: eigener Stapel. In ex und alt markiert [ ] die Lücke der Vorderseite.
    id: ursprünglicher Text einer umformulierten Karte, damit ihr Lernfortschritt erhalten bleibt (siehe cardId). */
 DATA.en.Idioms = [
-  {w:"a blessing in disguise", t:"Glück im Unglück", ex:"Losing that job turned out to be [a blessing in disguise].", et:"Seit dem 18. Jahrhundert belegt: ein Segen (<b>blessing</b>), der zunächst verkleidet auftritt.", reg:"neutral, eher gesprochen"},
-  {w:"beat around the bush", t:"um den heißen Brei herumreden", ex:"Stop [beating around the bush] and tell me what happened.", et:"Aus der Jagd: Treiber schlugen <b>um den Busch</b> herum, um Vögel aufzuscheuchen.", reg:"informell"},
-  {w:"bite the bullet", t:"in den sauren Apfel beißen", ex:"We finally [bit the bullet] and replaced the old servers.", et:"Oft damit erklärt, dass Verwundete bei Operationen auf eine <b>Kugel</b> bissen. Nicht gesichert.", reg:"informell"},
-  {w:"cut corners", t:"an der falschen Stelle sparen, pfuschen", ex:"If you [cut corners] on testing, the software will fail.", et:"Wer die <b>Ecken abschneidet</b>, spart Weg, aber nicht sauber.", reg:"informell bis neutral"},
-  {w:"give someone the benefit of the doubt", t:"im Zweifel jemandem glauben", ex:"His story sounded odd, but I decided to [give him the benefit of the doubt].", et:"Aus der Rechtssprache: Zweifel wirken <b>zugunsten</b> des Angeklagten.", reg:"neutral, auch in formellen Texten möglich"},
-  {w:"add insult to injury", t:"alles noch schlimmer machen", ex:"The flight was cancelled and, to [add insult to injury], my luggage was lost.", et:"Meist auf eine Fabel des <b>Phaedrus</b> über einen Kahlkopf und eine Fliege zurückgeführt.", reg:"neutral"},
-  {w:"bark up the wrong tree", t:"auf dem Holzweg sein", ex:"If you think I deleted the file, you're [barking up the wrong tree].", et:"Ein Jagdhund, der den <b>falschen Baum</b> anbellt, während die Beute woanders sitzt.", reg:"informell"},
-  {w:"by the skin of one's teeth", id:"by the skin of your teeth", t:"mit knapper Not, gerade so", ex:"We met the deadline [by the skin of our teeth].", et:"Aus der Bibel, <b>Hiob</b> 19,20.", reg:"informell"},
-  {w:"at the drop of a hat", t:"sofort, ohne zu zögern", ex:"She would move abroad [at the drop of a hat].", et:"Vermutlich vom <b>Fallenlassen eines Hutes</b> als Startsignal.", reg:"informell"},
-  {w:"a far cry from", t:"etwas ganz anderes als, weit entfernt von", ex:"The final product is [a far cry from] what we were promised.", et:"<b>Cry</b> als Rufweite: weit außer Hörweite.", reg:"neutral"},
-  {w:"few and far between", t:"dünn gesät", ex:"Good job offers in this field are [few and far between].", et:"Wörtlich „wenige und <b>weit auseinander</b>“.", reg:"neutral"},
-  {w:"get the hang of something", t:"den Dreh rausbekommen", ex:"It takes a week to [get the hang of] the new software.", et:"Amerikanisches Englisch; <b>hang</b> vermutlich: wie etwas „hängt“, also funktioniert.", reg:"informell"},
-  {w:"bring something to the table", t:"etwas einbringen, beisteuern", ex:"Every team member [brings] different skills [to the table].", et:"Vom <b>Verhandlungstisch</b>: was jemand anzubieten hat.", reg:"neutral, typisch im Business"},
-  {w:"give credit where it's due", t:"Anerkennung geben, wem sie gebührt", ex:"She did most of the work, so let's [give credit where it's due].", et:"<b>Due</b> ist das, was jemandem zusteht.", reg:"neutral"},
-  {w:"talk shop", t:"fachsimpeln", ex:"No [talking shop] at the Christmas party, please.", et:"<b>Shop</b> im alten Sinn von Werkstatt, Arbeitsplatz.", reg:"informell"},
-  {w:"on balance", t:"alles in allem", ex:"[On balance], the advantages outweigh the risks.", et:"Vom Abwägen mit der <b>Waage</b> (balance).", reg:"formell, gut für Berichte"},
-  {w:"to say the least", t:"gelinde gesagt", ex:"The results were disappointing, [to say the least].", et:"Wörtlich „um <b>das Mindeste</b> zu sagen“.", reg:"neutral"},
-  {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"},
-  {w:"a bit of a stretch", t:"etwas zu viel verlangt; etwas weit hergeholt", ex:"Her smallest cub is finding sea ice school [a bit of a stretch]. (Our Oceans, Netflix) Calling the launch a success is [a bit of a stretch].", et:"Zu <b>stretch</b> (strecken, dehnen): Etwas geht über die eigenen Kräfte oder über die Wahrheit hinaus.", reg:"eher informell, auch im Business üblich"},
-  {w:"one's two cents", t:"die eigene bescheidene Meinung; der eigene Senf (zu etwas)", ex:"I'd postpone the launch, but that's just [my two cents]. Can I add [my two cents] on the budget?", et:"Amerikanisches Englisch: <b>two cents</b> als kleiner Betrag, die Meinung wird also bescheiden angeboten. Britisch auch <i>my two pence</i>.", reg:"informell, auch im Business üblich"},
-  {w:"bean counter", t:"Erbsenzähler (in der Finanzabteilung); jemand, der nur auf die Kosten schaut", ex:"The [bean counters] in head office rejected our training budget. Good managers are more than just [bean counters].", et:"Amerikanisches Englisch, wörtlich „<b>Bohnenzähler</b>“. Zielt auf Buchhalter und Controller. Ein allgemein kleinlicher Mensch ist eher ein <i>nitpicker</i>.", reg:"informell, abwertend"},
-  {w:"top dollar", t:"Höchstpreis, Spitzenpreis (für etwas zahlen oder bekommen)", ex:"Clients who pay [top dollar] expect excellent service. Good engineers can command [top dollar] in this market.", et:"Amerikanisches Englisch: <b>top</b> (höchster) und <i>dollar</i>, also der höchste Betrag, der gezahlt wird. Ohne Artikel und immer im Singular: <i>pay top dollar</i>.", reg:"informell, auch im Business üblich"},
-  {w:"have bigger fish to fry", t:"Wichtigeres zu tun haben", ex:"Let's not argue about the font, we [have bigger fish to fry]. The CEO won't join the call, she [has bigger fish to fry].", et:"Wörtlich „<b>größere Fische</b> zu braten haben“. Auch mit <i>other</i> statt <i>bigger</i>.", reg:"informell, auch im Business üblich"},
-  {w:"boil the ocean", t:"sich viel zu viel auf einmal vornehmen, ein Vorhaben uferlos anlegen", ex:"Let's start with one market instead of trying to [boil the ocean]. We don't need to [boil the ocean], a quick analysis will do.", et:"Wörtlich „den <b>Ozean</b> zum Kochen bringen“, also etwas Unmögliches versuchen. Meist als Warnung: <i>Let's not boil the ocean</i>.", reg:"informell, typischer Business-Jargon"}
+  {w:"a blessing in disguise", t:"Glück im Unglück", ex:"Losing that job turned out to be [a blessing in disguise].", alt:["The delay was [a blessing in disguise], because it gave us time to fix the bugs.", "What looks like a setback today may yet prove to be [a blessing in disguise]."], et:"Seit dem 18. Jahrhundert belegt: ein Segen (<b>blessing</b>), der zunächst verkleidet auftritt.", reg:"neutral, eher gesprochen"},
+  {w:"beat around the bush", t:"um den heißen Brei herumreden", ex:"Stop [beating around the bush] and tell me what happened.", alt:["I won't [beat around the bush]: your proposal is too expensive.", "He [beat around the bush] for ten minutes before admitting that he wanted to resign."], et:"Aus der Jagd: Treiber schlugen <b>um den Busch</b> herum, um Vögel aufzuscheuchen.", reg:"informell"},
+  {w:"bite the bullet", t:"in den sauren Apfel beißen", ex:"We finally [bit the bullet] and replaced the old servers.", alt:["Prices won't come down any time soon, so you might as well [bite the bullet] and buy now.", "After months of hesitation, the board is [biting the bullet] and closing the plant."], et:"Oft damit erklärt, dass Verwundete bei Operationen auf eine <b>Kugel</b> bissen. Nicht gesichert.", reg:"informell"},
+  {w:"cut corners", t:"an der falschen Stelle sparen, pfuschen", ex:"If you [cut corners] on testing, the software will fail.", alt:["The contractor had [cut corners] on safety to finish ahead of schedule.", "There's no [cutting corners] when it comes to data protection."], et:"Wer die <b>Ecken abschneidet</b>, spart Weg, aber nicht sauber.", reg:"informell bis neutral"},
+  {w:"give someone the benefit of the doubt", t:"im Zweifel jemandem glauben", ex:"His story sounded odd, but I decided to [give him the benefit of the doubt].", alt:["She's usually reliable, so let's [give her the benefit of the doubt] this time.", "Investors are no longer willing to [give the company the benefit of the doubt]."], et:"Aus der Rechtssprache: Zweifel wirken <b>zugunsten</b> des Angeklagten.", reg:"neutral, auch in formellen Texten möglich"},
+  {w:"add insult to injury", t:"alles noch schlimmer machen", ex:"The flight was cancelled and, to [add insult to injury], my luggage was lost.", alt:["They rejected my application and [added insult to injury] by misspelling my name.", "Raising prices right after cutting the service only [adds insult to injury]."], et:"Meist auf eine Fabel des <b>Phaedrus</b> über einen Kahlkopf und eine Fliege zurückgeführt.", reg:"neutral"},
+  {w:"bark up the wrong tree", t:"auf dem Holzweg sein", ex:"If you think I deleted the file, you're [barking up the wrong tree].", alt:["The auditors were [barking up the wrong tree]; the error was in the bank's own records.", "Don't [bark up the wrong tree]: marketing had nothing to do with this decision."], et:"Ein Jagdhund, der den <b>falschen Baum</b> anbellt, während die Beute woanders sitzt.", reg:"informell"},
+  {w:"by the skin of one's teeth", id:"by the skin of your teeth", t:"mit knapper Not, gerade so", ex:"We met the deadline [by the skin of our teeth].", alt:["I caught the last train [by the skin of my teeth].", "The government survived the vote of no confidence [by the skin of its teeth]."], et:"Aus der Bibel, <b>Hiob</b> 19,20.", reg:"informell"},
+  {w:"at the drop of a hat", t:"sofort, ohne zu zögern", ex:"She would move abroad [at the drop of a hat].", alt:["He loses his temper [at the drop of a hat].", "We can't change suppliers [at the drop of a hat]; the contract runs until June."], et:"Vermutlich vom <b>Fallenlassen eines Hutes</b> als Startsignal.", reg:"informell"},
+  {w:"a far cry from", t:"etwas ganz anderes als, weit entfernt von", ex:"The final product is [a far cry from] what we were promised.", alt:["Today's bright open-plan office is [a far cry from] the cramped rooms we started in.", "A two per cent pay rise is welcome, but it's [a far cry from] what the union demanded."], et:"<b>Cry</b> als Rufweite: weit außer Hörweite.", reg:"neutral"},
+  {w:"few and far between", t:"dünn gesät", ex:"Good job offers in this field are [few and far between].", alt:["Direct flights are [few and far between] in winter, so book early.", "In the early years, profitable quarters were [few and far between]."], et:"Wörtlich „wenige und <b>weit auseinander</b>“.", reg:"neutral"},
+  {w:"get the hang of something", t:"den Dreh rausbekommen", ex:"It takes a week to [get the hang of] the new software.", alt:["Negotiating felt awkward at first, but I'm slowly [getting the hang of it].", "Once you've [got the hang of] the keyboard shortcuts, you'll save hours."], et:"Amerikanisches Englisch; <b>hang</b> vermutlich: wie etwas „hängt“, also funktioniert.", reg:"informell"},
+  {w:"bring something to the table", t:"etwas einbringen, beisteuern", ex:"Every team member [brings] different skills [to the table].", alt:["What can you [bring to the table] that other candidates can't?", "The new partner [brought] valuable contacts in Asia [to the table]."], et:"Vom <b>Verhandlungstisch</b>: was jemand anzubieten hat.", reg:"neutral, typisch im Business"},
+  {w:"give credit where it's due", t:"Anerkennung geben, wem sie gebührt", ex:"She did most of the work, so let's [give credit where it's due].", alt:["You have to [give credit where it's due]: their customer service is outstanding.", "A good manager [gives credit where it's due] instead of claiming it."], et:"<b>Due</b> ist das, was jemandem zusteht.", reg:"neutral"},
+  {w:"talk shop", t:"fachsimpeln", ex:"No [talking shop] at the Christmas party, please.", alt:["My partner and I work in the same field, but we never [talk shop] over dinner.", "The two surgeons [talked shop] all evening and ignored the other guests."], et:"<b>Shop</b> im alten Sinn von Werkstatt, Arbeitsplatz.", reg:"informell"},
+  {w:"on balance", t:"alles in allem", ex:"[On balance], the advantages outweigh the risks.", alt:["There were a few complaints, but [on balance] the pilot was a success.", "The committee concluded that the merger was, [on balance], good for consumers."], et:"Vom Abwägen mit der <b>Waage</b> (balance).", reg:"formell, gut für Berichte"},
+  {w:"to say the least", t:"gelinde gesagt", ex:"The results were disappointing, [to say the least].", alt:["Coordinating a team across five time zones is challenging, [to say the least].", "His reaction to the feedback was, [to say the least], unprofessional."], et:"Wörtlich „um <b>das Mindeste</b> zu sagen“.", reg:"neutral"},
+  {w:"anything but", t:"alles andere als", ex:"The exam was [anything but] easy.", alt:["The handover was [anything but] smooth: nobody had the right passwords.", "He may look relaxed before a presentation, but he's [anything but]."], et:"Wörtlich „alles, <b>nur nicht</b>“.", reg:"neutral"},
+  {w:"a bit of a stretch", t:"etwas zu viel verlangt; etwas weit hergeholt", ex:"Her smallest cub is finding sea ice school [a bit of a stretch]. (Our Oceans, Netflix)", alt:["Calling the launch a success is [a bit of a stretch].", "Finishing by Friday would be [a bit of a stretch], but we can try."], et:"Zu <b>stretch</b> (strecken, dehnen): Etwas geht über die eigenen Kräfte oder über die Wahrheit hinaus.", reg:"eher informell, auch im Business üblich"},
+  {w:"one's two cents", t:"die eigene bescheidene Meinung; der eigene Senf (zu etwas)", ex:"I'd postpone the launch, but that's just [my two cents].", alt:["Can I add [my two cents] on the budget?", "Everyone in the meeting felt the need to put in [their two cents]."], et:"Amerikanisches Englisch: <b>two cents</b> als kleiner Betrag, die Meinung wird also bescheiden angeboten. Britisch auch <i>my two pence</i>.", reg:"informell, auch im Business üblich"},
+  {w:"bean counter", t:"Erbsenzähler (in der Finanzabteilung); jemand, der nur auf die Kosten schaut", ex:"The [bean counters] in head office rejected our training budget.", alt:["Good managers are more than just [bean counters].", "He talks like a [bean counter]: the only thing he ever asks is what it costs."], et:"Amerikanisches Englisch, wörtlich „<b>Bohnenzähler</b>“. Zielt auf Buchhalter und Controller. Ein allgemein kleinlicher Mensch ist eher ein <i>nitpicker</i>.", reg:"informell, abwertend"},
+  {w:"top dollar", t:"Höchstpreis, Spitzenpreis (für etwas zahlen oder bekommen)", ex:"Clients who pay [top dollar] expect excellent service.", alt:["Good engineers can command [top dollar] in this market.", "They paid [top dollar] for a building right next to the station."], et:"Amerikanisches Englisch: <b>top</b> (höchster) und <i>dollar</i>, also der höchste Betrag, der gezahlt wird. Ohne Artikel und immer im Singular: <i>pay top dollar</i>.", reg:"informell, auch im Business üblich"},
+  {w:"have bigger fish to fry", t:"Wichtigeres zu tun haben", ex:"Let's not argue about the font, we [have bigger fish to fry].", alt:["The CEO won't join the call, she [has bigger fish to fry].", "Nobody cared about the typo; with the servers down, the team [had bigger fish to fry]."], et:"Wörtlich „<b>größere Fische</b> zu braten haben“. Auch mit <i>other</i> statt <i>bigger</i>.", reg:"informell, auch im Business üblich"},
+  {w:"boil the ocean", t:"sich viel zu viel auf einmal vornehmen, ein Vorhaben uferlos anlegen", ex:"Let's start with one market instead of trying to [boil the ocean].", alt:["We don't need to [boil the ocean], a quick analysis will do.", "A strategy that targets every customer in every country is [boiling the ocean]."], et:"Wörtlich „den <b>Ozean</b> zum Kochen bringen“, also etwas Unmögliches versuchen. Meist als Warnung: <i>Let's not boil the ocean</i>.", reg:"informell, typischer Business-Jargon"}
 ];
 DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
@@ -1363,10 +1363,15 @@ const RECEPTIVE_ONLY = new Set(("pellucid|quixotic|sycophant|recalcitrant|sagaci
   "influencer|engagement|turbulent|dilemma|jargon|autonomous|non-verbal|barrier|sender|inform|extrovert|annul").split("|"));
 function hasReverse(lang, lvl, c){ return lang === "en" && REVERSE_LEVELS.includes(lvl) && !RECEPTIVE_ONLY.has(c.w); }
 const IRREGULAR = {fall:"fell", lay:"laid"};
+/* Wechselnde Beispielsätze: alt enthält weitere Sätze zu ex. Eine neue Karte bleibt bei ex, bis sie ein paarmal gewusst wurde
+   (ab Box 2), danach kommt bei jeder Wiederholung der nächste Satz. s = Nummer des zuletzt beantworteten Satzes (0 = ex). */
+const ROTATE_FROM_BOX = 2;
+function exampleIndex(c){ return c.alt && c.box >= ROTATE_FROM_BOX ? ((c.s || 0) + 1) % (c.alt.length + 1) : 0; }
+function exampleText(c){ const i = exampleIndex(c); return i ? c.alt[i - 1] : c.ex; }
 /* Zerlegt den Beispielsatz in Text und gesuchte Wörter (auch gebeugt oder getrennt: "bring the meeting forward") */
 function splitExample(c){
   const parts = [];
-  let rest = c.ex;
+  let rest = exampleText(c);
   for (const t of c.w.split(" ")){
     const stem = t.replace(/[ey]$/, ""), last = t.slice(-1);
     const m = rest.match(new RegExp(`\\b(?:${t}(?:s|es|d|ed|ing)?|${stem}(?:ies|ied|ing)|${t}${last}(?:ed|ing)|${IRREGULAR[t] || t})\\b`, "i"));
@@ -1397,7 +1402,7 @@ function hintLength(c){
 }
 function fillExample(el, c, mark){
   const parts = splitExample(c);
-  el.replaceChildren(...(parts || [c.ex]).map((x, i) => i % 2 ? mark(x, i) : x));
+  el.replaceChildren(...(parts || [exampleText(c)]).map((x, i) => i % 2 ? mark(x, i) : x));
 }
 
 /* ---------- Zustand ---------- */
@@ -1455,14 +1460,14 @@ function renderStreak(){
 const NEW_GOAL = 20;
 /* Lernfortschritt bleibt im Browser gespeichert */
 const PROGRESS_KEY = "vokabeltrainer-progress-v2";
-/* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort */
+/* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort, s = zuletzt beantworteter Beispielsatz */
 function loadProgress(){
   try {
     const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
     if (!s || !s.progress || typeof s.progress !== "object") return;
     Object.entries(s.progress).forEach(([k, v]) => {
       if (v && Number.isFinite(v.box) && Number.isFinite(v.due))
-        progress[k] = {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, intro: true};
+        progress[k] = {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, s: Number(v.s) || 0, intro: true};
     });
   } catch (e) {}
 }
@@ -1529,7 +1534,7 @@ function newLimit(st){
 
 /* Name einer Karte im gespeicherten Fortschritt: ihr Text, bei umformulierten Karten der ursprüngliche (id) */
 function cardId(c){ return c.id || c.w; }
-const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, intro}; Gegenrichtung mit "|r" am Ende
+const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, s, intro}; Gegenrichtung mit "|r" am Ende
 
 /* Lernlogik: Tagesintervalle, innerhalb der Sitzung kurze Wiederholungsschleifen (in Karten gemessen) */
 const INTERVAL_DAYS = [1, 3, 7, 16, 35];   // Tage bis zur nächsten Wiederholung, je nach Box vor der Antwort
@@ -1636,7 +1641,7 @@ function showFront(){
   const lang = $("lang").value, idiom = current.lvl === "Idioms";
   const pos = idiom ? "Idiom" : POS[lang + "|" + current.w] || "";
   const shown = current.rev ? current.t.replace(/ \(dispose of\)/, "") : idiom ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
-  $("cloze").textContent = idiom ? current.ex.replace(/\[[^\]]*\]/g, "_____") : "";
+  $("cloze").textContent = idiom ? exampleText(current).replace(/\[[^\]]*\]/g, "_____") : "";
   if (current.rev) fillExample($("cloze"), current, (x, i) => x.slice(0, i === 1 ? hintLength(current) : 1) + "_____");
   wordEl.textContent = shown;
   $("pos").textContent = current.rev ? (pos ? pos + " · " : "") + "auf Englisch" : pos;
@@ -1657,9 +1662,9 @@ function fillBack(){
   const idiom = current.lvl === "Idioms";
   const verb = current.rev && POS["en|" + current.w] === "Verb";
   $("meaning").textContent = idiom || current.rev ? (verb ? "(to) " : "") + current.w : current.t;
-  if (idiom) $("example").innerHTML = current.ex.replace(/\[([^\]]*)\]/g, "<b>$1</b>");
+  if (idiom) $("example").innerHTML = exampleText(current).replace(/\[([^\]]*)\]/g, "<b>$1</b>");
   else if (current.rev) fillExample($("example"), current, x => Object.assign(document.createElement("b"), {textContent: x}));
-  else $("example").textContent = current.ex;
+  else $("example").textContent = exampleText(current);
   $("extr").textContent = current.tr || "";
   $("etym").innerHTML = current.et;
   const m = META[$("lang").value + "|" + current.w] || current;
@@ -1680,6 +1685,7 @@ function answer(knew){
   const today = dayNum();
   if (!progress[key]) current.nd = today;   // zum ersten Mal beantwortet
   step++;
+  current.s = exampleIndex(current);        // vor dem Boxwechsel: der gerade gezeigte Satz
   if (knew){
     if (current.box === 0 && !current.confirmed && current.nd === today){
       // Heute eingeführte Karte: erst in dieser Sitzung noch einmal bestätigen, bevor das erste Tagesintervall beginnt.
@@ -1703,7 +1709,7 @@ function answer(knew){
   }
   current.intro = true;
   current.lr = today;
-  progress[key] = {box: current.box, due: current.due, nd: current.nd || 0, lr: today, intro: true};
+  progress[key] = {box: current.box, due: current.due, nd: current.nd || 0, lr: today, s: current.s, intro: true};
   saveProgress();
   creditStreak(dayStats());
   // Frage der nächsten Karte sofort zeigen, Antwort erst nach 1 s freigeben
@@ -1918,7 +1924,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.5.4"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.6.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
@@ -1946,7 +1952,7 @@ function updateSyncUi(){
 /* Merge: pro Karte gewinnt die zuletzt beantwortete (bei Gleichstand die höhere Box), Einführungstag = der frühere */
 function cleanCard(v){
   if (!v || !Number.isFinite(v.box) || !Number.isFinite(v.due)) return null;
-  return {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, intro: true};
+  return {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, s: Number(v.s) || 0, intro: true};
 }
 function sameCard(a, b){ return a.box === b.box && a.due === b.due && a.nd === b.nd && a.lr === b.lr; }
 function pickCard(a, b){
