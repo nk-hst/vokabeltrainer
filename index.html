@@ -71,10 +71,10 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 #card[data-pos="Adjective"]{--pc:var(--ok)}
 #card[data-pos="Verb"]{--pc:var(--bad)}
 #card[data-pos="Adverb"]{--pc:var(--adv)}
-#card[data-pos="Idiom"]{--pc:var(--flip)}
+#card[data-pos="Idiom"],#card[data-pos="Collocation"]{--pc:var(--flip)}
 .cloze{margin:14px 0 0; font-size:1.05rem; line-height:1.5; color:var(--muted); font-style:italic}
 .cloze:empty{display:none}
-#card[data-pos="Idiom"] .word{font-size:1.5rem; line-height:1.3}
+#card[data-pos="Idiom"] .word,#card[data-pos="Collocation"] .word{font-size:1.5rem; line-height:1.3}
 .third .example b{color:var(--flip); font-weight:650}
 .dd-list button[hidden]{display:none}
 #card[data-pos] .pos{color:var(--pc); border-color:var(--pc)}
@@ -226,6 +226,7 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
       <option value="C1">C1</option>
       <option value="C2">C2</option>
       <option value="Idioms">Idioms</option>
+      <option value="Collocations">Collocations</option>
     </select>
   </div>
 </header>
@@ -1250,6 +1251,70 @@ DATA.en.Idioms = [
   {w:"keep someone in the loop", t:"jemanden auf dem Laufenden halten (und einbeziehen)", ex:"Please [keep me in the loop] if anything changes.", alt:["We [kept the client in the loop] throughout the migration.", "I'm copying in Sarah to [keep her in the loop]."], et:"<b>Loop</b> (Schleife) steht für den Kreis der Eingeweihten. Gegenteil: <i>out of the loop</i>.", reg:"informell bis neutral, typisch in E-Mails"},
   {w:"have an edge over", t:"einen Vorteil gegenüber jemandem haben, jemandem etwas voraushaben", ex:"Her language skills mean that she [has an edge over] the other candidates.", alt:["Thanks to faster delivery, we [have an edge over] our competitors.", "Last year, their product clearly [had an edge over] ours."], et:"<b>Edge</b> (Kante, Schneide) steht hier für einen knappen Vorsprung. Auch <i>have the edge over</i>; verwandt: <i>a competitive edge</i> (Wettbewerbsvorteil).", reg:"neutral, auch im Business üblich"}
 ];
+/* Collocations: eigener Stapel, abgefragt wie Idioms. In ex und alt markiert [ ] die gesuchten Wörter; von jedem bleibt auf der
+   Vorderseite der erste Buchstabe stehen, weil sonst oft mehrere Verben passen (make / turn a profit). et nennt weitere übliche Partner. */
+DATA.en.Collocations = [
+  {w:"raise concerns", t:"Bedenken äußern", ex:"Several board members [raised concerns] about the budget.", alt:["If anyone wants to [raise concerns], now is the time.", "The auditors have [raised] serious [concerns] about data security."], et:"Auch: <i>raise an objection</i>, <i>raise doubts</i>, <i>raise a question</i>.", reg:"neutral bis formell"},
+  {w:"reach a consensus", t:"einen Konsens erzielen, sich einigen", ex:"After two hours, the team finally [reached] a [consensus].", alt:["We need to [reach] a [consensus] on pricing before the launch.", "The committee failed to [reach] a [consensus]."], et:"Auch: <i>reach an agreement</i>, <i>reach a compromise</i>, <i>reach a decision</i>.", reg:"neutral bis formell"},
+  {w:"mitigate a risk", t:"ein Risiko mindern", ex:"A second supplier would help us [mitigate] the [risk].", alt:["What are we doing to [mitigate] this [risk]?", "Regular backups [mitigate] the [risk] of data loss."], et:"Auch: <i>mitigate the impact</i>, <i>mitigate the effects</i>.", reg:"formell, typisch in Berichten"},
+  {w:"incur losses", t:"Verluste erleiden, Verluste machen", ex:"The airline [incurred] heavy [losses] last winter.", alt:["If the project is delayed again, we will [incur losses].", "The company has [incurred losses] for three years running."], et:"Auch: <i>incur costs</i>, <i>incur debts</i>, <i>incur a penalty</i>. Fast nur mit Unangenehmem.", reg:"formell"},
+  {w:"meet a deadline", t:"eine Frist einhalten", ex:"We worked all weekend to [meet] the [deadline].", alt:["She has never failed to [meet] a [deadline].", "Will you be able to [meet] Friday's [deadline]?"], et:"Auch: <i>meet a target</i>, <i>meet the requirements</i>. Gegenteil: <i>miss a deadline</i>.", reg:"neutral"},
+  {w:"set a precedent", t:"einen Präzedenzfall schaffen", ex:"Granting this exception would [set] a [precedent].", alt:["The ruling [set] an important [precedent] for the industry.", "We don't want to [set] a [precedent] by offering such a large discount."], et:"Auch: <i>set an example</i>, <i>set a standard</i>. Zum Nomen gehört <b>set</b>, seltener <i>create</i>.", reg:"neutral bis formell"},
+  {w:"draw a conclusion", t:"einen Schluss ziehen", ex:"It's too early to [draw] a [conclusion] from these figures.", alt:["What [conclusions] can we [draw] from the survey?", "The report [draws] the [conclusion] that demand is falling."], et:"Auch: <i>draw a comparison</i>, <i>draw a distinction</i>. <i>Jump to conclusions</i>: voreilige Schlüsse ziehen.", reg:"neutral bis formell"},
+  {w:"gain traction", t:"in Schwung kommen, Anklang finden", ex:"The idea is slowly [gaining traction] among investors.", alt:["Our new app has [gained traction] in Asia.", "It took a year for the campaign to [gain traction]."], et:"Auch: <i>gain ground</i>, <i>gain acceptance</i>, <i>gain popularity</i>.", reg:"neutral, im Business sehr üblich"},
+  {w:"drive growth", t:"das Wachstum vorantreiben", ex:"Exports continue to [drive growth].", alt:["We are counting on the new product line to [drive growth].", "Strong demand from abroad [drove growth] in the second quarter."], et:"Auch: <i>drive innovation</i>, <i>drive change</i>, <i>drive sales</i>.", reg:"neutral, typisch in Präsentationen"},
+  {w:"pose a threat", t:"eine Bedrohung darstellen", ex:"Cheap imports [pose] a [threat] to local producers.", alt:["The new competitor does not [pose] a serious [threat] yet.", "Phishing emails [pose] a constant [threat] to our network."], et:"Auch: <i>pose a risk</i>, <i>pose a challenge</i>, <i>pose a problem</i>.", reg:"neutral bis formell"},
+  {w:"address an issue", t:"ein Problem angehen", ex:"We need to [address] this [issue] before it gets worse.", alt:["The update [addresses] several security [issues].", "Management has promised to [address] the [issue] of unpaid overtime."], et:"Auch: <i>address a concern</i>, <i>address a problem</i>. Ohne Präposition, also nicht <i>address to</i>.", reg:"neutral bis formell"},
+  {w:"exceed expectations", t:"die Erwartungen übertreffen", ex:"Third-quarter sales [exceeded expectations].", alt:["The turnout [exceeded] all our [expectations].", "We always aim to [exceed] our clients' [expectations]."], et:"Auch: <i>exceed the budget</i>, <i>exceed the limit</i>. Gegenteil: <i>fall short of expectations</i>.", reg:"neutral bis formell"},
+  {w:"make a compelling case", t:"überzeugend argumentieren (für etwas)", ex:"She [made] a [compelling case] for moving to the cloud.", alt:["To win the board over, you have to [make] a [compelling case].", "The report [makes] a [compelling case] for early investment."], et:"Auch: <i>make a strong case</i>, <i>a compelling argument</i>, <i>a compelling reason</i>. Mit <b>for</b> oder <b>against</b>.", reg:"neutral"},
+  {w:"take ownership", t:"Verantwortung übernehmen, sich einer Sache annehmen", ex:"Good leaders [take ownership] of their mistakes.", alt:["We need someone to [take ownership] of this project.", "She [took ownership] of the problem and solved it within a day."], et:"Mit <b>of</b>. Auch: <i>take responsibility for</i>, <i>take the initiative</i>.", reg:"neutral, typisch in der Arbeitswelt"},
+  {w:"allocate resources", t:"Ressourcen zuteilen, Mittel bereitstellen", ex:"We should [allocate] more [resources] to customer support.", alt:["The tool shows how [resources] are [allocated] across teams.", "Deciding how to [allocate resources] is the hardest part of planning."], et:"Auch: <i>allocate funds</i>, <i>allocate time</i>, <i>allocate a budget</i>. Mit <b>to</b>.", reg:"formell"},
+  {w:"strike a balance", t:"ein Gleichgewicht finden, einen Mittelweg finden", ex:"We have to [strike] a [balance] between speed and quality.", alt:["The new policy [strikes] a good [balance] between freedom and control.", "It isn't easy to [strike] a [balance] between work and family."], et:"Mit <b>between</b>. Auch: <i>strike a deal</i>, <i>strike the right tone</i>.", reg:"neutral"},
+  {w:"build momentum", t:"Schwung aufbauen, an Dynamik gewinnen", ex:"Early wins help a project [build momentum].", alt:["The campaign [built momentum] in the final weeks.", "We are [building momentum] ahead of the product launch."], et:"Auch: <i>gain momentum</i>, <i>lose momentum</i>, <i>maintain momentum</i>.", reg:"neutral, typisch in Präsentationen"},
+  {w:"minimise disruption", t:"Störungen möglichst gering halten", ex:"We will move offices over the weekend to [minimise disruption].", alt:["The update runs at night to [minimise disruption] to users.", "Careful planning [minimised disruption] during the merger."], et:"Auch: <i>cause disruption</i>, <i>minimise the impact</i>, <i>minimise the risk</i>. Amerikanisch <i>minimize</i>.", reg:"formell"},
+  {w:"weigh the options", t:"die Möglichkeiten abwägen", ex:"Let's [weigh] the [options] before we commit.", alt:["The board is still [weighing] its [options].", "After [weighing] all the [options], we chose to lease."], et:"Auch: <i>weigh the pros and cons</i>, <i>weigh the risks</i>. Britisch oft <i>weigh up the options</i>.", reg:"neutral"},
+  {w:"challenge an assumption", t:"eine Annahme infrage stellen", ex:"Good consultants [challenge assumptions].", alt:["The latest data [challenges] the [assumption] that customers only care about price.", "Don't be afraid to [challenge] our [assumptions]."], et:"Auch: <i>challenge a decision</i>, <i>challenge the status quo</i>. <i>Make an assumption</i>: eine Annahme treffen.", reg:"neutral"},
+  {w:"foster collaboration", t:"die Zusammenarbeit fördern", ex:"Open offices don't automatically [foster collaboration].", alt:["The programme is designed to [foster collaboration] between departments.", "Shared goals [foster collaboration] better than any tool."], et:"Auch: <i>foster innovation</i>, <i>foster trust</i>, <i>foster a culture of openness</i>.", reg:"formell"},
+  {w:"undermine credibility", t:"die Glaubwürdigkeit untergraben", ex:"Small errors can [undermine] the [credibility] of a report.", alt:["He [undermined] his own [credibility] by changing his story.", "Exaggerated claims [undermine] a brand's [credibility]."], et:"Auch: <i>undermine confidence</i>, <i>undermine authority</i>, <i>undermine trust</i>.", reg:"neutral bis formell"},
+  {w:"waive a fee", t:"auf eine Gebühr verzichten, eine Gebühr erlassen", ex:"The bank agreed to [waive] the [fee].", alt:["We can [waive] the delivery [fee] on large orders.", "They [waived] the cancellation [fee] because of the storm."], et:"Auch: <i>waive a right</i>, <i>waive a requirement</i>. Nicht verwechseln mit <i>wave</i> (winken).", reg:"formell"},
+  {w:"honour a commitment", t:"eine Zusage einhalten", ex:"We expect our partners to [honour] their [commitments].", alt:["Despite the losses, the firm [honoured] its [commitment] to its staff.", "If you can't [honour] a [commitment], say so early."], et:"Auch: <i>honour an agreement</i>, <i>honour a contract</i>. Amerikanisch <i>honor</i>.", reg:"formell"},
+  {w:"breach a contract", t:"gegen einen Vertrag verstoßen", ex:"By sharing the data, the supplier [breached] its [contract].", alt:["Anyone who [breaches] the [contract] may face legal action.", "The court found that neither side had [breached] the [contract]."], et:"Auch: <i>breach an agreement</i>, <i>breach the rules</i>. Als Nomen: <i>a breach of contract</i>.", reg:"formell, juristisch"},
+  {w:"draw up a contract", t:"einen Vertrag aufsetzen", ex:"Our lawyers are [drawing up] the [contract].", alt:["Once we agree on the price, I'll have a [contract] [drawn up].", "They [drew up] a new [contract] within a week."], et:"Auch: <i>draw up a plan</i>, <i>draw up a list</i>, <i>draw up a shortlist</i>.", reg:"neutral"},
+  {w:"settle a dispute", t:"einen Streit beilegen", ex:"The two companies [settled] their [dispute] out of court.", alt:["A mediator was called in to [settle] the [dispute].", "It took months to [settle] the pay [dispute]."], et:"Auch: <i>settle a claim</i>, <i>settle an argument</i>, <i>settle a bill</i> (eine Rechnung begleichen).", reg:"neutral bis formell"},
+  {w:"file a complaint", t:"eine Beschwerde einreichen", ex:"Two customers have [filed] a formal [complaint].", alt:["You can [file] a [complaint] with the regulator.", "She [filed] a [complaint] against her former employer."], et:"Auch: <i>file a claim</i>, <i>file a lawsuit</i>, <i>file for bankruptcy</i>. Alltäglicher: <i>make a complaint</i>.", reg:"formell"},
+  {w:"issue a refund", t:"eine Rückerstattung veranlassen", ex:"We will [issue] a full [refund] within five days.", alt:["The shop refused to [issue] a [refund] without a receipt.", "[Refunds] are [issued] to the original payment card."], et:"Auch: <i>issue an invoice</i>, <i>issue a statement</i>, <i>issue a warning</i>.", reg:"formell, typisch in Kunden-E-Mails"},
+  {w:"conduct due diligence", t:"eine sorgfältige Prüfung durchführen (vor einem Kauf oder Vertrag)", ex:"We [conducted due diligence] before buying the start-up.", alt:["Investors should always [conduct due diligence].", "The buyer is still [conducting due diligence] on the target company."], et:"Auch: <i>conduct a survey</i>, <i>conduct an interview</i>, <i>conduct research</i>. Ohne Artikel; mit <b>on</b>.", reg:"formell, Finanzen und Recht"},
+  {w:"seize an opportunity", t:"eine Gelegenheit ergreifen", ex:"She [seized] the [opportunity] to present her idea.", alt:["We must [seize] this [opportunity] before our rivals do.", "He is quick to [seize] an [opportunity] when he sees one."], et:"Auch: <i>seize the chance</i>, <i>seize the moment</i>. Gegenteil: <i>miss an opportunity</i>.", reg:"neutral bis formell"},
+  {w:"bear the costs", t:"die Kosten tragen", ex:"The seller will [bear] the [costs] of repair.", alt:["Who [bears] the [costs] if the delivery is late?", "Taxpayers will ultimately [bear] the [costs]."], et:"Auch: <i>bear the risk</i>, <i>bear responsibility</i>. Vergangenheit: <i>bore</i>, <i>borne</i>.", reg:"formell"},
+  {w:"break even", t:"kostendeckend arbeiten, die Gewinnschwelle erreichen", ex:"We expect to [break even] in the second year.", alt:["The café barely [broke even] last summer.", "At this price, we need to sell 5,000 units to [break even]."], et:"Dazu: <i>the break-even point</i> (Gewinnschwelle).", reg:"neutral"},
+  {w:"turn a profit", t:"Gewinn machen, in die Gewinnzone kommen", ex:"It took the start-up six years to [turn] a [profit].", alt:["The magazine has never [turned] a [profit].", "Few airlines [turn] a [profit] on short routes."], et:"Auch: <i>make a profit</i>. <b>Turn</b> betont oft, dass es erst jetzt oder überhaupt gelingt.", reg:"neutral, eher journalistisch"},
+  {w:"generate revenue", t:"Einnahmen erzielen, Umsatz erwirtschaften", ex:"The website [generates revenue] through advertising.", alt:["We need new ways to [generate revenue].", "The licensing deal [generated revenue] of two million euros."], et:"Auch: <i>generate income</i>, <i>generate interest</i>, <i>generate leads</i>.", reg:"neutral bis formell"},
+  {w:"absorb costs", t:"Kosten auffangen (statt sie weiterzugeben)", ex:"We can't [absorb] these [costs] any longer; prices will have to rise.", alt:["The retailer [absorbed] the extra [costs] itself.", "Large firms can [absorb] higher [costs] more easily."], et:"Auch: <i>absorb losses</i>, <i>absorb a shock</i>. Gegenteil: <i>pass costs on to customers</i>.", reg:"neutral bis formell"},
+  {w:"secure funding", t:"eine Finanzierung sichern", ex:"The team has [secured funding] for another two years.", alt:["Without a business plan, you won't [secure funding].", "She [secured funding] from three private investors."], et:"Auch: <i>secure a deal</i>, <i>secure a contract</i>, <i>secure a loan</i>.", reg:"neutral bis formell"},
+  {w:"gain a foothold", t:"Fuß fassen", ex:"The brand is trying to [gain] a [foothold] in the US market.", alt:["It is hard to [gain] a [foothold] in such a crowded industry.", "They [gained] a [foothold] in Asia by buying a local rival."], et:"Auch: <i>establish a foothold</i>, <i>gain an advantage</i>, <i>gain market share</i>.", reg:"neutral"},
+  {w:"hold someone accountable", t:"jemanden zur Rechenschaft ziehen", ex:"We will [hold] the supplier [accountable] for the delay.", alt:["Shareholders want to [hold] the board [accountable].", "Nobody was ever [held accountable] for the data leak."], et:"Mit <b>for</b>. Auch: <i>hold someone responsible</i>, <i>hold someone liable</i> (juristisch).", reg:"neutral bis formell"},
+  {w:"hand in one's notice", t:"kündigen (als Arbeitnehmer)", ex:"He [handed in] his [notice] on Monday.", alt:["Three developers have [handed in] their [notice] since May.", "I'm thinking of [handing in] my [notice]."], et:"Formeller: <i>give notice</i>, <i>resign</i>. Kündigt der Arbeitgeber: <i>dismiss someone</i>, <i>give someone notice</i>.", reg:"neutral, britisch"},
+  {w:"fill a vacancy", t:"eine offene Stelle besetzen", ex:"We are struggling to [fill] the [vacancy].", alt:["The [vacancy] was [filled] internally.", "It took us four months to [fill] this [vacancy]."], et:"Auch: <i>fill a position</i>, <i>fill a gap</i>. <i>Advertise a vacancy</i>: eine Stelle ausschreiben.", reg:"neutral bis formell"},
+  {w:"chair a meeting", t:"eine Sitzung leiten", ex:"Who is going to [chair] the [meeting]?", alt:["She [chaired] the [meeting] with great skill.", "I've been asked to [chair] tomorrow's [meeting]."], et:"Auch: <i>chair a committee</i>, <i>chair a panel</i>. Weniger formell: <i>run a meeting</i>.", reg:"neutral bis formell"},
+  {w:"take the minutes", t:"das Protokoll führen", ex:"Could you [take] the [minutes] today?", alt:["Tom [took] the [minutes] and sent them round afterwards.", "Whoever [takes] the [minutes] should note every decision."], et:"<b>Minutes</b> steht hier immer im Plural. Nicht <i>protocol</i>; das meint Regeln oder Etikette.", reg:"neutral"},
+  {w:"break the deadlock", t:"die Pattsituation auflösen, den Stillstand überwinden", ex:"A new offer finally [broke] the [deadlock].", alt:["Both sides hope that the talks will [break] the [deadlock].", "We need a fresh idea to [break] the [deadlock] in the negotiations."], et:"Auch: <i>break the ice</i>, <i>break the silence</i>. <i>Reach a deadlock</i>: in eine Sackgasse geraten.", reg:"neutral"},
+  {w:"a viable alternative", t:"eine brauchbare Alternative, eine tragfähige Alternative", ex:"Rail is a [viable alternative] to short flights.", alt:["So far, nobody has suggested a [viable alternative].", "Leasing could be a [viable alternative] to buying."], et:"Mit <b>to</b>. Auch: <i>a viable option</i>, <i>a viable solution</i>, <i>commercially viable</i>.", reg:"neutral bis formell"},
+  {w:"a steep learning curve", t:"eine steile Lernkurve (viel Neues in kurzer Zeit)", ex:"The new software has a [steep learning curve].", alt:["My first month in the job was a [steep learning curve].", "Expect a [steep learning curve] if you switch to consulting."], et:"Auch: <i>a steep increase</i>, <i>a steep decline</i>. Betont im Englischen meist die Mühe.", reg:"neutral"},
+  {w:"a foregone conclusion", t:"eine ausgemachte Sache", ex:"Her promotion was a [foregone conclusion].", alt:["The result of the vote is by no means a [foregone conclusion].", "With only one bidder, the outcome was a [foregone conclusion]."], et:"Feste Verbindung; <b>foregone</b> kommt sonst kaum vor. Bekannt durch Shakespeares <i>Othello</i>.", reg:"neutral"},
+  {w:"a vested interest", t:"ein Eigeninteresse, ein persönliches Interesse", ex:"The consultant has a [vested interest] in recommending this tool.", alt:["Everyone on the panel had a [vested interest] in the outcome.", "Be careful: he has a [vested interest] in the deal."], et:"Mit <b>in</b>. Oft kritisch gemeint. Auch: <i>a conflict of interest</i>, <i>a keen interest</i>.", reg:"neutral, oft kritisch"},
+  {w:"a proven track record", t:"nachweisliche Erfolge, eine nachgewiesene Erfolgsbilanz", ex:"We are looking for a manager with a [proven track record] in sales.", alt:["The agency has a [proven track record] of successful launches.", "She brings a [proven track record] and a large network."], et:"Mit <b>in</b> oder <b>of</b>. Auch: <i>a strong track record</i>, <i>a poor track record</i>.", reg:"neutral, typisch in Bewerbungen"},
+  {w:"a key takeaway", t:"eine wichtige Erkenntnis, die Kernbotschaft", ex:"The [key takeaway] is that customers want simpler products.", alt:["Let me close with three [key takeaways].", "What was your [key takeaway] from the conference?"], et:"Auch: <i>the main takeaway</i>, <i>a key factor</i>, <i>a key finding</i>.", reg:"eher informell, typisch in Präsentationen"},
+  {w:"a rough estimate", t:"eine grobe Schätzung", ex:"Can you give me a [rough estimate] of the costs?", alt:["This is only a [rough estimate], not a quote.", "At a [rough estimate], we need 20 more people."], et:"Auch: <i>a rough idea</i>, <i>a rough draft</i>. Genauer: <i>a conservative estimate</i> (vorsichtige Schätzung).", reg:"neutral"},
+  {w:"mutually beneficial", t:"für beide Seiten vorteilhaft", ex:"We are hoping for a [mutually beneficial] partnership.", alt:["The agreement proved [mutually beneficial].", "Let's find a solution that is [mutually beneficial]."], et:"Auch: <i>mutually exclusive</i> (sich gegenseitig ausschließend), <i>mutually acceptable</i>.", reg:"formell, typisch in Verhandlungen"},
+  {w:"highly regarded", t:"hoch angesehen", ex:"She is [highly regarded] in the industry.", alt:["He works for a [highly regarded] law firm.", "The course is [highly regarded] by employers."], et:"Auch: <i>highly recommended</i>, <i>highly qualified</i>, <i>highly unlikely</i>. Nicht <i>high regarded</i>.", reg:"neutral bis formell"},
+  {w:"fundamentally flawed", t:"grundlegend fehlerhaft", ex:"The business model is [fundamentally flawed].", alt:["Critics called the study [fundamentally flawed].", "I'm afraid your argument is [fundamentally flawed]."], et:"Auch: <i>fundamentally different</i>, <i>deeply flawed</i>, <i>seriously flawed</i>. Deutliche Kritik.", reg:"formell"},
+  {w:"comply with regulations", t:"Vorschriften einhalten", ex:"All suppliers must [comply with] safety [regulations].", alt:["The factory failed to [comply with] environmental [regulations].", "We changed the label to [comply with] EU [regulations]."], et:"Immer mit <b>with</b>. Auch: <i>comply with a request</i>, <i>comply with the law</i>. Nomen: <i>compliance with</i>.", reg:"formell"},
+  {w:"run the risk of", t:"Gefahr laufen, etwas zu tun", ex:"If we wait, we [run] the [risk of] losing the client.", alt:["You [run] the [risk of] sounding arrogant.", "By cutting training, the firm [ran] the [risk of] falling behind."], et:"Danach steht die <b>-ing-Form</b>. Auch: <i>take a risk</i> (bewusst ein Risiko eingehen).", reg:"neutral"},
+  {w:"at short notice", t:"kurzfristig", ex:"Thank you for meeting me [at short notice].", alt:["The flight was cancelled [at short notice].", "We had to find a replacement speaker [at short notice]."], et:"Britisch <b>at</b>, amerikanisch <i>on short notice</i>. Auch: <i>until further notice</i> (bis auf Weiteres).", reg:"neutral, typisch in E-Mails"},
+  {w:"subject to approval", t:"vorbehaltlich der Genehmigung", ex:"The budget is [subject to approval] by the board.", alt:["All travel expenses are [subject to approval].", "The merger, [subject to] regulatory [approval], will close in May."], et:"Auch: <i>subject to change</i> (Änderungen vorbehalten), <i>subject to availability</i>.", reg:"formell, typisch in Verträgen"},
+  {w:"ahead of schedule", t:"früher als geplant, dem Zeitplan voraus", ex:"The bridge was finished two weeks [ahead of schedule].", alt:["We are slightly [ahead of schedule] at the moment.", "Thanks to the new team, the project is running [ahead of schedule]."], et:"Gegenteil: <i>behind schedule</i>. Auch: <i>on schedule</i>, <i>ahead of time</i>.", reg:"neutral"},
+  {w:"take precedence", t:"Vorrang haben", ex:"Safety must always [take precedence] over speed.", alt:["Urgent orders [take precedence].", "In this case, the client's wishes [took precedence] over our own."], et:"Mit <b>over</b>. Auch: <i>take priority over</i> (etwas weniger formell).", reg:"formell"}
+];
 DATA.en.C1.push(
   {w:"disposition", t:"Veranlagung, Wesensart, Neigung", ex:"He was a lawyer by education, not by disposition. (Agatha Christie, Murder on the Orient Express)", et:"Aus lateinisch <b>dispositio</b> (Anordnung), zu <i>disponere</i> (anordnen, verteilen).", ph:"ˌdɪspəˈzɪʃn", rel:"dispose, disposal, disposable"},
   {w:"concreteness", t:"Konkretheit, Anschaulichkeit", ex:"Concreteness makes the message memorable.", et:"Zu <b>concrete</b>, aus lateinisch <i>concretus</i> (verdichtet), zu <i>crescere</i> (wachsen).", ph:"ˈkɒŋkriːtnəs", rel:"concrete, concretise"},
@@ -1360,6 +1425,9 @@ const POS = {};
 for (const [lang, kinds] of Object.entries(POS_WORDS))
   for (const [name, words] of Object.entries(kinds))
     words.split("|").forEach(w => { POS[lang + "|" + w] = name; });
+
+/* Stapel mit festen Wendungen und ihre Bezeichnung auf der Karte. Sie werden nur aktiv abgefragt (Deutsch -> Englisch). */
+const PHRASE_POS = {Idioms:"Idiom", Collocations:"Collocation"};
 
 /* ---------- Gegenrichtung Deutsch -> Englisch ----------
    Englische Karten von B1 bis C2 haben eine zweite Seite: vorne die deutsche Bedeutung und der Beispielsatz mit Lücke,
@@ -1573,11 +1641,11 @@ function buildDeck(){
   const lang = $("lang").value, level = $("level").value;
   // Latein: immer alle Karten (alle Level plus Sprichwörter), das Level gilt dort nicht
   const sayingMode = lang === "la";
-  // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B1, Idioms gibt es nur dort
-  const hasLevel = lv => sayingMode ? lv !== "Idioms" : !!DATA[lang][lv];
+  // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B1, Idioms und Collocations gibt es nur dort
+  const hasLevel = lv => sayingMode ? !PHRASE_POS[lv] : !!DATA[lang][lv];
   const levelButtons = $("level").parentNode.querySelectorAll(".dd-list button");
   [...$("level").options].forEach((o, i) => { if (levelButtons[i]) levelButtons[i].hidden = !hasLevel(o.value); });
-  if (!hasLevel(level)){ $("level").value = level === "Idioms" ? "C1" : "B1"; rebuildLevel(); buildDeck(); return; }
+  if (!hasLevel(level)){ $("level").value = PHRASE_POS[level] ? "C1" : "B1"; rebuildLevel(); buildDeck(); return; }
   setLevelEnabled(!sayingMode);
   document.body.classList.toggle("tallcards", sayingMode);
   let list;
@@ -1648,11 +1716,12 @@ function showFront(){
 
   const wordEl = $("word");
   // Wortart über dem Wort; englische Verben stehen mit „(to)“
-  // Idioms werden aktiv abgefragt: vorne Bedeutung und Lückensatz, hinten die Wendung
-  const lang = $("lang").value, idiom = current.lvl === "Idioms";
-  const pos = idiom ? "Idiom" : POS[lang + "|" + current.w] || "";
-  const shown = current.rev ? current.t.replace(/ \(dispose of\)/, "") : idiom ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
-  $("cloze").textContent = idiom ? exampleText(current).replace(/\[[^\]]*\]/g, "_____") : "";
+  // Idioms und Collocations werden aktiv abgefragt: vorne Bedeutung und Lückensatz, hinten die Wendung
+  const lang = $("lang").value, phrase = PHRASE_POS[current.lvl];
+  const pos = phrase || POS[lang + "|" + current.w] || "";
+  const shown = current.rev ? current.t.replace(/ \(dispose of\)/, "") : phrase ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
+  const gap = words => phrase === "Collocation" ? words.replace(/\S+/g, x => x[0] + "_____") : "_____";
+  $("cloze").textContent = phrase ? exampleText(current).replace(/\[([^\]]*)\]/g, (_, words) => gap(words)) : "";
   if (current.rev) fillExample($("cloze"), current, (x, i) => x.slice(0, i === 1 ? hintLength(current) : 1) + "_____");
   wordEl.textContent = shown;
   $("pos").textContent = current.rev ? (pos ? pos + " · " : "") + "auf Englisch" : pos;
@@ -1670,17 +1739,17 @@ function showFront(){
 
 /* Die Rückseite wird erst beim Umdrehen gefüllt, damit nie die Antwort der nächsten Karte sichtbar ist */
 function fillBack(){
-  const idiom = current.lvl === "Idioms";
+  const phrase = PHRASE_POS[current.lvl];
   const verb = current.rev && POS["en|" + current.w] === "Verb";
-  $("meaning").textContent = idiom || current.rev ? (verb ? "(to) " : "") + current.w : current.t;
-  if (idiom) $("example").innerHTML = exampleText(current).replace(/\[([^\]]*)\]/g, "<b>$1</b>");
+  $("meaning").textContent = phrase || current.rev ? (verb ? "(to) " : "") + current.w : current.t;
+  if (phrase) $("example").innerHTML = exampleText(current).replace(/\[([^\]]*)\]/g, "<b>$1</b>");
   else if (current.rev) fillExample($("example"), current, x => Object.assign(document.createElement("b"), {textContent: x}));
   else $("example").textContent = exampleText(current);
   $("extr").textContent = current.tr || "";
   $("etym").innerHTML = current.et;
   const m = META[$("lang").value + "|" + current.w] || current;
   $("ph").textContent = m.ph ? "/" + m.ph + "/" : "";
-  $("rel").innerHTML = idiom ? "<b>Register:</b> " + current.reg : m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
+  $("rel").innerHTML = phrase ? "<b>Register:</b> " + current.reg : m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
 }
 
 function flip(){
@@ -1935,7 +2004,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.6.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.7.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
