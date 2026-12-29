@@ -218,10 +218,11 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
       <option value="es">Spanisch</option>
       <option value="la">Latein</option>
     </select>
-    <select id="level" aria-label="Level">
+    <select id="level" aria-label="Level" autocomplete="off">
+      <option value="Mix" selected>Gemischt</option>
       <option value="A1">A1</option>
       <option value="A2">A2</option>
-      <option value="B1" selected>B1</option>
+      <option value="B1">B1</option>
       <option value="B2">B2</option>
       <option value="C1">C1</option>
       <option value="C2">C2</option>
@@ -1429,6 +1430,12 @@ for (const [lang, kinds] of Object.entries(POS_WORDS))
 /* Stapel mit festen Wendungen und ihre Bezeichnung auf der Karte. Sie werden nur aktiv abgefragt (Deutsch -> Englisch). */
 const PHRASE_POS = {Idioms:"Idiom", Collocations:"Collocation"};
 
+/* Gemischter Stapel über alle Level einer Sprache, beim Start vorausgewählt. Wiederholungen kommen aus allen Leveln,
+   neue Karten (auch neue Gegenrichtungen) nicht aus den hier genannten; dort beginnt man sie im Stapel selbst. */
+const MIX = "Mix";
+const MIX_NO_NEW = {en:["B1"]};
+function mixHasNew(lang, lvl){ return !(MIX_NO_NEW[lang] || []).includes(lvl); }
+
 /* ---------- Gegenrichtung Deutsch -> Englisch ----------
    Englische Karten von B1 bis C2 haben eine zweite Seite: vorne die deutsche Bedeutung und der Beispielsatz mit Lücke,
    hinten das englische Wort. Sie hat eigenen Fortschritt (Schlüssel der Karte + "|r").
@@ -1589,8 +1596,8 @@ function isUnlocked(k, today){
   const f = progress[siblingKey(k)];
   return !!f && f.box >= REVERSE_FROM_BOX && f.lr !== today && f.due > today;
 }
-/* Neue Karte, die heute drankommen darf */
-function isNew(c, today){ return !c.intro && (!c.rev || isUnlocked(c.key, today)); }
+/* Neue Karte, die heute drankommen darf (noNew: im gemischten Stapel nur als Wiederholung) */
+function isNew(c, today){ return !c.intro && !c.noNew && (!c.rev || isUnlocked(c.key, today)); }
 function dayStats(){
   const today = dayNum();
   let newToday = 0, newRev = 0, due = 0, revDone = 0;
@@ -1642,7 +1649,7 @@ function buildDeck(){
   // Latein: immer alle Karten (alle Level plus Sprichwörter), das Level gilt dort nicht
   const sayingMode = lang === "la";
   // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B1, Idioms und Collocations gibt es nur dort
-  const hasLevel = lv => sayingMode ? !PHRASE_POS[lv] : !!DATA[lang][lv];
+  const hasLevel = lv => lv === MIX || (sayingMode ? !PHRASE_POS[lv] : !!DATA[lang][lv]);
   const levelButtons = $("level").parentNode.querySelectorAll(".dd-list button");
   [...$("level").options].forEach((o, i) => { if (levelButtons[i]) levelButtons[i].hidden = !hasLevel(o.value); });
   if (!hasLevel(level)){ $("level").value = PHRASE_POS[level] ? "C1" : "B1"; rebuildLevel(); buildDeck(); return; }
@@ -1655,9 +1662,14 @@ function buildDeck(){
     list = [...Object.keys(DATA.la).flatMap(vocab), ...sayings];
   } else {
     // Grundkarten plus alle Business- und Kurs-Karten des Levels (ohne Dubletten)
-    list = [...(DATA[lang][level] || [])];
-    const words = new Set(list.map(c => c.w));
-    [...(BUSINESS[lang]?.[level] || []), ...(KURS[lang]?.[level] || [])].forEach(c => { if (!words.has(c.w)) { words.add(c.w); list.push(c); } });
+    const stack = lv => {
+      const cards = [...(DATA[lang][lv] || [])], words = new Set(cards.map(c => c.w));
+      [...(BUSINESS[lang]?.[lv] || []), ...(KURS[lang]?.[lv] || [])].forEach(c => { if (!words.has(c.w)) { words.add(c.w); cards.push(c); } });
+      return cards;
+    };
+    list = level === MIX
+      ? Object.keys(DATA[lang]).flatMap(lv => stack(lv).map(c => ({...c, lvl: lv, noNew: !mixHasNew(lang, lv)})))
+      : stack(level);
   }
   deck = list.flatMap(c => {
     const lvl = c.lvl || level, key = `${lang}|${lvl}|${cardId(c)}`;
@@ -1675,9 +1687,12 @@ function buildDeck(){
    2. Fällige Wiederholungen (Tagesintervall), die am längsten überfällige zuerst.
    3. Neue Karten, solange das Tagesziel (und die Drosselung) es erlaubt; neue Wörter und neue Gegenrichtungen im Wechsel.
    4. Karten, die in dieser Sitzung noch auf ihre Schleife warten.
+   Im gemischten Stapel wird bei 2. und 3. zuerst der Stapel gelost, aus dem die Karte kommt: bei Wiederholungen
+   nach Zahl der fälligen Karten (alle Stapel leeren sich gleichmäßig), bei neuen Karten mit gleicher Chance je Stapel.
    Sonst ist für heute nichts mehr zu tun. Die gerade gezeigte Karte wird nie direkt wiederholt, wenn es Alternativen gibt. */
+const randomOf = a => a[Math.floor(Math.random() * a.length)];
 function pick(){
-  const st = dayStats();
+  const st = dayStats(), mixed = $("level").value === MIX && $("lang").value !== "la";
   const pool = deck.filter(c => c.i !== lastIndex);
   const cand = pool.length ? pool : deck;
   const soon = cand.filter(c => c.sd <= step).sort((a, b) => a.sd - b.sd);
@@ -1690,8 +1705,14 @@ function pick(){
 
   let next = null;
   if (soon.length) next = soon[0];
-  else if (due.length) next = due[0];
-  else if (unseen.length && st.newToday < newLimit(st)) next = unseen[Math.floor(Math.random() * unseen.length)];
+  else if (due.length){
+    const lvl = mixed ? randomOf(due).lvl : due[0].lvl;
+    next = due.find(c => c.lvl === lvl);
+  }
+  else if (unseen.length && st.newToday < newLimit(st)){
+    const lvl = mixed && randomOf([...new Set(unseen.map(c => c.lvl))]);
+    next = randomOf(mixed ? unseen.filter(c => c.lvl === lvl) : unseen);
+  }
   else if (waiting.length) next = waiting[0];
 
   current = next;
@@ -1907,6 +1928,10 @@ function renderOverview(){
       return {lv, total: keys.length, learned, due, neu};
     }).filter(r => r.total);
     if (!rows.length) return;
+    if (lang !== "la"){
+      const sum = (f, list = rows) => list.reduce((n, r) => n + r[f], 0);
+      rows.unshift({lv: MIX, total: sum("total"), learned: sum("learned"), due: sum("due"), neu: sum("neu", rows.filter(r => mixHasNew(lang, r.lv)))});
+    }
     const t = document.createElement("div");
     t.className = "ovlang"; t.textContent = opt.text;
     frag.append(t);
@@ -1915,7 +1940,7 @@ function renderOverview(){
       b.type = "button";
       b.className = "ovrow" + (lang === curLang && (lang === "la" || r.lv === curLevel) ? " cur" : "");
       const cell = (txt, cls) => { const sp = document.createElement("span"); sp.textContent = txt; if (cls) sp.className = cls; return sp; };
-      b.append(cell(r.lv || "Alle Karten"), cell(r.neu, r.neu ? "hot" : "z"), cell(r.due, r.due ? "dueh" : "z"), cell(`${r.learned} / ${r.total}`, r.learned === r.total ? "z" : ""));
+      b.append(cell(r.lv === MIX ? "Gemischt" : r.lv || "Alle Karten"), cell(r.neu, r.neu ? "hot" : "z"), cell(r.due, r.due ? "dueh" : "z"), cell(`${r.learned} / ${r.total}`, r.learned === r.total ? "z" : ""));
       b.addEventListener("click", () => {
         $("lang").value = lang; rebuildLang();
         if (r.lv){ $("level").value = r.lv; rebuildLevel(); }
@@ -2004,7 +2029,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.7.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.8.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
