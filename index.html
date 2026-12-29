@@ -215,13 +215,10 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
     <select id="lang" aria-label="Sprache">
       
       <option value="en" selected>Englisch</option>
-      <option value="es">Spanisch</option>
       <option value="la">Latein</option>
     </select>
     <select id="level" aria-label="Level" autocomplete="off">
       <option value="Mix" selected>Gemischt</option>
-      <option value="A1">A1</option>
-      <option value="A2">A2</option>
       <option value="B1">B1</option>
       <option value="B2">B2</option>
       <option value="C1">C1</option>
@@ -432,59 +429,6 @@ const DATA = {
       {w:"acrimonious", t:"bitter, scharf, gehässig", ex:"The negotiations ended in an acrimonious dispute.", alt:["After an acrimonious divorce, they communicated only through their lawyers.", "The debate became increasingly acrimonious as both sides traded accusations."], et:"Aus mittellateinisch <b>acrimoniosus</b>, zu lateinisch <i>acrimonia</i> (Schärfe), zu <i>acer</i> (scharf, heftig)."}
     ]
   },
-  es: {
-    A1: [
-      {w:"casa", t:"Haus, Wohnung", ex:"Mi casa es grande.", et:"Aus lateinisch <b>casa</b>, \u201eHütte\u201c. Das Wort bezeichnete ursprünglich ein einfaches Bauernhaus."},
-      {w:"agua", t:"Wasser", ex:"Quiero agua, por favor.", et:"Aus lateinisch <b>aqua</b>. Das Wort hat sich im Spanischen fast unverändert erhalten."},
-      {w:"libro", t:"Buch", ex:"Leo un libro.", et:"Aus lateinisch <b>liber</b>, eigentlich \u201eBaströhre/Rinde\u201c, auf der früher geschrieben wurde."},
-      {w:"amigo", t:"Freund", ex:"Él es mi amigo.", et:"Aus lateinisch <b>amicus</b>, zu <i>amare</i> (lieben), vergleichbar mit deutsch <i>Freund</i>."},
-      {w:"día", t:"Tag", ex:"Hoy es un buen día.", et:"Aus lateinisch <b>dies</b>, \u201eTag\u201c. Das gleiche Wort steckt in französisch <i>jour</i> oder italienisch <i>giorno</i>."},
-      {w:"gato", t:"Katze, Kater", ex:"El gato duerme.", et:"Aus spätlateinisch <b>cattus</b>. Die genaue Herkunft ist unsicher, vermutlich aus einer nordafrikanischen Sprache."}
-    ],
-    A2: [
-      {w:"viaje", t:"Reise", ex:"El viaje fue largo.", et:"Von <b>viajar</b>, zu altspanisch <i>viage</i>, aus lateinisch <i>via</i> (Weg)."},
-      {w:"trabajo", t:"Arbeit", ex:"Mi trabajo es interesante.", et:"Von vulgärlateinisch <b>tripaliare</b> (quälen), zu lateinisch <i>tripalium</i>, einem Folterinstrument aus drei Pfählen."},
-      {w:"escuela", t:"Schule", ex:"La escuela está cerca.", et:"Aus lateinisch <b>schola</b>, griechisch <i>scholē</i> (Muße). Dasselbe Wort wie deutsch <i>Schule</i>."},
-      {w:"tiempo", t:"Zeit, Wetter", ex:"¿Qué tiempo hace hoy?", et:"Aus lateinisch <b>tempus</b> (Zeit). Im Spanischen bedeutet <i>tiempo</i> auch \u201eWetter\u201c."},
-      {w:"regalo", t:"Geschenk", ex:"Gracias por el regalo.", et:"Vermutlich von lateinisch <b>regalis</b> (königlich), also etwas, das einer Königin oder einem König würdig ist."},
-      {w:"iglesia", t:"Kirche", ex:"La iglesia es antigua.", et:"Aus lateinisch <b>ecclesia</b>, griechisch <i>ekklēsía</i> (Versammlung)."}
-    ],
-    B1: [
-      {w:"aprovechar", t:"ausnutzen, nutzen", ex:"Hay que aprovechar el tiempo.", et:"Von <b>provecho</b> (Nutzen), aus lateinisch <i>profectus</i> (Fortschritt)."},
-      {w:"desarrollar", t:"entwickeln", ex:"Quieren desarrollar un proyecto.", et:"Von <b>des-</b> (auseinander) und <b>arrollar</b> (aufrollen), also \u201eentrollen\u201c."},
-      {w:"sorprender", t:"überraschen", ex:"Su respuesta me sorprendió.", et:"Aus lateinisch <i>superprehendere</i> (überraschend ergreifen), zusammengesetzt aus <i>super</i> und <i>prehendere</i>."},
-      {w:"cuidar", t:"sich kümmern um, pflegen", ex:"Ella cuida de su madre.", et:"Aus lateinisch <b>cogitare</b> (denken, überlegen). Aus \u201edenken an\u201c wurde \u201esich sorgen um\u201c."},
-      {w:"sin embargo", t:"jedoch, dennoch", ex:"Es difícil; sin embargo, lo intento.", et:"Wörtlich \u201eohne Hindernis\u201c, aus <i>sin</i> (ohne) und <i>embargo</i> (Hindernis, Verbot)."}
-    ],
-    B2: [
-      {w:"lograr", t:"erreichen, schaffen", ex:"Logré terminar el libro.", et:"Aus vulgärlateinisch <b>*lucrare</b>, zu lateinisch <i>lucrari</i> (gewinnen)."},
-      {w:"mejorar", t:"verbessern", ex:"Quiero mejorar mi español.", et:"Von <b>mejor</b> (besser), aus lateinisch <i>melior</i>, dem Komparativ von <i>bonus</i>."},
-      {w:"sospechar", t:"vermuten, argwöhnen", ex:"Sospecho que llega tarde.", et:"Aus lateinisch <b>suspicari</b> (argwöhnen), zu <i>suspicere</i> (von unten hinaufsehen)."},
-      {w:"afrontar", t:"sich einer Sache stellen", ex:"Hay que afrontar el problema.", et:"Von <b>a</b> und <b>frente</b> (Stirn), aus lateinisch <i>frons</i>. Wörtlich: einem ins Gesicht sehen."}
-    ],
-    C1: [
-      {w:"ostentar", t:"zur Schau stellen, innehaben", ex:"Ostenta un gran poder.", et:"Aus lateinisch <b>ostentare</b>, Intensivform von <i>ostendere</i> (zeigen)."},
-      {w:"vislumbrar", t:"erahnen, undeutlich erkennen", ex:"Apenas vislumbro la costa.", et:"Von <b>lumbre</b> (Licht, Glanz), aus lateinisch <i>lumen</i>."},
-      {w:"desentrañar", t:"entschlüsseln, ergründen", ex:"Intentan desentrañar el misterio.", et:"Von <b>entraña</b> (Eingeweide, Innerstes), aus lateinisch <i>interanea</i>. Wörtlich: das Innere herausholen."},
-      {w:"sugerir", t:"vorschlagen, nahelegen", ex:"¿Qué me sugieres?", et:"Aus lateinisch <b>suggerere</b>, \u201eunterlegen, eingeben\u201c, zu <i>sub</i> und <i>gerere</i>."}
-    ],
-    C2: [
-      {w:"soslayar", t:"umgehen, übergehen", ex:"Soslayó la pregunta.", et:"Von <b>soslayo</b> (schräg), also \u201eseitlich\u201c ausweichen."},
-      {w:"obnubilar", t:"verdunkeln, trüben", ex:"El alcohol le obnubiló la mente.", et:"Aus lateinisch <b>obnubilare</b>, zu <i>nubes</i> (Wolke)."},
-      {w:"escrúpulo", t:"Skrupel, Bedenken", ex:"No tiene escrúpulos.", et:"Aus lateinisch <b>scrupulus</b>, \u201ekleiner spitzer Stein\u201c, übertragen auf Unbehagen."},
-      {w:"arrebatar", t:"entreißen, hinreißen", ex:"La música me arrebató.", et:"Von <b>a-</b> und <b>rebatar</b>, aus lateinisch <i>rapere</i> (rauben, reißen)."},
-      {w:"anhelar", t:"keuchen, ersehnen", ex:"Anhelo volver a casa.", et:"Aus lateinisch <b>anhelare</b> (keuchen), zu <i>halare</i> (atmen)."},
-      {w:"ocaso", t:"Untergang (der Sonne), Verfall", ex:"Disfrutamos del ocaso.", et:"Aus lateinisch <b>occasus</b> (Untergang), zu <i>occidere</i> (untergehen)."},
-      {w:"paradigma", t:"Muster, Beispiel", ex:"Es un paradigma de la ciencia moderna.", et:"Aus griechisch <b>parádeigma</b> (Beispiel, Muster)."},
-      {w:"perspicaz", t:"scharfsinnig", ex:"Es una observación muy perspicaz.", et:"Aus lateinisch <b>perspicax</b>, zu <i>perspicere</i> (durchschauen)."},
-      {w:"inefable", t:"unbeschreiblich, unaussprechlich", ex:"Sintió una alegría inefable.", et:"Aus lateinisch <b>ineffabilis</b>, aus <i>in-</i> (nicht) und <i>effari</i> (aussprechen)."},
-      {w:"tenaz", t:"hartnäckig, zäh", ex:"Es un defensor tenaz de sus ideas.", et:"Aus lateinisch <b>tenax</b> (festhaltend), zu <i>tenere</i> (halten)."},
-      {w:"mezquino", t:"kleinlich, armselig", ex:"Fue un comentario mezquino.", et:"Aus arabisch <b>misḥīn</b> (arm, elend), im Spanischen zu \u201ekleinlich\u201c gewandelt."},
-      {w:"taciturno", t:"schweigsam, wortkarg", ex:"Mi padre es muy taciturno.", et:"Aus lateinisch <b>taciturnus</b>, zu <i>tacere</i> (schweigen)."},
-      {w:"desdeñar", t:"verschmähen, geringschätzen", ex:"No debes desdeñar su consejo.", et:"Aus lateinisch <b>dedignari</b> (für unwürdig halten), zu <i>dignus</i> (würdig)."},
-      {w:"elocuente", t:"beredt, ausdrucksstark", ex:"Su discurso fue muy elocuente.", et:"Aus lateinisch <b>eloquens</b>, zu <i>eloqui</i> (aussprechen), zu <i>loqui</i> (sprechen)."}
-    ]
-  }
 };
 
 /* Phonetische Umschrift (IPA, vereinfacht) und heute verwandte Begriffe je Karte */
@@ -684,41 +628,6 @@ const META = {
   "en|objective":{ph:"əbˈdʒektiv",rel:"object, objectivity, subject (Gegenbegriff)"},
   "en|hedge":{ph:"hedʒ",rel:"hedgehog, hedging"},
   "en|vernacular":{ph:"vərˈnækjʊlə",rel:"vernacular architecture (regionale Bauweise), vernacularism"},
-  "es|casa":{ph:"ˈkasa",rel:"casita, casa rural"},
-  "es|agua":{ph:"ˈaɣwa",rel:"agua con gas, aguamarina"},
-  "es|libro":{ph:"ˈliβɾo",rel:"librería, libro electrónico"},
-  "es|amigo":{ph:"aˈmiɣo",rel:"amiga, amistad"},
-  "es|día":{ph:"ˈdia",rel:"diario, diariamente"},
-  "es|gato":{ph:"ˈɡato",rel:"gatito, gatear"},
-  "es|viaje":{ph:"ˈbjaxe",rel:"viajero, viajar"},
-  "es|trabajo":{ph:"tɾaˈβaxo",rel:"trabajador, teletrabajo"},
-  "es|escuela":{ph:"esˈkwela",rel:"escolar, preescolar"},
-  "es|tiempo":{ph:"ˈtjempo",rel:"temporal, temporada"},
-  "es|regalo":{ph:"reˈɣalo",rel:"regalar, regalito"},
-  "es|iglesia":{ph:"iˈɣlesja",rel:"eclesial, eclesiástico"},
-  "es|aprovechar":{ph:"aproβeˈtʃar",rel:"aprovechado, aprovechamiento"},
-  "es|desarrollar":{ph:"desaroˈʎar",rel:"desarrollo, desarrollador"},
-  "es|sorprender":{ph:"sorprenˈder",rel:"sorpresa, sorprendente"},
-  "es|cuidar":{ph:"kwiˈðar",rel:"cuidado, cuidador"},
-  "es|sin embargo":{ph:"sim emˈβaɾɣo",rel:"embargo (Handelssperre)"},
-  "es|lograr":{ph:"loˈɣrar",rel:"logro, logrado"},
-  "es|mejorar":{ph:"mexoˈrar",rel:"mejora, mejoría"},
-  "es|sospechar":{ph:"sospeˈtʃar",rel:"sospechoso, sospecha"},
-  "es|afrontar":{ph:"afronˈtar",rel:"confrontar, frontal"},
-  "es|ostentar":{ph:"ostenˈtar",rel:"ostentoso, ostentación"},
-  "es|vislumbrar":{ph:"bislumˈβrar",rel:"vislumbre"},
-  "es|desentrañar":{ph:"desentraˈɲar",rel:"entrañable"},
-  "es|sugerir":{ph:"suxeˈɾar",rel:"sugerencia, sugestivo"},
-  "es|anhelar":{ph:"aɲeˈlar",rel:"anhelo, anhelante"},
-  "es|ocaso":{ph:"oˈkaso",rel:"occidente, occidental"},
-  "es|paradigma":{ph:"paraˈðiɣma",rel:"paradigmático, cambio de paradigma"},
-  "es|perspicaz":{ph:"pespiˈkas",rel:"perspicacia"},
-  "es|inefable":{ph:"ineˈfaβle",rel:"inefablemente"},
-  "es|tenaz":{ph:"teˈnas",rel:"tenacidad"},
-  "es|mezquino":{ph:"meθˈkino",rel:"mezquindad"},
-  "es|taciturno":{ph:"taθiˈtuɾno",rel:"taciturnidad"},
-  "es|desdeñar":{ph:"desðeˈɲar",rel:"desdén, desdeñoso"},
-  "es|elocuente":{ph:"eloˈkwente",rel:"elocuencia"}
 };
 
 /* Überarbeitete Verwandtschaften: Wörter mit gemeinsamer Wurzel, Bedeutungsverwandte sind gekennzeichnet */
@@ -809,41 +718,6 @@ const REL_NEU = {
   "en|surreptitious":"subripere (Wurzel: entwenden), Erschleichung",
   "en|vindicate":"vindictive (gleiche Wurzel vindicta = Rache)",
   "en|vicarious":"vice president, vicar (gleiche Wurzel vicarius = Stellvertreter)",
-  "es|casa":"casino (von lat. casa), casero",
-  "es|agua":"acuario, acueducto (gleiche Wurzel aqua)",
-  "es|libro":"librería, library (engl., gleiche Wurzel liber = Buch)",
-  "es|amigo":"amical (gleiche Wurzel amicus), amigable",
-  "es|día":"diario, diurno (gleiche Wurzel dies)",
-  "es|gato":"gata (weibliche Form), gatuno",
-  "es|viaje":"vía (gleiche Wurzel via = Weg), vial",
-  "es|trabajo":"trabajador (abgeleitet), tortura (Bedeutungsverwandt)",
-  "es|escuela":"escolar, escolástico (gleiche Wurzel schola)",
-  "es|tiempo":"temporal (gleiche Wurzel tempus), temporada",
-  "es|regalo":"regalía (gleiche Wurzel regalis), regalar",
-  "es|iglesia":"eclesiástico (gleiche Wurzel ecclesia)",
-  "es|aprovechar":"provecho (Stamm), provechoso",
-  "es|desarrollar":"rollo (Rolle), envolver (Gegenteil)",
-  "es|sorprender":"prender, comprender (gleiche Wurzel prehendere)",
-  "es|cuidar":"cogitar (Bedeutungsverwandt: denken), cuidado",
-  "es|sin embargo":"embargo (Handelssperre), embargar (hemmen)",
-  "es|lograr":"lucro (gleiche Wurzel lucrari = gewinnen), lucrativo",
-  "es|mejorar":"mejor, mejora (gleiche Wurzel melior)",
-  "es|sospechar":"suspicaz (gleiche Wurzel suspicari), sospechoso",
-  "es|afrontar":"frente, frontal (gleiche Wurzel frons = Stirn)",
-  "es|ostentar":"ostentación (gleiche Wurzel ostendere), ostentoso",
-  "es|vislumbrar":"lumbre, alumbrar (gleiche Wurzel lumen = Licht)",
-  "es|desentrañar":"entrañable, entrañas (gleiche Wurzel interanea)",
-  "es|sugerir":"sugestión (gleiche Wurzel suggerere), sugerencia",
-  "es|anhelar":"aliento (gleiche Wurzel anhelitus = Atem)",
-  "es|ocaso":"occidente, occidental (gleiche Wurzel occidere)",
-  "es|paradigma":"paradoja (gleiche Vorsilbe para-)",
-  "es|perspicaz":"perspicuo (klar, gleiche Wurzel perspicere)",
-  "es|inefable":"infante (gleiche Wurzel fari = sprechen), infans",
-  "es|tenaz":"tener (gleiche Wurzel tenere = halten), tenencia",
-  "es|mezquino":"mezquindad (abgeleitet), miseria (Bedeutungsverwandt)",
-  "es|taciturno":"tácito (gleiche Wurzel tacere = schweigen)",
-  "es|desdeñar":"digno, dignidad (gleiche Wurzel dignus = würdig)",
-  "es|elocuente":"locuaz (gleiche Wurzel loqui = sprechen), locución"
 };
 for (const k in REL_NEU) { if (META[k]) META[k].rel = REL_NEU[k]; }
 
@@ -1323,7 +1197,7 @@ DATA.en.C1.push(
   {w:"skyrocket", t:"in die Höhe schnellen, stark ansteigen", ex:"Energy costs skyrocketed within a few months.", et:"Vom Nomen <b>skyrocket</b> (Feuerwerksrakete), aus <i>sky</i> (Himmel) und <i>rocket</i> (Rakete).", ph:"ˈskaɪˌrɒkɪt", rel:"rocket, plummet (Gegenteil)"}
 );
 
-/* Deutsch entfällt als Lernsprache; Latein kommt neu hinzu (Grundwörter, die in Englisch und Spanisch als Wurzel vorkommen) */
+/* Deutsch entfällt als Lernsprache; Latein kommt neu hinzu (Grundwörter, die im Englischen als Wurzel vorkommen) */
 delete DATA.de;
 DATA.la = {
   A1: [
@@ -1411,12 +1285,6 @@ const POS_WORDS = {
     Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express|commute|skyrocket|outpace",
     Adverb: "seamlessly|moreover|consequently|hence|whatsoever|initially|extremely|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
   },
-  es: {
-    Noun: "casa|agua|libro|amigo|día|gato|viaje|trabajo|escuela|tiempo|regalo|iglesia|escrúpulo|ocaso|paradigma",
-    Adjective: "perspicaz|inefable|tenaz|mezquino|taciturno|elocuente",
-    Verb: "aprovechar|desarrollar|sorprender|cuidar|lograr|mejorar|sospechar|afrontar|ostentar|vislumbrar|desentrañar|sugerir|soslayar|obnubilar|arrebatar|anhelar|desdeñar",
-    Adverb: "sin embargo",
-  },
   la: {
     Noun: "aqua|terra|mare|pater|mater|frater|filius|amicus|liber|dies|nox|lux|vita|tempus|ignis|luna|sol|stella|caput|manus|pes",
     Verb: "ducere|videre|audire|scribere|dicere|loqui|portare|tenere|mittere|currere|agere|facere|habere|esse|ferre|legere|ponere",
@@ -1492,7 +1360,7 @@ function fillExample(el, c, mark){
 }
 
 /* ---------- Zustand ---------- */
-const LANG_NAME = {en:"Englisch", es:"Spanisch", la:"Latein"};
+const LANG_NAME = {en:"Englisch", la:"Latein"};
 /* Tage werden als ganze Zahl gezählt (lokaler Kalendertag); Intervalle und Fälligkeiten rechnen in Tagen. */
 function dayNum(d = new Date()){
   return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
@@ -2029,7 +1897,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.8.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.9.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
