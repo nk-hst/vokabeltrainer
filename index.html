@@ -219,7 +219,6 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
     </select>
     <select id="level" aria-label="Level" autocomplete="off">
       <option value="Mix" selected>Gemischt</option>
-      <option value="B1">B1</option>
       <option value="B2">B2</option>
       <option value="C1">C1</option>
       <option value="C2">C2</option>
@@ -361,13 +360,6 @@ const DATA = {
     ]
   },
   en: {
-    B1: [
-      {w:"assist", t:"unterstützen, helfen", ex:"Can you assist me with this task?", et:"Aus lateinisch <b>assistere</b>, \u201edaneben stehen\u201c, zusammengesetzt aus <i>ad</i> und <i>sistere</i> (sich hinstellen)."},
-      {w:"curious", t:"neugierig", ex:"The child is very curious.", et:"Aus lateinisch <b>curiosus</b> (sorgfältig, neugierig), zu <i>cura</i> (Sorge). Wer neugierig ist, kümmert sich um etwas."},
-      {w:"achieve", t:"erreichen, erzielen", ex:"She achieved her goal.", et:"Aus altfranzösisch <b>achever</b>, \u201czu Ende bringen\u201c, zurückgehend auf lateinisch <i>ad caput</i> (zum Kopf, zum Ende)."},
-      {w:"enormous", t:"riesig, enorm", ex:"An enormous wave came.", et:"Aus lateinisch <b>enormis</b> (regelwidrig, ungeheuer), gebildet aus <i>e-</i> und <i>norma</i> (Regel)."},
-      {w:"reluctant", t:"widerwillig", ex:"He was reluctant to leave.", et:"Aus lateinisch <b>reluctari</b> (sich sträuben), zusammengesetzt aus <i>re-</i> und <i>luctari</i> (ringen)."}
-    ],
     B2: [
       {w:"accomplish", t:"erreichen, bewerkstelligen", ex:"We accomplished our goal.", et:"Aus altfranzösisch <b>acomplir</b>, lateinisch <i>complere</i> (vollenden, ausfüllen)."},
       {w:"consequence", t:"Folge, Konsequenz", ex:"Every action has a consequence.", et:"Aus lateinisch <b>consequentia</b>, zu <i>consequi</i> (folgen), also \u201edas, was nachfolgt\u201c."},
@@ -473,10 +465,6 @@ const META = {
   "de|Zuversicht":{ph:"ˈtsʊːfɛɐ̯ɪçt",rel:"zuversichtlich"},
   "de|Verschwendung":{ph:"fɛɐ̯ˈʃvɛndʊŋ",rel:"verschwenderisch, Ressourcenverschwendung"},
   "en|assist":{ph:"əˈsɪst",rel:"assistant, assistance"},
-  "en|curious":{ph:"ˈkjʊəriəs",rel:"curiosity, curiously"},
-  "en|achieve":{ph:"əˈtʃiːv",rel:"achievement, achiever"},
-  "en|enormous":{ph:"ɪˈnɔːməs",rel:"enormously, enormity"},
-  "en|reluctant":{ph:"rɪˈlʊkʃənt",rel:"reluctance, reluctantly"},
   "en|accomplish":{ph:"əˈkʌmplɪʃ",rel:"accomplishment, accomplished"},
   "en|consequence":{ph:"ˈkɒnsikwəns",rel:"consequently, consequential"},
   "en|decline":{ph:"dɪˈklaɪn",rel:"declining, decline rate"},
@@ -539,27 +527,12 @@ const META = {
   "en|adjourn":{ph:"əˈdʒɜːn",rel:"adjournment, journal (gleiche Wurzel: Tag)"},
   "en|solvency":{ph:"ˈsɒlvənsi",rel:"solvent, solve, dissolve (gleiche Wurzel solvere)"},
   "en|arbitrate":{ph:"ˈɑːbɪtreɪt",rel:"arbitrator, arbitrary (gleiche Wurzel arbiter)"},
-  "en|inform":{ph:"ɪnˈfɔːm",rel:"information, informal (gleiche Wurzel forma)"},
-  "en|confirm":{ph:"kənˈfɜːm",rel:"firm, affirm, confirmation (gleiche Wurzel firmus = fest)"},
-  "en|request":{ph:"rɪˈkwɛst",rel:"question, inquire (gleiche Wurzel quaerere)"},
-  "en|improve":{ph:"ɪmˈpruːv",rel:"improvement, improver"},
   "en|purchase":{ph:"ˈpɜːtʃəs",rel:"purchaser, purchasing (Einkauf)"},
-  "en|cancel":{ph:"ˈkænsəl",rel:"cancellation, chancel (gleiche Wurzel cancelli = Gitter)"},
   "en|postpone":{ph:"pəʊˈspəʊn",rel:"postscript, post (gleiche Wurzel post = nach)"},
-  "en|refuse":{ph:"rɪˈfjuːz",rel:"refusal, recuse (gleiche Wurzel recusare, Bedeutung ähnlich)"},
-  "en|reply":{ph:"rɪˈplaɪ",rel:"replica, replicate (gleiche Wurzel replicare)"},
-  "en|provide":{ph:"prəˈvaɪd",rel:"provision, providence (gleiche Wurzel videre = sehen)"},
-  "en|discuss":{ph:"dɪˈskʌs",rel:"discussion, discussant (Gesprächsteilnehmer)"},
-  "en|contact":{ph:"ˈkɒntækt",rel:"contagion, contiguous (gleiche Wurzel contingere = berühren)"},
-  "en|arrive":{ph:"əˈraɪv",rel:"arrival, arriviste (Emporkömmling)"},
-  "en|collect":{ph:"kəˈlɛkt",rel:"collection, elect (gleiche Wurzel legere)"},
-  "en|choose":{ph:"tʃuːz",rel:"choice, choosy, kiesen (dt., gleiche Wurzel)"},
   "en|commence":{ph:"kəˈmɛns",rel:"commencement, initiate (gleiche Wurzel initium)"},
   "en|dismiss":{ph:"dɪsˈmɪs",rel:"missile, mission, emissary (gleiche Wurzel mittere)"},
   "en|inquire":{ph:"ɪnˈkwaɪə",rel:"inquiry, query, question (gleiche Wurzel quaerere)"},
   "en|notify":{ph:"ˈnəʊtɪfaɪ",rel:"notice, notification, notable (gleiche Wurzel notus)"},
-  "en|attend":{ph:"əˈtɛnd",rel:"attention, attentive, tend (gleiche Wurzel tendere)"},
-  "en|advise":{ph:"ədˈvaɪz",rel:"advice, advisory, visa (gleiche Wurzel videre)"},
   "en|engage":{ph:"ɪnˈɡeɪdʒ",rel:"engagement, gage (Pfand), wage (gleiche Wurzel gage)"},
   "en|approximately":{ph:"əˈprɒksɪmətli",rel:"approximate, proximity (gleiche Wurzel proximus)"},
   "en|examine":{ph:"ɪɡˈzæmɪn",rel:"examination, examiner, exam (gleiche Wurzel examen)"},
@@ -672,10 +645,6 @@ const REL_NEU = {
   "de|Zuversicht":"versehen (Stamm), Sicht",
   "de|Verschwendung":"verwenden (Stamm), Verwendung",
   "en|assist":"consist, resist, existence (gleiche Wurzel sistere = stehen)",
-  "en|curious":"cure, accurate (gleiche lateinische Wurzel cura = Sorge)",
-  "en|achieve":"chief, captain (gleiche Wurzel caput = Kopf)",
-  "en|enormous":"norm, normal (gleiche Wurzel norma = Regel)",
-  "en|reluctant":"struggle (Bedeutungsverwandt: ringen), reluctance",
   "en|accomplish":"complete, complement (gleiche Wurzel complere)",
   "en|consequence":"sequence, sequel (gleiche Wurzel sequi = folgen)",
   "en|decline":"incline, recline (gleiche Wurzel clinare = neigen)",
@@ -724,30 +693,6 @@ for (const k in REL_NEU) { if (META[k]) META[k].rel = REL_NEU[k]; }
 /* Business-Fokus für Englisch (C1 und C2) */
 const BUSINESS = {
   en: {
-    B1: [
-      {w:"inform", t:"informieren, mitteilen", ex:"Please inform the team of the change.", et:"Aus lateinisch <b>informare</b> (gestalten, unterrichten), zu <i>forma</i> (Form)."},
-      {w:"confirm", t:"bestätigen", ex:"Could you confirm the booking in writing?", et:"Aus altfranzösisch <b>confermer</b>, lateinisch <i>confirmare</i> (bekräftigen), zu <i>firmus</i> (fest)."},
-      {w:"request", t:"anfordern, bitten um", ex:"We request a reply by Friday.", et:"Aus altfranzösisch <b>requeste</b>, lateinisch <i>requaerere</i> (verlangen), zu <i>quaerere</i> (suchen)."},
-      {w:"improve", t:"verbessern", ex:"We aim to improve customer service.", et:"Aus anglonormannisch <b>emprower</b> (nutzbar machen), aus altfranzösisch <i>en prou</i> (zum Nutzen)."},
-      {w:"purchase", t:"kaufen", ex:"The company plans to purchase new equipment.", et:"Aus altfranzösisch <b>purchacier</b> (erjagen, erwerben), aus lateinisch <i>pro-</i> und <i>captiare</i> (haschen)."},
-      {w:"cancel", t:"stornieren, absagen", ex:"The flight was cancelled because of fog.", et:"Aus lateinisch <b>cancellare</b> (mit einem Gitter durchstreichen), zu <i>cancelli</i> (Gitter)."},
-      {w:"postpone", t:"verschieben, aufschieben", ex:"The launch was postponed until spring.", et:"Aus lateinisch <b>postponere</b> (hintansetzen), aus <i>post</i> (nach) und <i>ponere</i> (setzen)."},
-      {w:"refuse", t:"ablehnen, verweigern", ex:"The board refused the proposal.", et:"Aus altfranzösisch <b>refuser</b>, vulgärlateinisch <i>refusare</i> (zurückweisen)."},
-      {w:"reply", t:"antworten", ex:"Please reply by Monday.", et:"Aus altfranzösisch <b>replier</b> (zurückfalten, erwidern), lateinisch <i>replicare</i>."},
-      {w:"provide", t:"bereitstellen, liefern", ex:"We provide support around the clock.", et:"Aus lateinisch <b>providere</b> (vorhersehen, sorgen für), aus <i>pro</i> (vor) und <i>videre</i> (sehen)."},
-      {w:"discuss", t:"besprechen, erörtern", ex:"We need to discuss the budget.", et:"Aus lateinisch <b>discutere</b> (zerschlagen, prüfen), aus <i>dis-</i> und <i>quatere</i> (schütteln)."},
-      {w:"contact", t:"kontaktieren", ex:"Please contact our support team.", et:"Aus lateinisch <b>contactus</b> (Berührung), zu <i>contingere</i> (berühren)."},
-      {w:"arrive", t:"ankommen, eintreffen", ex:"The package will arrive on Tuesday.", et:"Aus altfranzösisch <b>ariver</b>, lateinisch <i>ad ripam</i> (ans Ufer gelangen)."},
-      {w:"collect", t:"einsammeln, abholen, einziehen", ex:"The fee is collected at check-in.", et:"Aus lateinisch <b>colligere</b> (sammeln), zu <i>legere</i> (lesen, auswählen)."},
-      {w:"choose", t:"wählen, auswählen", ex:"Choose the option that suits you best.", et:"Aus altenglisch <b>cēosan</b>, germanisch *<i>keuzan</i>; verwandt mit dt. <i>küren</i>."},
-      {w:"commence", t:"beginnen, anfangen", ex:"Work will commence next month.", et:"Aus altfranzösisch <b>commencer</b>, lateinisch <i>cominitiare</i>, zu <i>initium</i> (Anfang)."},
-      {w:"dismiss", t:"entlassen, abweisen", ex:"The employee was dismissed for misconduct.", et:"Aus lateinisch <b>dimittere</b> (wegschicken), zu <i>mittere</i> (schicken)."},
-      {w:"inquire", t:"sich erkundigen, nachfragen", ex:"I wish to inquire about the vacancy.", et:"Aus altfranzösisch <b>enquerre</b>, lateinisch <i>inquirere</i>, zu <i>quaerere</i> (suchen)."},
-      {w:"notify", t:"benachrichtigen", ex:"Applicants will be notified by email.", et:"Aus lateinisch <b>notificare</b>, zu <i>notus</i> (bekannt) und <i>facere</i> (machen)."},
-      {w:"attend", t:"teilnehmen an, besuchen", ex:"All staff must attend the training.", et:"Aus altfranzösisch <b>atendre</b>, lateinisch <i>attendere</i> (achten), zu <i>tendere</i> (strecken)."},
-      {w:"advise", t:"beraten, raten", ex:"Our consultant advised a restructuring.", et:"Aus altfranzösisch <b>aviser</b>, lateinisch <i>advisare</i> (erwägen), zu <i>visere</i> (betrachten)."},
-      {w:"engage", t:"einstellen, anwerben; sich beschäftigen", ex:"The firm engaged an external recruiter.", et:"Aus altfranzösisch <b>engager</b> (verpfänden, verpflichten), zu <i>gage</i> (Pfand)."}
-    ],
     B2: [
       {w:"approximately", t:"ungefähr, annähernd", ex:"The project costs approximately 2 million euros.", et:"Aus spätlateinisch <b>approximare</b> (sich annähern), zu <i>proximus</i> (der nächste)."},
       {w:"examine", t:"prüfen, untersuchen", ex:"The auditors will examine the records.", et:"Aus lateinisch <b>examinare</b> (abwägen, prüfen), zu <i>examen</i> (Zunge der Waage)."},
@@ -854,20 +799,6 @@ KURS.en.C1 = [
   {w:"hedge", t:"absichern, sprachlich abschwächen", ex:"Politicians often hedge when asked a direct question.", et:"Altenglisch <b>hecg</b> (Hecke, Zaun): eine Aussage \u201eeinzäunen\u201c."}
 ];
 
-KURS.en.B1 = [
-  {w:"accessible", t:"zugänglich, erreichbar", ex:"The intranet is accessible only to employees.", et:"Aus lateinisch <b>accessibilis</b>, zu <i>accedere</i> (herangehen), aus <i>ad</i> und <i>cedere</i> (gehen).", ph:"əkˈsesɪbəl", rel:"access, accessibility, accede (gleiche Wurzel cedere)"},
-  {w:"intranet", t:"internes Firmennetzwerk", ex:"The forms are on the company intranet.", et:"Zusammengesetzt aus <b>intra-</b> (innerhalb) und <b>net</b> (Netz).", ph:"ˈɪntrəˌnet", rel:"internet, intra- (innerhalb)"},
-  {w:"cautious", t:"vorsichtig, behutsam", ex:"The report uses cautious language.", et:"Zu <b>caution</b>, aus lateinisch <i>cautio</i> (Vorsicht), zu <i>cavere</i> (sich hüten).", ph:"ˈkɔːʃəs", rel:"caution, cautiously, caveat (gleiche Wurzel cavere)"},
-  {w:"hesitate", t:"zögern", ex:"Do not hesitate to contact us.", et:"Aus lateinisch <b>haesitare</b> (stocken), zu <i>haerere</i> (hängen bleiben).", ph:"ˈhɛzɪteit", rel:"hesitant, hesitation (gleiche Wurzel haerere)"},
-  {w:"responsive", t:"reagierend, aufmerksam", ex:"Responsive managers build trust.", et:"Zu <b>respond</b>, aus lateinisch <i>respondere</i> (antworten), aus <i>re-</i> und <i>spondere</i> (geloben).", ph:"rɪˈspɒnsɪv", rel:"response, responsibility, respond"},
-  {w:"sensitive", t:"feinfühlig, empfindlich", ex:"Be sensitive to cultural differences.", et:"Aus lateinisch <b>sensitivus</b>, zu <i>sentire</i> (fühlen, wahrnehmen).", ph:"ˈsɛnsɪtɪv", rel:"sensation, sense, sensible (gleiche Wurzel sentire)"},
-  {w:"vague", t:"vage, unbestimmt", ex:"The instructions were too vague.", et:"Aus lateinisch <b>vagus</b> (umherschweifend, unbestimmt).", ph:"veɪɡ", rel:"vagueness, vagrant (gleiche Wurzel vagus)"},
-  {w:"fluent", t:"fließend (Sprache)", ex:"She is fluent in three languages.", et:"Aus lateinisch <b>fluens</b>, Partizip zu <i>fluere</i> (fließen).", ph:"ˈfluːənt", rel:"fluency, fluid, influence (gleiche Wurzel fluere)"},
-  {w:"focused", t:"konzentriert, zielgerichtet", ex:"A focused presentation keeps the audience engaged.", et:"Zu <b>focus</b>, lateinisch <i>focus</i> (Herd, Feuerstelle).", ph:"ˈfəʊkəst", rel:"focus, refocus"},
-  {w:"extrovert", t:"extrovertiert, gesellig", ex:"Extrovert colleagues often lead the discussion.", et:"Aus lateinisch <b>extra</b> (außen) und <i>vertere</i> (wenden).", ph:"ˈekstrəvɜːt", rel:"introvert, extroversion (Gegensatz)"},
-  {w:"outline", t:"skizzieren, umreißen", ex:"The manager outlined the new policy.", et:"Zusammengesetzt aus <b>out</b> und <b>line</b> (Linie, lateinisch <i>linea</i>).", ph:"ˈaʊtlaɪn", rel:"linear, line (gleiche Wurzel linea)"},
-  {w:"express", t:"ausdrücken, äußern", ex:"Please express your opinion clearly.", et:"Aus lateinisch <b>exprimere</b> (herauspressen), aus <i>ex-</i> und <i>premere</i> (drücken).", ph:"ɪksˈpres", rel:"expression, expressive, press (gleiche Wurzel premere)"}
-];
 KURS.en.B2.push(
   {w:"perceived", t:"wahrgenommen, vermeintlich", ex:"The perceived risk was higher than the real one.", et:"Zu <b>perceive</b>, aus lateinisch <i>percipere</i> (wahrnehmen).", ph:"pəˈsiːvd", rel:"perception, perceptive"},
   {w:"consultation", t:"Beratung, Konsultation", ex:"The plan requires consultation with staff.", et:"Aus lateinisch <b>consultatio</b>, zu <i>consulere</i> (beraten, befragen).", ph:"ˌkɒnsəlˈteɪʃən", rel:"consult, consultant, consultative"},
@@ -894,20 +825,6 @@ KURS.en.C1.push(
   {w:"appeal", t:"anfechten, Berufung einlegen", ex:"The decision was appealed to a higher court.", et:"Aus altfranzösisch <b>apeler</b>, lateinisch <i>appellare</i> (anrufen, anreden).", ph:"əˈpiːl", rel:"appellate, appellation, appealing"}
 );
 
-DATA.en.B1.push(
-  {w:"investigate", t:"untersuchen, nachforschen", ex:"The police will investigate the incident.", et:"Aus lateinisch <b>investigare</b> (aufspüren), zu <i>vestigium</i> (Spur).", ph:"ɪnˈvestɪeɪt", rel:"investigation, investigator, vestige (gleiche Wurzel vestigium)"},
-  {w:"numerous", t:"zahlreich", ex:"Numerous customers complained.", et:"Aus lateinisch <b>numerosus</b>, zu <i>numerus</i> (Zahl).", ph:"ˈnjuːmərəs", rel:"number, numeral, numerate"},
-  {w:"acceptable", t:"akzeptabel, annehmbar", ex:"The terms are acceptable to both parties.", et:"Zu <b>accept</b>, aus lateinisch <i>acceptare</i> (annehmen), zu <i>capere</i> (fassen).", ph:"əkˈseptəbl", rel:"accept, acceptance, unacceptable"},
-  {w:"lack", t:"Mangel", ex:"There is a lack of funding.", et:"Aus mittelniederländisch <b>lac</b> (Mangel, Fehler), germanischen Ursprungs.", ph:"læk", rel:"lacking, lacklustre"},
-  {w:"initially", t:"zunächst, anfangs", ex:"Initially, the plan seemed too expensive.", et:"Zu <b>initial</b>, aus lateinisch <i>initialis</i>, zu <i>initium</i> (Anfang).", ph:"ɪˈnɪʃəli", rel:"initial, initiate, initiative (gleiche Wurzel initium)"},
-  {w:"require", t:"erfordern, verlangen", ex:"The job requires fluent English.", et:"Aus altfranzösisch <b>requerre</b>, lateinisch <i>requirere</i>, zu <i>quaerere</i> (suchen).", ph:"rɪˈkwaɪə", rel:"requirement, request, inquire (gleiche Wurzel quaerere)"},
-  {w:"reduce", t:"verringern, senken", ex:"We aim to reduce costs by 10 percent.", et:"Aus lateinisch <b>reducere</b> (zurückführen), aus <i>re-</i> und <i>ducere</i> (führen).", ph:"rɪˈdjuːs", rel:"reduction, deduce, duke (gleiche Wurzel ducere)"},
-  {w:"mention", t:"erwähnen", ex:"Please mention the deadline in your email.", et:"Aus lateinisch <b>mentio</b> (Erwähnung); die genaue Herkunft ist nicht ganz gesichert.", ph:"ˈmenʃən", rel:"mentioned, mentionable"},
-  {w:"fluctuate", t:"schwanken", ex:"Prices fluctuate during the year.", et:"Aus lateinisch <b>fluctuare</b> (wogen, schwanken), zu <i>fluctus</i> (Welle), zu <i>fluere</i> (fließen).", ph:"ˈflʊkʃuəeɪt", rel:"fluctuation, flux (gleiche Wurzel fluere)"},
-  {w:"decrease", t:"abnehmen, sinken", ex:"Sales decreased in the third quarter.", et:"Aus lateinisch <b>decrescere</b> (abnehmen), zu <i>crescere</i> (wachsen).", ph:"dɪˈkriːs", rel:"increase, crescent, crescendo (gleiche Wurzel crescere)"},
-  {w:"increase", t:"zunehmen, steigern", ex:"Our output increased by 20 percent.", et:"Aus lateinisch <b>increscere</b> (anwachsen), zu <i>crescere</i> (wachsen).", ph:"ɪnˈkriːs", rel:"increment, crescent, crescendo"},
-  {w:"obtain", t:"erhalten, beschaffen", ex:"How can I obtain a copy of the report?", et:"Aus lateinisch <b>obtinere</b> (festhalten, erlangen), aus <i>ob-</i> und <i>tenere</i> (halten).", ph:"əbˈteɪn", rel:"obtainable, retain, tenant (gleiche Wurzel tenere)"}
-);
 DATA.en.B2.push(
   {w:"rectify", t:"berichtigen, beheben", ex:"We must rectify the error quickly.", et:"Aus mittellateinisch <b>rectificare</b>, zu lateinisch <i>rectus</i> (gerade, richtig) und <i>facere</i> (machen).", ph:"ˈrektɪfaɪ", rel:"rectification, correct, rectitude (gleiche Wurzel rectus)"},
   {w:"relinquish", t:"aufgeben, abtreten", ex:"The owner relinquished control of the firm.", et:"Aus altfranzösisch <b>relinquir</b>, lateinisch <i>relinquere</i> (zurücklassen), aus <i>re-</i> und <i>linquere</i> (verlassen).", ph:"rɪˈlɪŋkwɪʃ", rel:"relinquishment, relic (gleiche Wurzel relinquere)"},
@@ -922,20 +839,6 @@ DATA.en.B2.push(
   {w:"scrutinize", t:"genau prüfen", ex:"Auditors scrutinize every invoice.", et:"Aus lateinisch <b>scrutari</b> (durchsuchen), zu <i>scruta</i> (Gerümpel).", ph:"ˈskruːtɪnaɪz", rel:"scrutiny, scrutineer"}
 );
 
-DATA.en.B1.push(
-  {w:"awaiting", t:"wartend, erwartend", ex:"The awaiting crowd fell silent.", et:"Zu <b>await</b>, aus altfranzösisch <i>awaitier</i> (lauern), zu <i>waitier</i> (warten).", ph:"əˈweɪtɪŋ", rel:"await, wait (gleiche Wurzel)"},
-  {w:"briefed", t:"informiert, unterrichtet", ex:"A well-briefed team works faster.", et:"Zu <b>brief</b>, aus lateinisch <i>brevis</i> (kurz): ursprünglich eine knappe Anweisung.", ph:"briːft", rel:"briefing, brief, abbreviate (gleiche Wurzel brevis)"},
-  {w:"merged", t:"fusioniert, zusammengelegt", ex:"The merged company has 500 employees.", et:"Zu <b>merge</b>, aus lateinisch <i>mergere</i> (eintauchen, versenken).", ph:"mɜːdʒd", rel:"merger, submerge (gleiche Wurzel mergere)"},
-  {w:"licensed", t:"lizenziert, zugelassen", ex:"Only licensed staff may handle the chemicals.", et:"Zu <b>license</b>, aus lateinisch <i>licere</i> (erlauben).", ph:"ˈlaɪsnst", rel:"licence, licensee"},
-  {w:"confuse", t:"verwirren", ex:"Jargon can confuse the audience.", et:"Aus lateinisch <b>confundere</b> (vermischen), aus <i>con-</i> und <i>fundere</i> (gießen).", ph:"kənˈfjuːz", rel:"confusion, confused, confound (gleiche Wurzel fundere)"},
-  {w:"reliable", t:"zuverlässig, verlässlich", ex:"Our sources are reliable.", et:"Zu <b>rely</b>, aus altfranzösisch <i>relier</i> (binden), lateinisch <i>religare</i>.", ph:"rɪˈlaɪəbl", rel:"reliability, reliance"},
-  {w:"introduction", t:"Einleitung, Einführung", ex:"The introduction summarises the report.", et:"Aus lateinisch <b>introductio</b>, zu <i>introducere</i> (hineinführen).", ph:"ˌɪntrəˈdʌkʃən", rel:"introduce, introductory, induce (gleiche Wurzel ducere)"},
-  {w:"findings", t:"Ergebnisse, Befunde", ex:"The findings were published in a report.", et:"Zu <b>find</b>, altenglisch <i>findan</i>, verwandt mit dt. <i>finden</i>.", ph:"ˈfaɪndiōz", rel:"find, finding, discover"},
-  {w:"crisis", t:"Krise", ex:"The company faced a crisis after the recall.", et:"Aus griechisch <b>krísis</b> (Entscheidung, Wendepunkt), zu <i>krínein</i> (scheiden).", ph:"ˈkraɪsɪs", rel:"critical, criterion, critic (gleiche Wurzel krínein)"},
-  {w:"chirpy", t:"fröhlich, munter", ex:"Chirpy posts about products are not always credible.", et:"Lautmalerisch, zu <b>chirp</b> (zwitschern).", ph:"ˈtʃɜːpi", rel:"chirp, chirpiness"},
-  {w:"red flag", t:"Warnsignal", ex:"A red flag appeared in the audit.", et:"Aus <b>red</b> (rot) und <b>flag</b> (Flagge); rote Zeichen gelten als Warnung.", ph:"ˈred flæɡ", rel:"flag, flagging"},
-  {w:"call out", t:"öffentlich kritisieren, anprangern", ex:"The blogger called out the company.", et:"Aus <b>call</b> (rufen) und <b>out</b> (hinaus): laut anprangern.", ph:"kɔːl aʊt", rel:"callout, call"}
-);
 DATA.en.B2.push(
   {w:"dystopian", t:"dystopisch, düster", ex:"The novel depicts a dystopian future.", et:"Aus <b>dys-</b> (schlecht) und griechisch <i>tópos</i> (Ort), Gegenbegriff zu <i>Utopie</i>.", ph:"dɪˈstəʊpiən", rel:"dystopia, utopia"},
   {w:"autonomous", t:"autonom, selbstständig", ex:"Autonomous vehicles drive without a human driver.", et:"Aus griechisch <b>autonomos</b>, aus <i>autós</i> (selbst) und <i>nómos</i> (Gesetz).", ph:"ɔːˈtɒnəməs", rel:"autonomy, economy (gleiche Wurzel nomos)"},
@@ -959,22 +862,6 @@ DATA.en.C1.push(
   {w:"terms of reference", t:"Aufgabenstellung, Mandat", ex:"The terms of reference define the scope of the study.", et:"Zusammengesetzt aus <b>terms</b> (Bedingungen), <b>of</b> und <b>reference</b> (Bezug, lateinisch <i>referre</i>).", ph:"tɜːmz əv ˈrefərəns", rel:"refer, reference, referral (gleiche Wurzel referre)"}
 );
 
-DATA.en.B1.push(
-  {w:"determine", t:"bestimmen, feststellen", ex:"The court will determine liability.", et:"Aus lateinisch <b>determinare</b> (begrenzen, bestimmen), zu <i>terminus</i> (Grenze).", ph:"dɪˈtɜːmɪn", rel:"determined, determination, terminal (gleiche Wurzel terminus)"},
-  {w:"establish", t:"gründen, etablieren, feststellen", ex:"The firm was established in 1990.", et:"Aus altfranzösisch <b>establir</b>, lateinisch <i>stabilire</i> (festmachen), zu <i>stabilis</i> (fest).", ph:"ɪˈstæblɪʃ", rel:"establishment, stable, stability (gleiche Wurzel stabilis)"},
-  {w:"discover", t:"entdecken, herausfinden", ex:"We discovered an error in the accounts.", et:"Aus altfranzösisch <b>descovrir</b>, lateinisch <i>discooperire</i> (enthüllen).", ph:"dɪˈskʌvə", rel:"discovery, cover, uncover (gleiche Wurzel cooperire)"},
-  {w:"locate", t:"orten, ausfindig machen", ex:"The engineers located the fault.", et:"Aus lateinisch <b>locare</b> (stellen, setzen), zu <i>locus</i> (Ort).", ph:"ləʊˈkeɪt", rel:"location, local, dislocate (gleiche Wurzel locus)"},
-  {w:"cease", t:"aufhören, einstellen", ex:"Production will cease at the end of June.", et:"Aus altfranzösisch <b>cesser</b>, lateinisch <i>cessare</i> (aufhören), zu <i>cedere</i> (weichen).", ph:"siːs", rel:"cessation, incessant (gleiche Wurzel cessare)"},
-  {w:"encounter", t:"begegnen", ex:"We encountered several problems.", et:"Aus altfranzösisch <b>encontrer</b>, zu lateinisch <i>contra</i> (gegen).", ph:"ɪnˈkaʌntə", rel:"counter, counterpart, contrary (gleiche Wurzel contra)"},
-  {w:"conduct", t:"durchführen, leiten", ex:"The survey was conducted online.", et:"Aus lateinisch <b>conducere</b>, aus <i>con-</i> und <i>ducere</i> (führen).", ph:"kənˈdʌkt", rel:"conductor, induce (gleiche Wurzel ducere)"},
-  {w:"reimburse", t:"erstatten, zurückzahlen", ex:"Travel costs will be reimbursed.", et:"Aus <b>re-</b> (zurück) und <b>imburse</b> (in die Börse zahlen), aus lateinisch <i>bursa</i> (Beutel).", ph:"ˌriːɪmˈbɜːs", rel:"reimbursement, bursar (gleiche Wurzel bursa)"},
-  {w:"compensate", t:"entschädigen, ausgleichen", ex:"The company compensated the customers for the delay.", et:"Aus lateinisch <b>compensare</b> (ausgleichen), aus <i>com-</i> und <i>pensare</i> (abwägen).", ph:"ˈkɒmpənseɪt", rel:"compensation, pension, pensive (gleiche Wurzel pendere)"},
-  {w:"extremely", t:"äußerst, überaus", ex:"The results are extremely promising.", et:"Zu <b>extreme</b>, aus lateinisch <i>extremus</i> (äußerst).", ph:"ɪkˈstriːmli", rel:"extreme, extremist, extremity"},
-  {w:"insufficient", t:"unzureichend", ex:"The evidence is insufficient.", et:"Zusammengesetzt aus <b>in-</b> (nicht) und <b>sufficient</b>, lateinisch <i>sufficere</i> (ausreichen).", ph:"ˌməsəˈfɪʃnt", rel:"sufficient, sufficiency"},
-  {w:"illustrate", t:"veranschaulichen", ex:"The chart illustrates the trend clearly.", et:"Aus lateinisch <b>illustrare</b> (erhellen), zu <i>lux</i> (Licht).", ph:"ˈɪləstreɪt", rel:"illustration, illustrative, lustre (gleiche Wurzel lux)"},
-  {w:"retrieve", t:"abrufen, wiederbeschaffen", ex:"Customers can retrieve their data online.", et:"Aus altfranzösisch <b>retrouver</b>, aus lateinisch <i>retro</i> (zurück) und <i>trouver</i> (finden).", ph:"rɪˈtriːv", rel:"retrieval, retriever"},
-  {w:"abolish", t:"abschaffen", ex:"The government plans to abolish the tax.", et:"Aus lateinisch <b>abolere</b> (vernichten); verwandt mit <i>obsolete</i>.", ph:"əˈbɒlɪʃ", rel:"abolition, abolitionist, obsolete (verwandt)"}
-);
 DATA.en.B2.push(
   {w:"utilize", t:"nutzen, verwenden", ex:"We utilize data from three sources.", et:"Zu <b>utility</b>, aus lateinisch <i>utilis</i> (nützlich), zu <i>uti</i> (gebrauchen).", ph:"ˈjuːtɪlaɪz", rel:"utility, utilitarian (gleiche Wurzel uti)"},
   {w:"facilitate", t:"erleichtern, ermöglichen", ex:"The online portal facilitates the application.", et:"Aus lateinisch <b>facilitare</b>, zu <i>facilis</i> (leicht), zu <i>facere</i> (machen).", ph:"fəˈsɪlɪteɪt", rel:"facility, facile, facilitator (gleiche Wurzel facilis)"},
@@ -989,18 +876,6 @@ DATA.en.B2.push(
   {w:"fabricate", t:"fälschen, erfinden; herstellen", ex:"The report was fabricated to hide losses.", et:"Aus lateinisch <b>fabricare</b> (anfertigen), zu <i>faber</i> (Handwerker).", ph:"ˈfæbrɪkeɪt", rel:"fabric, fabrication, fabricator (gleiche Wurzel faber)"}
 );
 
-DATA.en.B1.push(
-  {w:"body language", t:"Körpersprache", ex:"Relaxed body language builds trust.", et:"Zusammengesetzt aus <b>body</b> (Körper, altenglisch <i>bodig</i>) und <b>language</b> (Sprache, lateinisch <i>lingua</i>).", ph:"ˈbɒdi ˈlæŋwɪdʒ", rel:"language, linguistic, lingual"},
-  {w:"abbreviation", t:"Abkürzung", ex:"Avoid unnecessary abbreviations in your report.", et:"Aus lateinisch <b>abbreviatio</b>, zu <i>brevis</i> (kurz).", ph:"əˌbriːviˈeɪʃən", rel:"brief, abbreviate (gleiche Wurzel brevis)"},
-  {w:"technical term", t:"Fachbegriff", ex:"Explain every technical term you use.", et:"Aus griechisch <b>technikós</b> (kunstgerecht), zu <i>téchnē</i> (Kunst, Handwerk).", ph:"ˈtekɪnikəl tɜːm", rel:"technique, technology, technical"},
-  {w:"misunderstanding", t:"Missverständnis", ex:"Poor wording can cause misunderstanding.", et:"Zu <b>misunderstand</b>, aus <i>mis-</i> (falsch) und <i>understand</i> (verstehen).", ph:"ˌmɪsʌndəˈstændɪŋ", rel:"understand, understanding"},
-  {w:"conclusion", t:"Schluss, Folgerung", ex:"The conclusion summarises the key findings.", et:"Aus lateinisch <b>conclusio</b>, zu <i>concludere</i> (schließen).", ph:"kənˈkluːʒən", rel:"conclude, conclusive (gleiche Wurzel claudere)"},
-  {w:"recommendation", t:"Empfehlung", ex:"The report makes three recommendations.", et:"Aus lateinisch <b>recommendatio</b>, zu <i>commendare</i> (anvertrauen), aus <i>com-</i> und <i>mandare</i> (anvertrauen).", ph:"ˌrekəmenˈdeɪʃən", rel:"recommend, commend, command (gleiche Wurzel mandare)"},
-  {w:"sender", t:"Absender", ex:"The sender must check the message before sending.", et:"Zu <b>send</b>, altenglisch <i>sendan</i>, verwandt mit dt. <i>senden</i>.", ph:"ˈsendə", rel:"send, sending, message"},
-  {w:"bullet point", t:"Aufzählungspunkt", ex:"Use bullet points for the findings.", et:"Zusammengesetzt aus <b>bullet</b> (Kugel, Geschoss), übertragen auf das Aufzählungszeichen.", ph:"ˈbʊlɪt pɔɪnt", rel:"bullet, point"},
-  {w:"courtesy", t:"Höflichkeit", ex:"Show courtesy in all written messages.", et:"Zu <b>courtois</b>, altfranz. Begriff für Hofsitte, zu <i>cour</i> (Hof).", ph:"ˈkɜːtesi", rel:"court, courteous, courtier"},
-  {w:"clarity", t:"Klarheit, Deutlichkeit", ex:"Clarity matters more than length.", et:"Aus lateinisch <b>claritas</b>, zu <i>clarus</i> (hell, klar).", ph:"ˈklærɫti", rel:"clear, clarify, clarification (gleiche Wurzel clarus)"}
-);
 DATA.en.B2.push(
   {w:"non-verbal", t:"nonverbal", ex:"Non-verbal signals support the spoken message.", et:"Aus <b>non-</b> (nicht) und <b>verbal</b>, zu lateinisch <i>verbum</i> (Wort).", ph:"nɒnˈvɜːbl", rel:"verbal, verbose, verbatim (gleiche Wurzel verbum)"},
   {w:"recipient", t:"Empfänger", ex:"The recipient must confirm receipt.", et:"Aus lateinisch <b>recipiens</b>, Partizip zu <i>recipere</i> (aufnehmen), aus <i>re-</i> und <i>capere</i> (fassen).", ph:"rɪˈsɪpiənt", rel:"reception, receptive, receipt (gleiche Wurzel capere)"},
@@ -1091,6 +966,34 @@ DATA.en.C1.push(
   {w:"rule of thumb", t:"Faustregel", ex:"As a rule of thumb, listen at least as much as you talk.", et:"Vom groben Messen mit dem <b>Daumen</b> statt mit dem Maßstab.", ph:"ˌruːl əv ˈθʌm", rel:"rule, thumb"},
   {w:"no-brainer", t:"klare Sache, Selbstverständlichkeit", ex:"Accepting that offer was a no-brainer.", et:"Amerikanisches Englisch: eine Sache, für die man kein <b>brain</b> (Gehirn) braucht. Informell.", ph:"ˌnəʊ ˈbreɪnə", rel:"brain"}
 );
+/* Formelle Kurswörter aus dem früheren Stapel B1 (seit Version 1.10.0 in B2) */
+const FROM_B1 = [
+  {w:"commence", t:"beginnen, anfangen", ex:"Work will commence next month.", et:"Aus altfranzösisch <b>commencer</b>, lateinisch <i>cominitiare</i>, zu <i>initium</i> (Anfang)."},
+  {w:"inquire", t:"sich erkundigen, nachfragen", ex:"I wish to inquire about the vacancy.", et:"Aus altfranzösisch <b>enquerre</b>, lateinisch <i>inquirere</i>, zu <i>quaerere</i> (suchen)."},
+  {w:"notify", t:"benachrichtigen", ex:"Applicants will be notified by email.", et:"Aus lateinisch <b>notificare</b>, zu <i>notus</i> (bekannt) und <i>facere</i> (machen)."},
+  {w:"obtain", t:"erhalten, beschaffen", ex:"How can I obtain a copy of the report?", et:"Aus lateinisch <b>obtinere</b> (festhalten, erlangen), aus <i>ob-</i> und <i>tenere</i> (halten).", ph:"əbˈteɪn", rel:"obtainable, retain, tenant (gleiche Wurzel tenere)"},
+  {w:"dismiss", t:"entlassen, abweisen", ex:"The employee was dismissed for misconduct.", et:"Aus lateinisch <b>dimittere</b> (wegschicken), zu <i>mittere</i> (schicken)."},
+  {w:"engage", t:"einstellen, anwerben; sich beschäftigen", ex:"The firm engaged an external recruiter.", et:"Aus altfranzösisch <b>engager</b> (verpfänden, verpflichten), zu <i>gage</i> (Pfand)."},
+  {w:"compensate", t:"entschädigen, ausgleichen", ex:"The company compensated the customers for the delay.", et:"Aus lateinisch <b>compensare</b> (ausgleichen), aus <i>com-</i> und <i>pensare</i> (abwägen).", ph:"ˈkɒmpənseɪt", rel:"compensation, pension, pensive (gleiche Wurzel pendere)"},
+  {w:"fluctuate", t:"schwanken", ex:"Prices fluctuate during the year.", et:"Aus lateinisch <b>fluctuare</b> (wogen, schwanken), zu <i>fluctus</i> (Welle), zu <i>fluere</i> (fließen).", ph:"ˈflʊkʃuəeɪt", rel:"fluctuation, flux (gleiche Wurzel fluere)"},
+  {w:"illustrate", t:"veranschaulichen", ex:"The chart illustrates the trend clearly.", et:"Aus lateinisch <b>illustrare</b> (erhellen), zu <i>lux</i> (Licht).", ph:"ˈɪləstreɪt", rel:"illustration, illustrative, lustre (gleiche Wurzel lux)"},
+  {w:"conduct", t:"durchführen, leiten", ex:"The survey was conducted online.", et:"Aus lateinisch <b>conducere</b>, aus <i>con-</i> und <i>ducere</i> (führen).", ph:"kənˈdʌkt", rel:"conductor, induce (gleiche Wurzel ducere)"},
+  {w:"determine", t:"bestimmen, feststellen", ex:"The court will determine liability.", et:"Aus lateinisch <b>determinare</b> (begrenzen, bestimmen), zu <i>terminus</i> (Grenze).", ph:"dɪˈtɜːmɪn", rel:"determined, determination, terminal (gleiche Wurzel terminus)"},
+  {w:"establish", t:"gründen, etablieren, feststellen", ex:"The firm was established in 1990.", et:"Aus altfranzösisch <b>establir</b>, lateinisch <i>stabilire</i> (festmachen), zu <i>stabilis</i> (fest).", ph:"ɪˈstæblɪʃ", rel:"establishment, stable, stability (gleiche Wurzel stabilis)"},
+  {w:"insufficient", t:"unzureichend", ex:"The evidence is insufficient.", et:"Zusammengesetzt aus <b>in-</b> (nicht) und <b>sufficient</b>, lateinisch <i>sufficere</i> (ausreichen).", ph:"ˌməsəˈfɪʃnt", rel:"sufficient, sufficiency"},
+  {w:"abolish", t:"abschaffen", ex:"The government plans to abolish the tax.", et:"Aus lateinisch <b>abolere</b> (vernichten); verwandt mit <i>obsolete</i>.", ph:"əˈbɒlɪʃ", rel:"abolition, abolitionist, obsolete (verwandt)"},
+  {w:"numerous", t:"zahlreich", ex:"Numerous customers complained.", et:"Aus lateinisch <b>numerosus</b>, zu <i>numerus</i> (Zahl).", ph:"ˈnjuːmərəs", rel:"number, numeral, numerate"},
+  {w:"initially", t:"zunächst, anfangs", ex:"Initially, the plan seemed too expensive.", et:"Zu <b>initial</b>, aus lateinisch <i>initialis</i>, zu <i>initium</i> (Anfang).", ph:"ɪˈnɪʃəli", rel:"initial, initiate, initiative (gleiche Wurzel initium)"},
+  {w:"purchase", t:"kaufen", ex:"The company plans to purchase new equipment.", et:"Aus altfranzösisch <b>purchacier</b> (erjagen, erwerben), aus lateinisch <i>pro-</i> und <i>captiare</i> (haschen)."},
+  {w:"investigate", t:"untersuchen, nachforschen", ex:"The police will investigate the incident.", et:"Aus lateinisch <b>investigare</b> (aufspüren), zu <i>vestigium</i> (Spur).", ph:"ɪnˈvestɪeɪt", rel:"investigation, investigator, vestige (gleiche Wurzel vestigium)"},
+  {w:"locate", t:"orten, ausfindig machen", ex:"The engineers located the fault.", et:"Aus lateinisch <b>locare</b> (stellen, setzen), zu <i>locus</i> (Ort).", ph:"ləʊˈkeɪt", rel:"location, local, dislocate (gleiche Wurzel locus)"},
+  {w:"assist", t:"unterstützen, helfen", ex:"Can you assist me with this task?", et:"Aus lateinisch <b>assistere</b>, \u201edaneben stehen\u201c, zusammengesetzt aus <i>ad</i> und <i>sistere</i> (sich hinstellen)."},
+  {w:"postpone", t:"verschieben, aufschieben", ex:"The launch was postponed until spring.", et:"Aus lateinisch <b>postponere</b> (hintansetzen), aus <i>post</i> (nach) und <i>ponere</i> (setzen)."},
+  {w:"outline", t:"skizzieren, umreißen", ex:"The manager outlined the new policy.", et:"Zusammengesetzt aus <b>out</b> und <b>line</b> (Linie, lateinisch <i>linea</i>).", ph:"ˈaʊtlaɪn", rel:"linear, line (gleiche Wurzel linea)"},
+  {w:"encounter", t:"begegnen", ex:"We encountered several problems.", et:"Aus altfranzösisch <b>encontrer</b>, zu lateinisch <i>contra</i> (gegen).", ph:"ɪnˈkaʌntə", rel:"counter, counterpart, contrary (gleiche Wurzel contra)"},
+  {w:"findings", t:"Ergebnisse, Befunde", ex:"The findings were published in a report.", et:"Zu <b>find</b>, altenglisch <i>findan</i>, verwandt mit dt. <i>finden</i>.", ph:"ˈfaɪndiōz", rel:"find, finding, discover"}
+];
+DATA.en.B2.push(...FROM_B1);
 /* Idioms: eigener Stapel. In ex und alt markiert [ ] die Lücke der Vorderseite.
    id: ursprünglicher Text einer umformulierten Karte, damit ihr Lernfortschritt erhalten bleibt (siehe cardId). */
 DATA.en.Idioms = [
@@ -1280,10 +1183,10 @@ const LATIN_SPRUECHE = [
 /* Wortart je Karte (Noun, Adjective, Verb). Sprichwörter und Adverbien haben keine Angabe. */
 const POS_WORDS = {
   en: {
-    Noun: "rule of thumb|no-brainer|deference|hyperbole|alarmism|interplay|peril|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|lack|introduction|findings|crisis|red flag|body language|abbreviation|technical term|misunderstanding|conclusion|recommendation|sender|bullet point|courtesy|clarity|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport|intranet",
-    Adjective: "subversive|paramount|boastful|palliative|surrogate|nuanced|poised|perilous|imperative|daunting|volatile|turbulent|versatile|provisional|ruthless|explicit|empathetic|hierarchical|flawed|prospective|curious|enormous|reluctant|numerous|acceptable|awaiting|briefed|merged|licensed|reliable|chirpy|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|accessible|cautious|responsive|sensitive|vague|fluent|focused|extrovert|far-flung",
-    Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|assist|achieve|investigate|require|reduce|mention|fluctuate|decrease|increase|obtain|confuse|call out|determine|establish|discover|locate|cease|encounter|conduct|reimburse|compensate|illustrate|retrieve|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|inform|confirm|request|improve|purchase|cancel|postpone|refuse|reply|provide|discuss|contact|arrive|collect|choose|commence|dismiss|inquire|notify|attend|advise|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|hesitate|outline|express|commute|skyrocket|outpace",
-    Adverb: "seamlessly|moreover|consequently|hence|whatsoever|initially|extremely|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
+    Noun: "rule of thumb|no-brainer|deference|hyperbole|alarmism|interplay|peril|delinquency|oversight|rationale|anecdote|analogy|endorsement|retention|alignment|turnover|volatility|drawback|omission|consent|etiquette|disposition|findings|consequence|intervention|liability|infrastructure|dilemma|breach|procedure|representative|mission statement|recipient|subheading|consideration|completeness|credibility|perspective|terms of reference|concreteness|correctness|quintessence|serendipity|paradigm|vernacular|larceny|sycophant|solvency|engagement|advocacy|productivity|intrusion|blowback|influencer|portrayal|niche|stake|perception|feedback|prospects|stakeholder|modification|press release|damage control|consultation|tender|attempt|licence|jargon|barrier|rapport",
+    Adjective: "subversive|paramount|boastful|palliative|surrogate|nuanced|poised|perilous|imperative|daunting|volatile|turbulent|versatile|provisional|ruthless|explicit|empathetic|hierarchical|flawed|prospective|numerous|insufficient|generous|dystopian|autonomous|vulnerable|ethical|adaptive|inhibited|impersonal|substantial|considerable|adequate|non-verbal|affluent|ambiguous|inevitable|elaborate|sophisticated|meticulous|ubiquitous|perfunctory|ephemeral|ambivalent|nonchalant|obsolete|pragmatic|resilient|tenacious|verbose|candid|deleterious|esoteric|facetious|gregarious|hackneyed|impetuous|incongruous|laconic|lucid|magnanimous|ostensible|pernicious|quixotic|rudimentary|surreptitious|vicarious|sanguine|pellucid|recalcitrant|sagacious|garrulous|ineffable|perfidious|acrimonious|sufficient|incorrect|authentic|non-monetary|alluring|murky|obliged|institutional|perceived|coherent|eloquent|succinct|persuasive|hesitant|reserved|concise|tentative|objective|far-flung",
+    Verb: "chime in|lay out|wrap up|brush off|bring forward|refute|deflect|incur|prejudice|err on the side of|undermine|downplay|acknowledge|convey|harness|streamline|pinpoint|elicit|dispute|empower|supplement|tailor|flag|tweak|slump|assist|investigate|fluctuate|obtain|determine|establish|locate|encounter|conduct|compensate|illustrate|abolish|accomplish|decline|rectify|relinquish|prioritize|endeavour|initiate|conclude|scrutinize|sacrifice|commission|utilize|facilitate|enhance|resolve|disclose|invent|fabricate|monitor|exacerbate|obfuscate|vindicate|purchase|postpone|commence|dismiss|inquire|notify|engage|examine|verify|ensure|delegate|authorize|dispose|terminate|abandon|tolerate|accelerate|demonstrate|indicate|acquire|eliminate|analyze|administer|appoint|audit|amalgamate|sequester|retain|reinstate|apportion|waive|annul|admonish|adjourn|indemnify|stipulate|liquidate|divest|procure|mitigate|ratify|remunerate|arbitrate|foster|incentivize|fall short|tread carefully|exhort|hoard|paraphrase|specify|redeploy|upgrade|undertake|settle|award|assess|adjust|assure|address|elect|consult|articulate|digress|ramble|clarify|interrupt|hedge|avert|ascertain|appeal|outline|commute|skyrocket|outpace",
+    Adverb: "seamlessly|moreover|consequently|hence|whatsoever|initially|subsequently|nevertheless|furthermore|erroneously|significantly|approximately",
   },
   la: {
     Noun: "aqua|terra|mare|pater|mater|frater|filius|amicus|liber|dies|nox|lux|vita|tempus|ignis|luna|sol|stella|caput|manus|pes",
@@ -1299,22 +1202,20 @@ for (const [lang, kinds] of Object.entries(POS_WORDS))
 const PHRASE_POS = {Idioms:"Idiom", Collocations:"Collocation"};
 
 /* Gemischter Stapel über alle Level einer Sprache, beim Start vorausgewählt. Wiederholungen kommen aus allen Leveln,
-   neue Karten (auch neue Gegenrichtungen) nicht aus den hier genannten; dort beginnt man sie im Stapel selbst. */
+   neue Karten (auch neue Gegenrichtungen) ebenso. */
 const MIX = "Mix";
-const MIX_NO_NEW = {en:["B1"]};
-function mixHasNew(lang, lvl){ return !(MIX_NO_NEW[lang] || []).includes(lvl); }
 
 /* ---------- Gegenrichtung Deutsch -> Englisch ----------
-   Englische Karten von B1 bis C2 haben eine zweite Seite: vorne die deutsche Bedeutung und der Beispielsatz mit Lücke,
+   Englische Karten von B2 bis C2 haben eine zweite Seite: vorne die deutsche Bedeutung und der Beispielsatz mit Lücke,
    hinten das englische Wort. Sie hat eigenen Fortschritt (Schlüssel der Karte + "|r").
    Der Wortanfang in der Lücke legt das gesuchte Wort fest, sonst wäre z. B. "buy" statt "purchase" ebenso richtig. */
-const REVERSE_LEVELS = ["B1", "B2", "C1", "C2"];
+const REVERSE_LEVELS = ["B2", "C1", "C2"];
 /* Nur Englisch -> Deutsch: seltene oder literarische Wörter, die man eher versteht als selbst sagt,
    und Wörter, deren deutsche Bedeutung die Lösung schon verrät */
 const RECEPTIVE_ONLY = new Set(("pellucid|quixotic|sycophant|recalcitrant|sagacious|garrulous|ineffable|perfidious|larceny|surreptitious|vicarious|" +
   "vernacular|gregarious|hackneyed|impetuous|laconic|magnanimous|facetious|pernicious|deleterious|quintessence|nonchalant|ephemeral|acrimonious|" +
-  "palliative|subversive|boastful|surrogate|chirpy|dystopian|hoard|exhort|awaiting|briefed|merged|licensed|sequester|admonish|" +
-  "influencer|engagement|turbulent|dilemma|jargon|autonomous|non-verbal|barrier|sender|inform|extrovert|annul").split("|"));
+  "palliative|subversive|boastful|surrogate|dystopian|hoard|exhort|sequester|admonish|" +
+  "influencer|engagement|turbulent|dilemma|jargon|autonomous|non-verbal|barrier|annul").split("|"));
 function hasReverse(lang, lvl, c){ return lang === "en" && REVERSE_LEVELS.includes(lvl) && !RECEPTIVE_ONLY.has(c.w); }
 const IRREGULAR = {fall:"fell", lay:"laid"};
 /* Wechselnde Beispielsätze: alt enthält weitere Sätze zu ex. Eine neue Karte bleibt bei ex, bis sie ein paarmal gewusst wurde
@@ -1412,6 +1313,21 @@ function renderStreak(){
 /* Festgelegte Tagesziele (didaktisch begründet, in der App nicht veränderbar):
    20 neue Karten pro Tag. Wiederholungen sind nicht begrenzt; sie werden nur als Fortschritt gezeigt. */
 const NEW_GOAL = 20;
+/* Fortschritt der von B1 nach B2 verschobenen Karten: alte Schlüssel gelten weiter, auch aus Gist, Export oder von Geräten mit älterer Version.
+   Gibt es beide, gewinnt die zuletzt beantwortete. */
+const FROM_B1_IDS = new Set(FROM_B1.map(cardId));
+function currentKey(k){
+  const [lang, lvl, id, ...side] = k.split("|");
+  return lang === "en" && lvl === "B1" && FROM_B1_IDS.has(id) ? ["en", "B2", id, ...side].join("|") : k;
+}
+function moveKeys(cards){
+  const out = {};
+  for (const [k, v] of Object.entries(cards)){
+    const c = cleanCard(v), n = currentKey(k);
+    if (c) out[n] = pickCard(out[n] || null, c);
+  }
+  return out;
+}
 /* Lernfortschritt bleibt im Browser gespeichert */
 const PROGRESS_KEY = "vokabeltrainer-progress-v2";
 /* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort, s = zuletzt beantworteter Beispielsatz */
@@ -1419,10 +1335,7 @@ function loadProgress(){
   try {
     const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
     if (!s || !s.progress || typeof s.progress !== "object") return;
-    Object.entries(s.progress).forEach(([k, v]) => {
-      if (v && Number.isFinite(v.box) && Number.isFinite(v.due))
-        progress[k] = {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, s: Number(v.s) || 0, intro: true};
-    });
+    Object.assign(progress, moveKeys(s.progress));
   } catch (e) {}
 }
 function saveProgress(){
@@ -1464,8 +1377,8 @@ function isUnlocked(k, today){
   const f = progress[siblingKey(k)];
   return !!f && f.box >= REVERSE_FROM_BOX && f.lr !== today && f.due > today;
 }
-/* Neue Karte, die heute drankommen darf (noNew: im gemischten Stapel nur als Wiederholung) */
-function isNew(c, today){ return !c.intro && !c.noNew && (!c.rev || isUnlocked(c.key, today)); }
+/* Neue Karte, die heute drankommen darf */
+function isNew(c, today){ return !c.intro && (!c.rev || isUnlocked(c.key, today)); }
 function dayStats(){
   const today = dayNum();
   let newToday = 0, newRev = 0, due = 0, revDone = 0;
@@ -1516,11 +1429,11 @@ function buildDeck(){
   const lang = $("lang").value, level = $("level").value;
   // Latein: immer alle Karten (alle Level plus Sprichwörter), das Level gilt dort nicht
   const sayingMode = lang === "la";
-  // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B1, Idioms und Collocations gibt es nur dort
+  // Nur Level anbieten, die es in der Sprache gibt: Englisch beginnt bei B2, Idioms und Collocations gibt es nur dort
   const hasLevel = lv => lv === MIX || (sayingMode ? !PHRASE_POS[lv] : !!DATA[lang][lv]);
   const levelButtons = $("level").parentNode.querySelectorAll(".dd-list button");
   [...$("level").options].forEach((o, i) => { if (levelButtons[i]) levelButtons[i].hidden = !hasLevel(o.value); });
-  if (!hasLevel(level)){ $("level").value = PHRASE_POS[level] ? "C1" : "B1"; rebuildLevel(); buildDeck(); return; }
+  if (!hasLevel(level)){ $("level").value = PHRASE_POS[level] ? "C1" : "B2"; rebuildLevel(); buildDeck(); return; }
   setLevelEnabled(!sayingMode);
   document.body.classList.toggle("tallcards", sayingMode);
   let list;
@@ -1536,7 +1449,7 @@ function buildDeck(){
       return cards;
     };
     list = level === MIX
-      ? Object.keys(DATA[lang]).flatMap(lv => stack(lv).map(c => ({...c, lvl: lv, noNew: !mixHasNew(lang, lv)})))
+      ? Object.keys(DATA[lang]).flatMap(lv => stack(lv).map(c => ({...c, lvl: lv})))
       : stack(level);
   }
   deck = list.flatMap(c => {
@@ -1797,8 +1710,8 @@ function renderOverview(){
     }).filter(r => r.total);
     if (!rows.length) return;
     if (lang !== "la"){
-      const sum = (f, list = rows) => list.reduce((n, r) => n + r[f], 0);
-      rows.unshift({lv: MIX, total: sum("total"), learned: sum("learned"), due: sum("due"), neu: sum("neu", rows.filter(r => mixHasNew(lang, r.lv)))});
+      const sum = f => rows.reduce((n, r) => n + r[f], 0);
+      rows.unshift({lv: MIX, total: sum("total"), learned: sum("learned"), due: sum("due"), neu: sum("neu")});
     }
     const t = document.createElement("div");
     t.className = "ovlang"; t.textContent = opt.text;
@@ -1897,7 +1810,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.9.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.10.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
@@ -1940,9 +1853,9 @@ function cleanStreak(s){
 }
 /* Berechnet den zusammengeführten Stand aus lokalem Stand und einem fremden Stand (Gist oder Datei) */
 function mergeState(rem){
-  const rp = (rem && rem.progress && typeof rem.progress === "object") ? rem.progress : {};
+  const raw = (rem && rem.progress && typeof rem.progress === "object") ? rem.progress : {}, rp = moveKeys(raw);
   const cards = {};
-  let localChanged = false, remoteChanged = false;
+  let localChanged = false, remoteChanged = Object.keys(raw).some(k => currentKey(k) !== k);
   for (const k of new Set([...Object.keys(progress), ...Object.keys(rp)])){
     const a = cleanCard(progress[k]), b = cleanCard(rp[k]);
     const m = pickCard(a, b);
