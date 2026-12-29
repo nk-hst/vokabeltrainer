@@ -909,7 +909,9 @@ DATA.en.C2.push(
   {w:"peril", t:"(große) Gefahr, Risiko", ex:"Managers ignore customer complaints at their peril.", alt:["The report warns of the perils of relying on a single supplier.", "The crew were in grave peril when the engine failed in the storm."], et:"Über altfranzösisch <b>peril</b> aus lateinisch <i>periculum</i> (Versuch, Gefahr). Feste Wendung: <i>at one's peril</i> (auf eigene Gefahr).", ph:"ˈperəl", rel:"perilous, imperil, experience, expert"},
   {w:"perilous", t:"(äußerst) gefährlich, riskant", ex:"The failed merger left the company in a perilous financial position.", alt:["Thousands of refugees make the perilous journey across the sea every year.", "Predicting exchange rates is a perilous business."], et:"Über altfranzösisch <b>perilleus</b> aus lateinisch <i>periculosus</i> (gefährlich), zu <i>periculum</i> (Gefahr).", ph:"ˈperələs", rel:"peril, perilously, imperil"},
   {w:"outpace", t:"schneller wachsen als, hinter sich lassen", ex:"Demand continues to outpace supply.", alt:["Wages have failed to keep up, as inflation has outpaced pay rises for three years.", "The start-up is outpacing its larger rivals in the race for new customers."], et:"Aus <b>out-</b> (über etwas hinaus) und <b>pace</b> (Tempo, Schritt), zu lateinisch <i>passus</i> (Schritt).", ph:"ˌaʊtˈpeɪs", rel:"keep pace with (Schritt halten mit), outperform, outnumber (gleiche Vorsilbe out-)"},
-  {w:"far-flung", t:"weit entfernt, entlegen; weit verstreut", ex:"The company has offices in far-flung corners of the world.", alt:["Video calls make it easier to manage a far-flung team.", "As a travel writer, she has visited some of the most far-flung islands on the planet."], et:"Wörtlich „weit geworfen“, aus <b>far</b> (weit) und <b>flung</b>, dem Partizip von <i>fling</i> (schleudern).", ph:"ˌfɑːˈflʌŋ", rel:"fling, far-fetched (weit hergeholt)"}
+  {w:"far-flung", t:"weit entfernt, entlegen; weit verstreut", ex:"The company has offices in far-flung corners of the world.", alt:["Video calls make it easier to manage a far-flung team.", "As a travel writer, she has visited some of the most far-flung islands on the planet."], et:"Wörtlich „weit geworfen“, aus <b>far</b> (weit) und <b>flung</b>, dem Partizip von <i>fling</i> (schleudern).", ph:"ˌfɑːˈflʌŋ", rel:"fling, far-fetched (weit hergeholt)"},
+  {w:"tally", pos:"Verb", t:"zusammenzählen, auszählen; übereinstimmen (mit)", ex:"Volunteers tallied the votes by hand.", alt:["The figures in the report don't tally with our own records.", "At the end of each month, we tally all travel expenses."], et:"Vom Nomen <b>tally</b> (Kerbholz). „Übereinstimmen“: Beide Hälften des Kerbholzes mussten zusammenpassen.", ph:"ˈtæli", rel:"tailor, detail, retail"},
+  {w:"tally", id:"tally (noun)", pos:"Noun", t:"(laufende) Zählung, Zwischenstand, Gesamtzahl", ex:"Keep a tally of how many calls you make each day.", alt:["The final tally was 52 votes in favour and 38 against.", "Two more goals brought her tally for the season to twenty."], et:"Aus lateinisch <b>talea</b> (Stab): ursprünglich das Kerbholz. Wendung: <i>keep a tally of</i> (mitzählen).", ph:"ˈtæli", rel:"tailor, detail, retail"}
 );
 DATA.en.C1.push(
   {w:"rationale", t:"Begründung, Grundgedanke", ex:"He explained the rationale behind his decision.", et:"Aus lateinisch <b>rationalis</b> (vernünftig), zu <i>ratio</i> (Vernunft, Rechnung).", ph:"ˌræʃəˈnɑːl", rel:"rational, ratio, reason"},
@@ -1193,6 +1195,8 @@ const POS_WORDS = {
     Verb: "ducere|videre|audire|scribere|dicere|loqui|portare|tenere|mittere|currere|agere|facere|habere|esse|ferre|legere|ponere",
   },
 };
+/* Gibt es ein Wort als zwei Karten (tally: Verb und Nomen), steht die Wortart als pos an der Karte
+   und die zweite Karte hat eine eigene id, damit der Fortschritt getrennt bleibt. */
 const POS = {};
 for (const [lang, kinds] of Object.entries(POS_WORDS))
   for (const [name, words] of Object.entries(kinds))
@@ -1520,7 +1524,7 @@ function showFront(){
   // Wortart über dem Wort; englische Verben stehen mit „(to)“
   // Idioms und Collocations werden aktiv abgefragt: vorne Bedeutung und Lückensatz, hinten die Wendung
   const lang = $("lang").value, phrase = PHRASE_POS[current.lvl];
-  const pos = phrase || POS[lang + "|" + current.w] || "";
+  const pos = phrase || current.pos || POS[lang + "|" + current.w] || "";
   const shown = current.rev ? current.t.replace(/ \(dispose of\)/, "") : phrase ? current.t : (lang === "en" && pos === "Verb" ? "(to) " : "") + current.w;
   const gap = words => phrase === "Collocation" ? words.replace(/\S+/g, x => x[0] + "_____") : "_____";
   $("cloze").textContent = phrase ? exampleText(current).replace(/\[([^\]]*)\]/g, (_, words) => gap(words)) : "";
@@ -1542,7 +1546,7 @@ function showFront(){
 /* Die Rückseite wird erst beim Umdrehen gefüllt, damit nie die Antwort der nächsten Karte sichtbar ist */
 function fillBack(){
   const phrase = PHRASE_POS[current.lvl];
-  const verb = current.rev && POS["en|" + current.w] === "Verb";
+  const verb = current.rev && (current.pos || POS["en|" + current.w]) === "Verb";
   $("meaning").textContent = phrase || current.rev ? (verb ? "(to) " : "") + current.w : current.t;
   if (phrase) $("example").innerHTML = exampleText(current).replace(/\[([^\]]*)\]/g, "<b>$1</b>");
   else if (current.rev) fillExample($("example"), current, x => Object.assign(document.createElement("b"), {textContent: x}));
@@ -1810,7 +1814,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.10.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.10.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
