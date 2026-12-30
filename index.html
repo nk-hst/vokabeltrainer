@@ -1030,7 +1030,8 @@ DATA.en.Idioms = [
   {w:"move the goalposts", t:"nachträglich die Spielregeln ändern, die Anforderungen mittendrin verschieben", ex:"We had met every requirement, and then the client [moved the goalposts].", alt:["It's hard to hit a target when management keeps [moving the goalposts].", "Let's agree on the criteria now so that nobody can [move the goalposts] later."], et:"Aus dem Sport: Wer die <b>Torpfosten</b> versetzt, während das Spiel läuft, spielt unfair.", reg:"informell, auch im Business üblich, kritisch"},
   {w:"read the room", t:"die Stimmung der Anwesenden erfassen, ein Gespür für die Situation haben", ex:"He kept making jokes after the layoffs were announced; he really can't [read the room].", alt:["A good negotiator [reads the room] before naming a price.", "I had planned to ask for more budget, but I [read the room] and decided to wait."], et:"Wörtlich „den <b>Raum</b> lesen“, also die Menschen darin. Als Vorwurf: <i>Read the room!</i>", reg:"informell, auch im Business üblich"},
   {w:"keep someone in the loop", t:"jemanden auf dem Laufenden halten (und einbeziehen)", ex:"Please [keep me in the loop] if anything changes.", alt:["We [kept the client in the loop] throughout the migration.", "I'm copying in Sarah to [keep her in the loop]."], et:"<b>Loop</b> (Schleife) steht für den Kreis der Eingeweihten. Gegenteil: <i>out of the loop</i>.", reg:"informell bis neutral, typisch in E-Mails"},
-  {w:"have an edge over", t:"einen Vorteil gegenüber jemandem haben, jemandem etwas voraushaben", ex:"Her language skills mean that she [has an edge over] the other candidates.", alt:["Thanks to faster delivery, we [have an edge over] our competitors.", "Last year, their product clearly [had an edge over] ours."], et:"<b>Edge</b> (Kante, Schneide) steht hier für einen knappen Vorsprung. Auch <i>have the edge over</i>; verwandt: <i>a competitive edge</i> (Wettbewerbsvorteil).", reg:"neutral, auch im Business üblich"}
+  {w:"have an edge over", t:"einen Vorteil gegenüber jemandem haben, jemandem etwas voraushaben", ex:"Her language skills mean that she [has an edge over] the other candidates.", alt:["Thanks to faster delivery, we [have an edge over] our competitors.", "Last year, their product clearly [had an edge over] ours."], et:"<b>Edge</b> (Kante, Schneide) steht hier für einen knappen Vorsprung. Auch <i>have the edge over</i>; verwandt: <i>a competitive edge</i> (Wettbewerbsvorteil).", reg:"neutral, auch im Business üblich"},
+  {w:"go back and forth on something", t:"hin- und hergerissen sein, seine Meinung ständig ändern", ex:"We've been [going back and forth on] the new logo for weeks.", alt:["I [went back and forth on] the job offer before finally accepting it.", "The board keeps [going back and forth on] whether to open a second office."], et:"Wörtlich „<b>hin und her</b> gehen“, hier zwischen zwei Meinungen. Auch von mehreren Personen: hin und her diskutieren.", reg:"eher informell, auch im Business üblich"}
 ];
 /* Collocations: eigener Stapel, abgefragt wie Idioms. In ex und alt markiert [ ] die gesuchten Wörter; von jedem bleibt auf der
    Vorderseite der erste Buchstabe stehen, weil sonst oft mehrere Verben passen (make / turn a profit). et nennt weitere übliche Partner. */
@@ -1816,7 +1817,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.10.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.10.4"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
