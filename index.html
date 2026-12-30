@@ -1225,9 +1225,15 @@ const RECEPTIVE_ONLY = new Set(("pellucid|quixotic|sycophant|recalcitrant|sagaci
 function hasReverse(lang, lvl, c){ return lang === "en" && REVERSE_LEVELS.includes(lvl) && !RECEPTIVE_ONLY.has(c.w); }
 const IRREGULAR = {fall:"fell", lay:"laid"};
 /* Wechselnde Beispielsätze: alt enthält weitere Sätze zu ex. Eine neue Karte bleibt bei ex, bis sie ein paarmal gewusst wurde
-   (ab Box 2), danach kommt bei jeder Wiederholung der nächste Satz. s = Nummer des zuletzt beantworteten Satzes (0 = ex). */
+   (ab Box 2), danach kommt bei jeder Wiederholung der nächste Satz. s = Nummer des zuletzt beantworteten Satzes (0 = ex).
+   Nicht gewusst (miss): derselbe Satz kommt wieder, bis er gewusst wurde. Sonst ginge bei Wörtern mit mehreren Bedeutungen
+   (pellucid: klar / leicht verständlich) gerade die verpasste verloren. */
 const ROTATE_FROM_BOX = 2;
-function exampleIndex(c){ return c.alt && c.box >= ROTATE_FROM_BOX ? ((c.s || 0) + 1) % (c.alt.length + 1) : 0; }
+function exampleIndex(c){
+  if (!c.alt) return 0;
+  if (c.miss && c.s <= c.alt.length) return c.s;
+  return c.box >= ROTATE_FROM_BOX ? ((c.s || 0) + 1) % (c.alt.length + 1) : 0;
+}
 function exampleText(c){ const i = exampleIndex(c); return i ? c.alt[i - 1] : c.ex; }
 /* Zerlegt den Beispielsatz in Text und gesuchte Wörter (auch gebeugt oder getrennt: "bring the meeting forward") */
 function splitExample(c){
@@ -1336,7 +1342,7 @@ function moveKeys(cards){
 }
 /* Lernfortschritt bleibt im Browser gespeichert */
 const PROGRESS_KEY = "vokabeltrainer-progress-v2";
-/* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort, s = zuletzt beantworteter Beispielsatz */
+/* Pro Karte: box 0..4, due = Tag der nächsten Wiederholung, nd = Tag der Einführung, lr = Tag der letzten Antwort, s = zuletzt beantworteter Beispielsatz, miss = dieser Satz wurde nicht gewusst */
 function loadProgress(){
   try {
     const s = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null");
@@ -1407,7 +1413,7 @@ function newLimit(st){
 
 /* Name einer Karte im gespeicherten Fortschritt: ihr Text, bei umformulierten Karten der ursprüngliche (id) */
 function cardId(c){ return c.id || c.w; }
-const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, s, intro}; Gegenrichtung mit "|r" am Ende
+const progress = {};     // Schlüssel: lang|level|cardId -> {box, due, nd, lr, s, miss, intro}; Gegenrichtung mit "|r" am Ende
 
 /* Lernlogik: Tagesintervalle, innerhalb der Sitzung kurze Wiederholungsschleifen (in Karten gemessen) */
 const INTERVAL_DAYS = [1, 3, 7, 16, 35];   // Tage bis zur nächsten Wiederholung, je nach Box vor der Antwort
@@ -1574,6 +1580,7 @@ function answer(knew){
   if (!progress[key]) current.nd = today;   // zum ersten Mal beantwortet
   step++;
   current.s = exampleIndex(current);        // vor dem Boxwechsel: der gerade gezeigte Satz
+  current.miss = !knew;
   if (knew){
     if (current.box === 0 && !current.confirmed && current.nd === today){
       // Heute eingeführte Karte: erst in dieser Sitzung noch einmal bestätigen, bevor das erste Tagesintervall beginnt.
@@ -1597,7 +1604,7 @@ function answer(knew){
   }
   current.intro = true;
   current.lr = today;
-  progress[key] = {box: current.box, due: current.due, nd: current.nd || 0, lr: today, s: current.s, intro: true};
+  progress[key] = {box: current.box, due: current.due, nd: current.nd || 0, lr: today, s: current.s, miss: current.miss, intro: true};
   saveProgress();
   creditStreak(dayStats());
   // Frage der nächsten Karte sofort zeigen, Antwort erst nach 1 s freigeben
@@ -1816,7 +1823,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.10.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.10.3"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
@@ -1844,7 +1851,7 @@ function updateSyncUi(){
 /* Merge: pro Karte gewinnt die zuletzt beantwortete (bei Gleichstand die höhere Box), Einführungstag = der frühere */
 function cleanCard(v){
   if (!v || !Number.isFinite(v.box) || !Number.isFinite(v.due)) return null;
-  return {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, s: Number(v.s) || 0, intro: true};
+  return {box: Math.min(Math.max(Math.round(v.box), 0), 4), due: v.due, nd: Number(v.nd) || 0, lr: Number(v.lr) || 0, s: Number(v.s) || 0, miss: v.miss === true, intro: true};
 }
 function sameCard(a, b){ return a.box === b.box && a.due === b.due && a.nd === b.nd && a.lr === b.lr; }
 function pickCard(a, b){
