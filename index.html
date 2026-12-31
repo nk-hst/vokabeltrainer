@@ -129,6 +129,13 @@ main{
 .third .meaning{margin:0; font-size:1.4rem}
 .third .extr{margin:6px 0 0; font-size:.85rem; color:var(--muted)}
 .third .example{margin:0}
+/* Beispielsatz mit Vorlese-Knopf daneben */
+.saying{display:flex; align-items:center; justify-content:center; gap:12px}
+.say{flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:none; color:var(--accent); cursor:pointer; display:grid; place-items:center}
+.say[hidden]{display:none}
+.say svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.say.on{background:var(--accent); border-color:var(--accent); color:var(--surface)}
+main:not(.revealed) .say{visibility:hidden}
 .third.bot{font-size:.88rem; line-height:1.45}
 .tag{font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .front{align-items:center; justify-content:center; text-align:center}
@@ -260,7 +267,7 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
       </div>
       <div class="face back">
         <div class="third top"><div class="meaning" id="meaning"></div><div class="ph" id="ph"></div></div>
-        <div class="third mid"><p class="example" id="example"></p><p class="extr" id="extr"></p></div>
+        <div class="third mid"><div class="saying"><p class="example" id="example"></p><button type="button" class="say" id="btnSay" title="Satz anhören" aria-label="Satz anhören" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button></div><p class="extr" id="extr"></p></div>
         <div class="third bot"><div id="etym"></div><div class="rel" id="rel"></div></div>
       </div>
     </div>
@@ -1537,6 +1544,7 @@ function placePos(){
 }
 window.addEventListener("resize", placePos);
 function showFront(){
+  stopSpeech();
   setRevealed(false);
   card.classList.add("no-anim");
   card.classList.remove("flipped");
@@ -1576,10 +1584,48 @@ function fillBack(){
   else if (current.rev) fillExample($("example"), current, x => Object.assign(document.createElement("b"), {textContent: x}));
   else $("example").textContent = exampleText(current);
   $("extr").textContent = current.tr || "";
+  $("btnSay").hidden = !speech || $("lang").value !== "en";
   $("etym").innerHTML = current.et;
   const m = META[$("lang").value + "|" + current.w] || current;
   $("ph").textContent = m.ph ? "/" + m.ph + "/" : "";
   $("rel").innerHTML = phrase ? "<b>Register:</b> " + current.reg : m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
+}
+
+/* ---------- Beispielsatz vorlesen: Stimme des Geräts, britisch wie die Lautschrift ---------- */
+const speech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window ? window.speechSynthesis : null;
+let utterance = null;                  // Referenz halten, sonst kann "onend" ausbleiben
+if (speech) speech.getVoices();        // stößt das Laden der Stimmenliste an
+function englishVoice(){
+  // Chrome auf Android meldet "en_GB" statt "en-GB", Firefox "eng-GBR-…"
+  const all = speech.getVoices().filter(v => /^en/i.test(v.lang));
+  const british = all.filter(v => /^eng?[-_]gb/i.test(v.lang));
+  const list = british.length ? british : all;
+  return list.find(v => v.localService) || list[0] || null;
+}
+function stopSpeech(){
+  utterance = null;
+  $("btnSay").classList.remove("on");
+  if (speech) speech.cancel();
+}
+function speakExample(){
+  if (!speech || !current || !revealed) return;
+  if (utterance) return stopSpeech();  // zweites Tippen hält an
+  speech.cancel();
+  const u = utterance = new SpeechSynthesisUtterance($("example").textContent);
+  const voice = englishVoice();
+  if (voice) u.voice = voice;
+  u.lang = voice ? voice.lang.replace("_", "-") : "en-GB";
+  const done = failed => {
+    if (utterance !== u) return;       // schon angehalten oder nächste Karte
+    utterance = null;
+    $("btnSay").classList.remove("on");
+    if (failed) $("extr").textContent = "Vorlesen nicht möglich. Ist auf dem Gerät eine englische Stimme installiert?";
+  };
+  u.onend = () => done(false);
+  u.onerror = () => done(true);
+  $("extr").textContent = "";
+  $("btnSay").classList.add("on");
+  speech.speak(u);
 }
 
 /* Nächster Schritt: Bei Deutsch -> Englisch kommt zuerst nur die Bedeutung, dann der Lückensatz, dann die Lösung.
@@ -1660,6 +1706,7 @@ function render(){
   const has = !!current;
   ["btnFlip","btnYes","btnNo"].forEach(id => $(id).disabled = !has);
   if (!has){
+    stopSpeech();
     setRevealed(false);
     setAsking(false);
     card.classList.remove("flipped");
@@ -1691,6 +1738,7 @@ $("btnFlip").addEventListener("click", advance);
 $("btnYes").addEventListener("click", () => answer(true));
 $("btnNo").addEventListener("click", () => answer(false));
 card.addEventListener("click", advance);
+$("btnSay").addEventListener("click", e => { e.stopPropagation(); speakExample(); });   // nicht zugleich umdrehen
 // Sprache oder Level wechseln: Fortschritt bleibt erhalten, nur der Kartenstapel wird neu gebildet
 $("lang").addEventListener("change", () => buildDeck());
 $("level").addEventListener("change", () => buildDeck());
@@ -1708,6 +1756,7 @@ $("btnReset").addEventListener("click", () => {
 
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "SELECT") return;
+  if (e.target === $("btnSay") && e.key === "Enter") return;   // Enter auf dem Knopf liest vor
   if (e.code === "Space" || e.key === "Enter"){ e.preventDefault(); advance(); }
   else if (e.key === "ArrowRight") answer(true);
   else if (e.key === "ArrowLeft") answer(false);
@@ -1847,7 +1896,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.11.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.12.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
@@ -2044,7 +2093,7 @@ $("fileImport").addEventListener("change", async e => {
     setSyncStatus("Import fehlgeschlagen: keine gültige Fortschrittsdatei.", true);
   }
 });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncNow(); else stopSpeech(); });
 window.addEventListener("online", syncNow);
 updateSyncUi();
 
