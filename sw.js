@@ -1,4 +1,4 @@
-const CACHE = 'vokabeltrainer-1.10.5';
+const CACHE = 'vokabeltrainer-1.11.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.svg', './favicon-32.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

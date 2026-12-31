@@ -74,6 +74,9 @@ select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outli
 #card[data-pos="Idiom"],#card[data-pos="Collocation"]{--pc:var(--flip)}
 .cloze{margin:14px 0 0; font-size:1.05rem; line-height:1.5; color:var(--muted); font-style:italic}
 .cloze:empty{display:none}
+/* Beispielsatz noch verdeckt: sein Platz bleibt frei, damit das Wort beim Aufdecken nicht springt */
+.asking .cloze{visibility:hidden}
+main:not(.asking) .ic-down,.asking .ic-turn{display:none}
 #card[data-pos="Idiom"] .word,#card[data-pos="Collocation"] .word{font-size:1.5rem; line-height:1.3}
 .third .example b{color:var(--flip); font-weight:650}
 .dd-list button[hidden]{display:none}
@@ -268,7 +271,8 @@ main:not(.revealed) :is(.no,.yes,.rate){visibility:hidden}
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <button class="round flip" id="btnFlip" title="Karte umdrehen (Leertaste)" aria-label="Karte umdrehen">
-      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+      <svg class="ic-down" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M5 13l7 7 7-7"/></svg>
+      <svg class="ic-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
     </button>
     <button class="round yes" id="btnYes" title="Wusste ich (→)" aria-label="Wusste ich">
       <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -1426,6 +1430,14 @@ let lastIndex = -1;
 let busy = false;
 let revealed = false;                  // Lösung der aktuellen Karte war schon zu sehen
 function setRevealed(on){ revealed = on; document.querySelector("main").classList.toggle("revealed", on); }
+let asking = false;                    // Deutsch -> Englisch: Beispielsatz mit Wortanfang ist noch verdeckt
+function setAsking(on){
+  asking = on;
+  document.querySelector("main").classList.toggle("asking", on);
+  const label = on ? "Beispielsatz zeigen" : "Karte umdrehen";
+  $("btnFlip").title = label + " (Leertaste)";
+  $("btnFlip").setAttribute("aria-label", label);
+}
 
 const $ = id => document.getElementById(id);
 const card = $("card");
@@ -1539,6 +1551,7 @@ function showFront(){
   const gap = words => phrase === "Collocation" ? words.replace(/\S+/g, x => x[0] + "_____") : "_____";
   $("cloze").textContent = phrase ? exampleText(current).replace(/\[([^\]]*)\]/g, (_, words) => gap(words)) : "";
   if (current.rev) fillExample($("cloze"), current, (x, i) => x.slice(0, i === 1 ? hintLength(current) : 1) + "_____");
+  setAsking($("cloze").textContent !== "");
   wordEl.textContent = shown;
   $("pos").textContent = current.rev ? (pos ? pos + " · " : "") + "auf Englisch" : pos;
   if (pos) card.dataset.pos = pos; else delete card.dataset.pos;
@@ -1566,6 +1579,13 @@ function fillBack(){
   const m = META[$("lang").value + "|" + current.w] || current;
   $("ph").textContent = m.ph ? "/" + m.ph + "/" : "";
   $("rel").innerHTML = phrase ? "<b>Register:</b> " + current.reg : m.rel ? "<b>Heute verwandt:</b> " + m.rel : "";
+}
+
+/* Nächster Schritt: Bei Deutsch -> Englisch kommt zuerst nur die Bedeutung, dann der Lückensatz, dann die Lösung.
+   So wird das Wort zuerst ohne Hilfe abgerufen. */
+function advance(){
+  if (!current || busy) return;
+  if (asking) setAsking(false); else flip();
 }
 
 function flip(){
@@ -1640,6 +1660,7 @@ function render(){
   ["btnFlip","btnYes","btnNo"].forEach(id => $(id).disabled = !has);
   if (!has){
     setRevealed(false);
+    setAsking(false);
     card.classList.remove("flipped");
     $("pos").textContent = "";
     $("cloze").textContent = "";
@@ -1665,10 +1686,10 @@ function render(){
 }
 
 /* ---------- Ereignisse ---------- */
-$("btnFlip").addEventListener("click", flip);
+$("btnFlip").addEventListener("click", advance);
 $("btnYes").addEventListener("click", () => answer(true));
 $("btnNo").addEventListener("click", () => answer(false));
-card.addEventListener("click", flip);
+card.addEventListener("click", advance);
 // Sprache oder Level wechseln: Fortschritt bleibt erhalten, nur der Kartenstapel wird neu gebildet
 $("lang").addEventListener("change", () => buildDeck());
 $("level").addEventListener("change", () => buildDeck());
@@ -1686,7 +1707,7 @@ $("btnReset").addEventListener("click", () => {
 
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "SELECT") return;
-  if (e.code === "Space" || e.key === "Enter"){ e.preventDefault(); flip(); }
+  if (e.code === "Space" || e.key === "Enter"){ e.preventDefault(); advance(); }
   else if (e.key === "ArrowRight") answer(true);
   else if (e.key === "ArrowLeft") answer(false);
 });
@@ -1825,7 +1846,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.10.5"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.11.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
