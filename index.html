@@ -1100,6 +1100,7 @@ DATA.en.Collocations = [
   {w:"a proven track record", t:"nachweisliche Erfolge, eine nachgewiesene Erfolgsbilanz", ex:"We are looking for a manager with a [proven track record] in sales.", alt:["The agency has a [proven track record] of successful launches.", "She brings a [proven track record] and a large network."], et:"Mit <b>in</b> oder <b>of</b>. Auch: <i>a strong track record</i>, <i>a poor track record</i>.", reg:"neutral, typisch in Bewerbungen"},
   {w:"a key takeaway", t:"eine wichtige Erkenntnis, die Kernbotschaft", ex:"The [key takeaway] is that customers want simpler products.", alt:["Let me close with three [key takeaways].", "What was your [key takeaway] from the conference?"], et:"Auch: <i>the main takeaway</i>, <i>a key factor</i>, <i>a key finding</i>.", reg:"eher informell, typisch in Präsentationen"},
   {w:"a rough estimate", t:"eine grobe Schätzung", ex:"Can you give me a [rough estimate] of the costs?", alt:["This is only a [rough estimate], not a quote.", "At a [rough estimate], we need 20 more people."], et:"Auch: <i>a rough idea</i>, <i>a rough draft</i>. Genauer: <i>a conservative estimate</i> (vorsichtige Schätzung).", reg:"neutral"},
+  {w:"a three-pronged approach", t:"ein dreigleisiges Vorgehen, ein Ansatz mit drei Stoßrichtungen", ex:"We're taking a [three-pronged approach]: cut costs, raise prices and enter new markets.", alt:["The report recommends a [three-pronged approach] to reducing staff turnover.", "Our [three-pronged approach] combines training, better tools and clearer processes."], et:"<b>Prong</b> ist die Zinke einer Gabel. Auch: <i>two-pronged</i>, <i>multi-pronged</i>; ebenso mit <i>strategy</i> oder <i>attack</i>.", reg:"neutral bis formell, typisch in Präsentationen"},
   {w:"mutually beneficial", t:"für beide Seiten vorteilhaft", ex:"We are hoping for a [mutually beneficial] partnership.", alt:["The agreement proved [mutually beneficial].", "Let's find a solution that is [mutually beneficial]."], et:"Auch: <i>mutually exclusive</i> (sich gegenseitig ausschließend), <i>mutually acceptable</i>.", reg:"formell, typisch in Verhandlungen"},
   {w:"highly regarded", t:"hoch angesehen", ex:"She is [highly regarded] in the industry.", alt:["He works for a [highly regarded] law firm.", "The course is [highly regarded] by employers."], et:"Auch: <i>highly recommended</i>, <i>highly qualified</i>, <i>highly unlikely</i>. Nicht <i>high regarded</i>.", reg:"neutral bis formell"},
   {w:"fundamentally flawed", t:"grundlegend fehlerhaft", ex:"The business model is [fundamentally flawed].", alt:["Critics called the study [fundamentally flawed].", "I'm afraid your argument is [fundamentally flawed]."], et:"Auch: <i>fundamentally different</i>, <i>deeply flawed</i>, <i>seriously flawed</i>. Deutliche Kritik.", reg:"formell"},
@@ -1896,7 +1897,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.12.0"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.12.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
