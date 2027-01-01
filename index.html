@@ -1060,6 +1060,7 @@ DATA.en.Collocations = [
   {w:"drive growth", t:"das Wachstum vorantreiben", ex:"Exports continue to [drive growth].", alt:["We are counting on the new product line to [drive growth].", "Strong demand from abroad [drove growth] in the second quarter."], et:"Auch: <i>drive innovation</i>, <i>drive change</i>, <i>drive sales</i>.", reg:"neutral, typisch in Präsentationen"},
   {w:"pose a threat", t:"eine Bedrohung darstellen", ex:"Cheap imports [pose] a [threat] to local producers.", alt:["The new competitor does not [pose] a serious [threat] yet.", "Phishing emails [pose] a constant [threat] to our network."], et:"Auch: <i>pose a risk</i>, <i>pose a challenge</i>, <i>pose a problem</i>.", reg:"neutral bis formell"},
   {w:"address an issue", t:"ein Problem angehen", ex:"We need to [address] this [issue] before it gets worse.", alt:["The update [addresses] several security [issues].", "Management has promised to [address] the [issue] of unpaid overtime."], et:"Auch: <i>address a concern</i>, <i>address a problem</i>. Ohne Präposition, also nicht <i>address to</i>.", reg:"neutral bis formell"},
+  {w:"tackle a problem", t:"ein Problem anpacken, ein Problem in Angriff nehmen", ex:"Let's [tackle] the biggest [problem] first.", alt:["The company has hired a consultant to [tackle] its cash-flow [problems].", "We [tackled] the [problem] head-on and had a fix within a week."], et:"Auch: <i>tackle an issue</i>, <i>tackle a challenge</i>. Ohne Präposition. Formeller: <i>address a problem</i>.", reg:"neutral, klingt tatkräftig"},
   {w:"exceed expectations", t:"die Erwartungen übertreffen", ex:"Third-quarter sales [exceeded expectations].", alt:["The turnout [exceeded] all our [expectations].", "We always aim to [exceed] our clients' [expectations]."], et:"Auch: <i>exceed the budget</i>, <i>exceed the limit</i>. Gegenteil: <i>fall short of expectations</i>.", reg:"neutral bis formell"},
   {w:"make a compelling case", t:"überzeugend argumentieren (für etwas)", ex:"She [made] a [compelling case] for moving to the cloud.", alt:["To win the board over, you have to [make] a [compelling case].", "The report [makes] a [compelling case] for early investment."], et:"Auch: <i>make a strong case</i>, <i>a compelling argument</i>, <i>a compelling reason</i>. Mit <b>for</b> oder <b>against</b>.", reg:"neutral"},
   {w:"take ownership", t:"Verantwortung übernehmen, sich einer Sache annehmen", ex:"Good leaders [take ownership] of their mistakes.", alt:["We need someone to [take ownership] of this project.", "She [took ownership] of the problem and solved it within a day."], et:"Mit <b>of</b>. Auch: <i>take responsibility for</i>, <i>take the initiative</i>.", reg:"neutral, typisch in der Arbeitswelt"},
@@ -1897,7 +1898,7 @@ function countAllCards(){
 $("grandTotal").textContent = `Karten insgesamt: ${countAllCards()}`;
 
 /* ---------- Abgleich über privaten GitHub-Gist ---------- */
-const APP_VERSION = "1.12.1"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
+const APP_VERSION = "1.12.2"; // bei jeder Änderung hochzählen, zusammen mit CACHE in sw.js
 $("appVersion").textContent = "Version " + APP_VERSION;
 const SYNC_KEY = "vokabeltrainer-sync";
 const SYNC_FILE = "vokabeltrainer-sync.json";
